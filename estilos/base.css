@@ -1,0 +1,634 @@
+/*
+ * @file base.css
+ * @brief Cimientos del sitio público: reinicio, superficies del navegador (selección, barras, foco), tipografía de
+ * página, envoltura y secciones, botones y enlaces, la gramática de «hecho con su fuente al margen», la hoja que
+ * enmarca las viñetas del producto, la barra de navegación y el pie. Las secciones solo agregan lo propio.
+ * @author Santiago Caicedo
+ */
+
+/* ════════════════ Reinicio y superficies del navegador ════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  font-family: var(--f-texto);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--s-nav);
+  scrollbar-color: var(--c-borde-control) var(--c-fondo);
+  accent-color: var(--c-grafito);
+  caret-color: var(--c-enlace);
+}
+
+body {
+  margin: 0;
+  font-size: var(--s-t-cuerpo);
+  line-height: 1.55;
+  color: var(--c-texto);
+  background: var(--c-fondo);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--c-grafito);
+  color: #ffffff;
+}
+
+[data-fondo='grafito'] ::selection,
+.s-nav ::selection {
+  background: #ffffff;
+  color: var(--c-grafito);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--c-enlace);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-foco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[data-fondo='grafito'] :focus-visible,
+.s-nav :focus-visible {
+  outline-color: var(--c-foco-oscuro);
+}
+
+.s-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.s-saltar {
+  position: fixed;
+  left: var(--e-3);
+  top: var(--e-3);
+  z-index: 60;
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-control);
+  background: #ffffff;
+  color: var(--c-grafito);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.s-saltar:focus {
+  transform: none;
+}
+
+/* ════════════════ Envoltura y secciones ════════════════ */
+
+/* Un solo ancho y un solo canal: todo bloque se alinea con estos dos bordes. */
+.s-envoltura {
+  width: 100%;
+  max-width: calc(var(--s-ancho) + 2 * var(--s-canal));
+  margin-inline: auto;
+  padding-inline: var(--s-canal);
+}
+
+/* Una sección ocupa al menos una pantalla y su contenido va arriba, nunca centrado en vertical.
+   El fondo cambia por sección completa: papel (por defecto), hoja (blanco) o grafito. */
+.s-seccion {
+  position: relative;
+  padding-block: var(--s-relleno);
+  background: var(--c-fondo);
+}
+
+/* En un monitor alto la sección no crece con la ventana: se queda en 900 px para no dejar un tercio vacío. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .s-seccion {
+    min-height: min(100svh, 56.25rem);
+  }
+}
+
+.s-seccion[data-fondo='hoja'] {
+  background: var(--c-superficie);
+}
+
+.s-seccion[data-fondo='grafito'] {
+  background: var(--c-grafito);
+  color: var(--s-sobre-grafito);
+}
+
+/* Rejilla de 12 columnas para las composiciones de sección. */
+.s-rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.4vw, 2rem);
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+@media (max-width: 899px) {
+  .s-rejilla > * {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* ════════════════ Tipografía de página ════════════════ */
+
+.s-display,
+.s-h2,
+.s-h3 {
+  font-stretch: var(--s-ancho-titulo);
+  font-weight: var(--s-peso-titulo);
+  text-wrap: balance;
+}
+
+.s-display {
+  font-size: var(--s-t-display);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+
+.s-h2 {
+  font-size: var(--s-t-h2);
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+  max-width: 18ch;
+}
+
+.s-h3 {
+  font-size: var(--s-t-h3);
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+}
+
+.s-entrada {
+  font-size: var(--s-t-entrada);
+  line-height: 1.45;
+  color: var(--c-texto-2);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.s-cuerpo {
+  color: var(--c-texto-2);
+  max-width: var(--s-medida);
+  text-wrap: pretty;
+}
+
+.s-nota {
+  font-size: var(--s-t-nota);
+  line-height: 1.5;
+  color: var(--c-texto-3);
+}
+
+[data-fondo='grafito'] .s-entrada,
+[data-fondo='grafito'] .s-cuerpo {
+  color: var(--s-sobre-grafito-2);
+}
+
+[data-fondo='grafito'] .s-nota {
+  color: var(--s-sobre-grafito-3);
+}
+
+/* Encabezado de sección: el título primero y, debajo, una línea de entrada. Más aire arriba que abajo. */
+.s-encabezado {
+  display: grid;
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+/* Lista de puntos de una sección: título corto (verbo y objeto) y una frase. Sin tarjetas ni íconos. */
+.s-puntos {
+  display: grid;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.s-puntos > li {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: clamp(1rem, 1.6vw, 1.25rem);
+  border-top: 1px solid var(--c-divisor);
+}
+
+.s-puntos > li > p {
+  color: var(--c-texto-2);
+  max-width: 44ch;
+}
+
+[data-fondo='grafito'] .s-puntos > li {
+  border-top-color: var(--s-grafito-divisor);
+}
+
+[data-fondo='grafito'] .s-puntos > li > p {
+  color: var(--s-sobre-grafito-2);
+}
+
+/* ════════════════ Botones y enlaces ════════════════ */
+
+.s-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.375rem;
+  border: 1px solid var(--c-grafito);
+  border-radius: var(--r-panel);
+  background: var(--c-grafito);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--s-m-pulso) var(--s-curva-salida),
+    background-color var(--s-m-pulso) ease,
+    border-color var(--s-m-pulso) ease;
+}
+
+.s-boton:active {
+  transform: scale(0.97);
+}
+
+.s-boton--secundario {
+  background: transparent;
+  color: var(--c-texto);
+  border-color: var(--c-borde-control);
+}
+
+/* Sobre grafito el botón principal se invierte: es la única mancha blanca de la franja. */
+[data-fondo='grafito'] .s-boton,
+.s-nav .s-boton {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--c-grafito);
+}
+
+[data-fondo='grafito'] .s-boton--secundario {
+  background: transparent;
+  border-color: var(--c-lateral-tenue);
+  color: #ffffff;
+}
+
+.s-boton svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  transition: transform var(--s-m-corta) var(--s-curva-salida);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-boton:hover {
+    background: var(--c-grafito-2);
+    border-color: var(--c-grafito-2);
+  }
+
+  .s-boton--secundario:hover {
+    background: var(--c-hundido);
+    border-color: var(--c-texto-2);
+  }
+
+  [data-fondo='grafito'] .s-boton:hover,
+  .s-nav .s-boton:hover {
+    background: var(--c-seleccion);
+    border-color: var(--c-seleccion);
+  }
+
+  [data-fondo='grafito'] .s-boton--secundario:hover {
+    background: var(--s-grafito-alto);
+    border-color: #ffffff;
+  }
+
+  .s-boton:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Enlace de texto: el subrayado se dibuja de izquierda a derecha al pasar el puntero. */
+.s-enlace {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-enlace {
+    background-size: 0 1px;
+    transition: background-size var(--s-m-corta) var(--s-curva-salida);
+  }
+
+  .s-enlace:hover,
+  .s-enlace:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* ════════════════ Hecho con su fuente al margen ════════════════ */
+
+/* La gramática propia del sitio, tomada del producto: cada afirmación va con su fuente al lado,
+   como cada observación de una cuenta va con su evidencia y su fuente. El número es la llamada. */
+.s-hecho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  row-gap: 0.75rem;
+  align-items: start;
+}
+
+.s-llamada {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.25rem;
+  padding: 0 0.3125rem;
+  margin-left: 0.25rem;
+  border: 1px solid var(--c-seleccion-borde);
+  border-radius: 3px;
+  background: var(--c-seleccion);
+  color: var(--c-enlace);
+  font-family: var(--f-codigo);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: 0.2em;
+  text-decoration: none;
+}
+
+.s-fuente {
+  display: grid;
+  gap: 0.125rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--c-divisor);
+  font-size: var(--s-t-nota);
+  line-height: 1.45;
+  color: var(--c-texto-2);
+}
+
+.s-fuente > b {
+  font-weight: 600;
+  color: var(--c-texto-3);
+}
+
+[data-fondo='grafito'] .s-fuente {
+  border-left-color: var(--s-grafito-divisor);
+  color: var(--s-sobre-grafito-2);
+}
+
+[data-fondo='grafito'] .s-fuente > b {
+  color: var(--s-sobre-grafito-3);
+}
+
+[data-fondo='grafito'] .s-llamada {
+  background: var(--s-grafito-alto);
+  border-color: var(--s-grafito-divisor);
+  color: var(--c-foco-oscuro);
+}
+
+@media (max-width: 719px) {
+  .s-hecho {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ════════════════ Hoja: el marco de una viñeta del producto ════════════════ */
+
+/* Toda viñeta es interfaz real del producto (clases de producto.css dentro de .rg-ui) sobre una hoja blanca.
+   Sin pie de foto: el título de la sección dice qué se ve. */
+.s-hoja {
+  background: var(--c-superficie);
+  border: 1px solid var(--c-divisor);
+  border-radius: var(--s-radio-hoja);
+  box-shadow: var(--s-sombra-hoja);
+  overflow: hidden;
+}
+
+[data-fondo='hoja'] .s-hoja {
+  background: var(--c-superficie);
+}
+
+[data-fondo='grafito'] .s-hoja {
+  border-color: transparent;
+  box-shadow: var(--s-sombra-hoja-oscura);
+}
+
+/* ════════════════ Barra de navegación ════════════════ */
+
+.s-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--s-nav);
+  background: var(--c-grafito);
+  color: #ffffff;
+  border-bottom: 1px solid var(--s-grafito-divisor);
+}
+
+.s-nav > .s-envoltura {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* La marca: las tres formas del semáforo (rombo, triángulo, círculo) y el nombre. */
+.s-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: #ffffff;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.s-marca svg {
+  width: 2.375rem;
+  height: 0.875rem;
+  flex: none;
+}
+
+.s-nav-enlaces {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  margin-left: auto;
+}
+
+.s-nav-enlaces a {
+  color: var(--s-sobre-grafito-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding-block: 0.5rem; /* el anillo de foco cabe dentro de la barra */
+  transition: color var(--s-m-pulso) ease;
+}
+
+.s-nav-enlaces a[aria-current='true'] {
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-nav-enlaces a:hover {
+    color: #ffffff;
+  }
+}
+
+.s-nav .s-boton {
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  border-radius: var(--r-control);
+}
+
+.s-nav-menu {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .s-nav-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto;
+    margin-right: -0.5rem;
+    border: 0;
+    border-radius: var(--r-control);
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .s-nav-menu svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .s-nav-enlaces {
+    position: fixed;
+    inset: var(--s-nav) 0 0;
+    margin: 0;
+    padding: 1.5rem var(--s-canal) 2rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--c-grafito);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    /* Sale más rápido de lo que entra. */
+    transition:
+      opacity 140ms var(--s-curva-salida),
+      visibility 0s linear 140ms;
+  }
+
+  .s-nav[data-abierto='true'] .s-nav-enlaces {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity var(--s-m-corta) var(--s-curva-salida),
+      visibility 0s;
+  }
+
+  /* El fondo aparece y los enlaces bajan 8 px: la entrada no es solo un desvanecido. */
+  .s-nav-enlaces > * {
+    transform: translateY(-0.5rem);
+    transition: transform 140ms var(--s-curva-salida);
+  }
+
+  .s-nav[data-abierto='true'] .s-nav-enlaces > * {
+    transform: none;
+    transition: transform var(--s-m-corta) var(--s-curva-salida);
+  }
+
+  .s-nav-enlaces a {
+    min-height: 3.25rem;
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    font-stretch: var(--s-ancho-titulo);
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid var(--s-grafito-divisor);
+  }
+
+  .s-nav > .s-envoltura > .s-boton {
+    display: none;
+  }
+
+  .s-nav-enlaces .s-boton {
+    margin-top: 1.5rem;
+    min-height: 3rem;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--c-grafito);
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .s-nav-enlaces .s-boton {
+    display: none;
+  }
+}
+
+/* ════════════════ Movimiento reducido ════════════════ */
+
+/* Con movimiento reducido no hay desplazamientos ni escalas: quedan los cambios de color y de opacidad. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-property: opacity, color, background-color, border-color, visibility !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}

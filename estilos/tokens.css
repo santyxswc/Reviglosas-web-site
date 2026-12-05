@@ -1,0 +1,159 @@
+/*
+ * @file tokens.css
+ * @brief Tokens del sitio público: las fuentes autoalojadas y los tokens del producto (los mismos del prototipo
+ * aprobado, que vive en el repositorio del producto: docs/diseno/prototipos/c-mezcla/tokens.css), más los que solo
+ * usa el sitio: escala tipográfica de página, ancho y canal de la envoltura, colores sobre grafito y movimiento.
+ * @author Santiago Caicedo
+ */
+
+/* Una sola familia, IBM Plex (SIL OFL 1.1). La Sans variable trae peso y ancho: el ancho angosto es la voz de
+   los títulos del sitio; el 87,5 %, la de las tablas del producto. La Mono solo va en códigos. */
+@font-face {
+  font-family: 'Plex';
+  src: url('../fuentes/ibm-plex-sans-latin-wdth-normal.woff2') format('woff2-variations');
+  font-weight: 100 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plex Mono';
+  src: url('../fuentes/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plex Mono';
+  src: url('../fuentes/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* ════════ Tokens del producto (no cambiar aquí: salen del prototipo aprobado) ════════ */
+
+  /* Neutros grafito: la interfaz es gris; el color se reserva para el estado. */
+  --c-superficie: #ffffff;
+  --c-fondo: #f5f6f8;
+  --c-hundido: #eef0f3;
+  --c-divisor: #dde1e7;
+  --c-borde-control: #7a8494; /* 3,78:1 sobre blanco (WCAG 1.4.11) */
+  --c-texto: #17202b; /* 16,43:1 */
+  --c-texto-2: #4a5462; /* 7,68:1 */
+  --c-texto-3: #5f6977; /* 5,56:1; 5,15:1 sobre el fondo */
+  --c-grafito: #1b2430; /* texto blanco 15,65:1 */
+  --c-grafito-2: #2a3544;
+  --c-lateral-texto: #c9d1db; /* 10,16:1 sobre grafito */
+  --c-lateral-tenue: #8e99a8; /* 5,42:1 sobre grafito */
+
+  /* Interacción: el único azul. */
+  --c-enlace: #1d56b8; /* 6,83:1 */
+  --c-foco: #1d56b8;
+  --c-foco-oscuro: #9cc2ff; /* foco sobre grafito: 8,63:1 */
+  --c-seleccion: #e9f0fb;
+  --c-seleccion-borde: #b8c9ea;
+
+  /* Semáforo y plazos: texto, marca y fondo. */
+  --c-rojo: #b3261e;
+  --c-rojo-marca: #c8312a;
+  --c-rojo-fondo: #fdeceb;
+  --c-rojo-borde: #f2b8b5;
+  --c-ambar: #8a5200;
+  --c-ambar-marca: #b97400;
+  --c-ambar-fondo: #fff3d6;
+  --c-ambar-borde: #f0d08a;
+  --c-verde: #1d6b3f;
+  --c-verde-marca: #2a8a52;
+  --c-verde-fondo: #e5f3ea;
+  --c-verde-borde: #a9d5b9;
+  --c-pendiente: #5d6876;
+
+  /* Días hábiles: regla y calendario. */
+  --c-dia-usado: #8a94a1;
+  --c-dia-celda: #e6e9ee;
+  --c-dia-hoy: var(--c-grafito);
+  --rayado-festivo: repeating-linear-gradient(135deg, #ffffff 0 3px, #dfe3e9 3px 5px);
+
+  /* Tipografía del producto: escala 12 · 13 · 14 · 15 · 16 · 22 · 28. */
+  --f-texto: 'Plex', system-ui, 'Segoe UI', sans-serif;
+  --f-codigo: 'Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --t-micro: 0.75rem;
+  --t-tabla: 0.8125rem;
+  --t-base: 0.875rem;
+  --t-lectura: 0.9375rem;
+  --t-seccion: 1rem;
+  --t-titulo: 1.375rem;
+  --t-cifra: 1.75rem;
+  --ancho-denso: 87.5%;
+  --medida-lectura: 68ch;
+
+  /* Espacio (base 4), radios y elevación del producto. */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --r-marca: 2px;
+  --r-control: 4px;
+  --r-panel: 6px;
+  --r-pastilla: 999px;
+  --sombra-flotante: 0 1px 0 rgb(23 32 43 / 0.04), 0 6px 16px rgb(23 32 43 / 0.12);
+  --sombra-barra: 0 -1px 0 var(--c-divisor), 0 -6px 12px rgb(23 32 43 / 0.06);
+
+  /* Movimiento del producto: casi todo es instantáneo. */
+  --m-rapida: 120ms;
+  --m-media: 180ms;
+  --m-panel: 240ms;
+  --curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Medidas del marco del producto. */
+  --alto-fila: 32px;
+  --alto-superior: 48px;
+  --ancho-lateral: 212px;
+  --ancho-riel: 56px;
+  --ancho-lista: 304px;
+  --ancho-margen: 272px;
+
+  /* ════════ Tokens del sitio (prefijo --s-) ════════ */
+
+  /* Envoltura: un solo ancho y un solo canal, para que los bordes izquierdo y derecho coincidan en toda la página. */
+  --s-ancho: 76rem; /* 1216 px */
+  --s-canal: clamp(1.25rem, 4vw, 3rem);
+  --s-nav: 3.5rem; /* alto de la barra fija */
+  --s-relleno: clamp(4.5rem, 9vw, 7.5rem); /* aire arriba y abajo de cada sección */
+
+  /* Escala de página. Los títulos usan el ancho angosto de Plex; el cuerpo, el ancho normal. */
+  --s-t-display: clamp(2.5rem, 1.35rem + 4.1vw, 4.5rem); /* 40 a 72 px */
+  --s-t-h2: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); /* 32 a 52 px */
+  --s-t-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); /* 19 a 22 px */
+  --s-t-entrada: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); /* 18 a 21 px */
+  --s-t-cuerpo: 1.0625rem; /* 17 px */
+  --s-t-nota: 0.875rem; /* 14 px */
+  --s-ancho-titulo: 84%;
+  --s-peso-titulo: 620;
+  --s-medida: 60ch;
+
+  /* Sobre grafito. Los tres estados tienen su tinta clara: las del producto no llegan a 4,5:1 sobre #1b2430. */
+  --s-sobre-grafito: #ffffff; /* 15,65:1 */
+  --s-sobre-grafito-2: #c9d1db; /* 10,16:1 */
+  --s-sobre-grafito-3: #8e99a8; /* 5,42:1 */
+  --s-grafito-divisor: #364354;
+  --s-grafito-alto: #232e3c; /* superficie un paso por encima del grafito */
+  --s-rojo-claro: #ff8a80; /* 6,9:1 sobre grafito */
+  --s-ambar-claro: #f2b441; /* 8,5:1 */
+  --s-verde-claro: #6fcf97; /* 8,2:1 */
+
+  /* Elevación de las hojas del producto sobre la página. */
+  --s-sombra-hoja: 0 1px 0 rgb(23 32 43 / 0.04), 0 12px 32px -8px rgb(23 32 43 / 0.16), 0 32px 64px -24px rgb(23 32 43 / 0.18);
+  --s-sombra-hoja-oscura: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 64px -12px rgb(0 0 0 / 0.55);
+  --s-radio-hoja: 10px;
+
+  /* Movimiento del sitio: entradas largas solo donde explican algo; todo lo demás, corto. */
+  --s-curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --s-curva-mov: cubic-bezier(0.77, 0, 0.175, 1);
+  --s-m-pulso: 160ms; /* presión de un botón */
+  --s-m-corta: 220ms; /* subrayados, pasos al pasar el puntero */
+  --s-m-entrada: 640ms; /* entrada del héroe y los dos momentos */
+}
