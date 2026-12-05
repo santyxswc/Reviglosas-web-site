@@ -11,7 +11,7 @@
 /* Dos filas sobre la rejilla de 12: título (7) y entrada (5); debajo, formulario (7) y preguntas (5).
    Por debajo de 900 px la rejilla de base.css apila todo en el orden del documento. */
 .estudio-rejilla {
-  row-gap: clamp(2rem, 3.4vw, 3rem);
+  --s-fila: clamp(2rem, 3.4vw, 3rem);
 }
 
 .estudio-titulo,
@@ -370,7 +370,7 @@ textarea.estudio-control {
 
 @media (hover: hover) and (pointer: fine) {
   .estudio-pregunta > summary:hover {
-    background: var(--c-fondo);
+    background: var(--c-hundido);
   }
 
   .estudio-pregunta > summary:hover .estudio-flecha {

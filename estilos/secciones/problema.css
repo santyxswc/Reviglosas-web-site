@@ -10,7 +10,7 @@
 
 /* La rejilla solo presta sus columnas: el ritmo vertical lo pone cada bloque con su margen. */
 .problema-rejilla {
-  row-gap: 0;
+  --s-fila: 0px;
 }
 
 .problema-titulo,

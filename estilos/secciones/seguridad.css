@@ -92,7 +92,7 @@
   top: -0.5625rem;
   left: calc(var(--seguridad-aire) - 0.5rem - var(--seguridad-grosor));
   padding: 0 0.5rem;
-  background: var(--c-grafito);
+  background: var(--s-vacio);
   font-size: 0.8125rem;
   line-height: 1rem;
   color: var(--s-sobre-grafito-2);
