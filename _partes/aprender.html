@@ -1,0 +1,139 @@
+<!--
+@file aprender.html
+@brief Sección «aprender» del sitio público: cómo ReviGlosas mide las causas de la glosa. A la izquierda, una viñeta
+del tablero ejecutivo del producto con la tabla por ERP (valor radicado, valor glosado, tasa de glosa inicial, valor
+recuperado y tasa de recuperación, con su fila de total) y las causales con más valor glosado; a la derecha, tres
+puntos: el tablero, el estudio retrospectivo y la prueba de cada regla antes de activarla. Cifras sintéticas que
+cuadran: cada tasa es la división de sus dos columnas y el total suma.
+@author Santiago Caicedo
+-->
+<section id="aprender" class="s-seccion" data-fondo="hoja">
+  <div class="s-envoltura">
+    <div class="s-rejilla">
+      <h2 class="s-h2 aprender-titulo">Mida qué le glosan y por qué</h2>
+      <p class="s-entrada aprender-entrada">Cada glosa y cada resultado quedan clasificados por ERP, causal y concepto. Así se corrige la causa y no solo la cuenta.</p>
+
+      <div
+        class="s-hoja rg-ui aprender-tablero"
+        role="img"
+        aria-label="Tablero ejecutivo del 1 de julio al 30 de septiembre de 2026. Tabla por ERP. SIN001, EPS Sintética del Pacífico: valor radicado 1.842.630.400 pesos, valor glosado 381.424.500, tasa de glosa inicial 20,7 %, valor recuperado 214.360.600, tasa de recuperación 56,2 %. SIN002, EPS Sintética Andina: radicado 1.264.118.900, glosado 180.769.000, tasa de glosa inicial 14,3 %, recuperado 111.715.200, tasa de recuperación 61,8 %. SIN003, Aseguradora SOAT Sintética: radicado 399.312.000, glosado 126.182.600, tasa de glosa inicial 31,6 %, recuperado 48.580.300, tasa de recuperación 38,5 %. SIN004, EPS Sintética del Sur: radicado 976.219.400, glosado 91.764.600, tasa de glosa inicial 9,4 %, recuperado 66.162.300, tasa de recuperación 72,1 %. Total: radicado 4.482.280.700, glosado 780.140.700, tasa de glosa inicial 17,4 %, recuperado 440.818.400, tasa de recuperación 56,5 %. Causales con más valor glosado: TA0201, 1.284 líneas, 191.914.600 pesos, 24,6 % de lo glosado; SO3405, 962 líneas, 141.985.600 pesos, 18,2 %; AU0802, 517 líneas, 92.836.700 pesos, 11,9 %."
+      >
+        <div inert>
+          <div class="panel-cabecera">
+            <p class="aprender-vista">Tablero ejecutivo</p>
+            <span class="tenue">1 jul. a 30 sep. 2026</span>
+            <span class="acciones">
+              <button class="boton secundario" type="button">Descargar Excel</button>
+              <button class="boton secundario" type="button">Descargar PDF</button>
+            </span>
+          </div>
+
+          <div class="aprender-bloque">
+            <p class="aprender-rotulo">Por ERP</p>
+            <table class="datos aprender-tabla">
+              <thead>
+                <tr>
+                  <th scope="col">ERP</th>
+                  <th scope="col" class="num aprender-ancha">Valor radicado</th>
+                  <th scope="col" class="num">Valor glosado</th>
+                  <th scope="col" class="num">Tasa de glosa <br />inicial</th>
+                  <th scope="col" class="num aprender-ancha">Valor recuperado</th>
+                  <th scope="col" class="num aprender-media">Tasa de <br />recuperación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>SIN001</code><span class="aprender-nombre"> EPS Sintética del Pacífico</span></td>
+                  <td class="num aprender-ancha">$&nbsp;1.842.630.400</td>
+                  <td class="num">$&nbsp;381.424.500</td>
+                  <td class="num">20,7&nbsp;%</td>
+                  <td class="num aprender-ancha">$&nbsp;214.360.600</td>
+                  <td class="num aprender-media">56,2&nbsp;%</td>
+                </tr>
+                <tr>
+                  <td><code>SIN002</code><span class="aprender-nombre"> EPS Sintética Andina</span></td>
+                  <td class="num aprender-ancha">$&nbsp;1.264.118.900</td>
+                  <td class="num">$&nbsp;180.769.000</td>
+                  <td class="num">14,3&nbsp;%</td>
+                  <td class="num aprender-ancha">$&nbsp;111.715.200</td>
+                  <td class="num aprender-media">61,8&nbsp;%</td>
+                </tr>
+                <tr>
+                  <td><code>SIN003</code><span class="aprender-nombre"> Aseguradora SOAT Sintética</span></td>
+                  <td class="num aprender-ancha">$&nbsp;399.312.000</td>
+                  <td class="num">$&nbsp;126.182.600</td>
+                  <td class="num">31,6&nbsp;%</td>
+                  <td class="num aprender-ancha">$&nbsp;48.580.300</td>
+                  <td class="num aprender-media">38,5&nbsp;%</td>
+                </tr>
+                <tr>
+                  <td><code>SIN004</code><span class="aprender-nombre"> EPS Sintética del Sur</span></td>
+                  <td class="num aprender-ancha">$&nbsp;976.219.400</td>
+                  <td class="num">$&nbsp;91.764.600</td>
+                  <td class="num">9,4&nbsp;%</td>
+                  <td class="num aprender-ancha">$&nbsp;66.162.300</td>
+                  <td class="num aprender-media">72,1&nbsp;%</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="aprender-total">
+                  <td>Total</td>
+                  <td class="num aprender-ancha">$&nbsp;4.482.280.700</td>
+                  <td class="num">$&nbsp;780.140.700</td>
+                  <td class="num">17,4&nbsp;%</td>
+                  <td class="num aprender-ancha">$&nbsp;440.818.400</td>
+                  <td class="num aprender-media">56,5&nbsp;%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="aprender-bloque">
+            <p class="aprender-rotulo">Causales con más valor glosado</p>
+            <table class="datos aprender-tabla">
+              <thead>
+                <tr>
+                  <th scope="col">Causal</th>
+                  <th scope="col" class="num aprender-ancha">Líneas</th>
+                  <th scope="col" class="num">Valor glosado</th>
+                  <th scope="col" class="num">Participación</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="aprender-causal"><code>TA0201</code><span class="aprender-descripcion"> El cargo por consulta, interconsulta o atención (visita) domiciliaria que viene relacionado o justificado en los soportes de cobro, presenta diferencias con los valores pactados o establecidos por la norma</span></td>
+                  <td class="num aprender-ancha">1.284</td>
+                  <td class="num">$&nbsp;191.914.600</td>
+                  <td class="num">24,6&nbsp;%</td>
+                </tr>
+                <tr>
+                  <td class="aprender-causal"><code>SO3405</code><span class="aprender-descripcion"> Existe ausencia total, parcial o inconsistencia en el resumen de atención</span></td>
+                  <td class="num aprender-ancha">962</td>
+                  <td class="num">$&nbsp;141.985.600</td>
+                  <td class="num">18,2&nbsp;%</td>
+                </tr>
+                <tr>
+                  <td class="aprender-causal"><code>AU0802</code><span class="aprender-descripcion"> Los apoyos diagnósticos relacionados o justificados en los soportes de la factura de venta en salud no corresponden con los autorizados</span></td>
+                  <td class="num aprender-ancha">517</td>
+                  <td class="num">$&nbsp;92.836.700</td>
+                  <td class="num">11,9&nbsp;%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <ul class="s-puntos aprender-puntos" role="list">
+        <li>
+          <h3 class="s-h3">Entrega el estudio retrospectivo</h3>
+          <p>Entre 12 y 24 meses de glosas en un informe: causas, plazos incumplidos y dinero recuperable estimado.</p>
+        </li>
+        <li>
+          <h3 class="s-h3">Prueba cada regla antes de activarla</h3>
+          <p>Una regla nueva se evalúa primero sobre cuentas pasadas y corre en paralelo, sin tocar la operación, hasta que se mide.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+@file index.html
+@brief Sitio público de ReviGlosas: una sola página que ofrece el servicio a las IPS. Barra de navegación, héroe con
+la bandeja del producto, las secciones (problema, prevenir, momentos, defender, respuesta, aprender, seguridad,
+empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantallas muestran datos sintéticos.
+@author Santiago Caicedo
+-->
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReviGlosas: pre-auditoría de cuentas médicas y defensa de glosas para IPS</title>
+    <meta
+      name="description"
+      content="ReviGlosas detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles. Para clínicas y hospitales de Colombia."
+    />
+    <meta name="theme-color" content="#1b2430" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="ReviGlosas" />
+    <meta property="og:title" content="ReviGlosas: pre-auditoría de cuentas médicas y defensa de glosas para IPS" />
+    <meta
+      property="og:description"
+      content="Detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!--ESTILOS-->
+    <!--GUIONES-->
+  </head>
+  <body>
+    <a class="s-saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="s-nav" data-abierto="false">
+      <div class="s-envoltura">
+        <a class="s-marca" href="#heroe" aria-label="ReviGlosas, ir al inicio">
+          <svg viewBox="0 0 44 14" aria-hidden="true" focusable="false">
+            <path d="M7 0l7 7-7 7-7-7z" fill="#ff8a80" />
+            <path d="M22 0.75l7.25 12.75h-14.5z" fill="#f2b441" />
+            <circle cx="37.25" cy="7" r="6.5" fill="#6fcf97" />
+          </svg>
+          ReviGlosas
+        </a>
+        <button class="s-nav-menu" type="button" aria-expanded="false" aria-controls="nav-enlaces" aria-label="Abrir el menú">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path class="s-nav-raya s-nav-raya--1" d="M3 7h14" />
+            <path class="s-nav-raya s-nav-raya--2" d="M3 13h14" />
+          </svg>
+        </button>
+        <nav class="s-nav-enlaces" id="nav-enlaces" aria-label="Secciones">
+          <a href="#prevenir">Prevenir</a>
+          <a href="#defender">Defender</a>
+          <a href="#aprender">Aprender</a>
+          <a href="#seguridad">Seguridad</a>
+          <a href="#empezar">Cómo empezar</a>
+          <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
+        </nav>
+        <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">

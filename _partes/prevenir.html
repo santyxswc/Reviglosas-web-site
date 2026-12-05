@@ -1,0 +1,131 @@
+<!--
+@file prevenir.html
+@brief Sección «prevenir» del sitio público: qué compara la pre-auditoría y, como prueba, las observaciones de la
+cuenta SINT2 del prototipo aprobado (la observación 1 completa, con su evidencia y su fuente al margen, y el arranque
+de la 2). Datos sintéticos.
+@author Santiago Caicedo
+-->
+<section id="prevenir" class="s-seccion" data-fondo="hoja">
+  <div class="s-envoltura">
+    <div class="s-rejilla">
+      <div class="prevenir-texto">
+        <div class="s-encabezado">
+          <h2 class="s-h2">Cada cuenta, revisada antes de radicar</h2>
+          <p class="s-entrada">
+            ReviGlosas compara la factura y el RIPS con el contrato, la tarifa pactada, las autorizaciones y los
+            soportes, con la versión vigente en la fecha del servicio.
+          </p>
+        </div>
+
+        <ul class="s-puntos prevenir-puntos" role="list">
+          <li>
+            <h3 class="s-h3">Ejecuta el validador del Ministerio</h3>
+            <p>No lo reemplaza: corre el MUV desde el agente y muestra el resultado junto a las observaciones.</p>
+          </li>
+          <li>
+            <h3 class="s-h3">Ordena por valor en riesgo</h3>
+            <p>El semáforo dice qué corregir, qué revisar y qué radicar. Primero va lo que más pesa.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="s-hoja rg-ui prevenir-hoja"
+        role="img"
+        aria-label="Observaciones de la pre-auditoría de la factura SINT2, evaluada con las reglas 2026.11-3 y con el contrato, las tarifas y los CUPS vigentes el 20 de octubre de 2026. Servicio 1 del RIPS: apoyo diagnóstico 871121, radiografía de tórax, prestado el 20 de octubre de 2026 y facturado por $ 1.250.000; $ 2.438.000 en riesgo. Observación 1, regla AUT-001, severidad alta, familia AU, Autorizaciones: falta el número de autorización del apoyo diagnóstico; $ 1.250.000 en riesgo. El contrato exige autorización previa para este servicio y el RIPS no informa el número de autorización. Qué hacer: informar el número de autorización en el RIPS o gestionar la autorización con la ERP antes de radicar. Evidencia al margen: el contrato exige autorización previa desde el 1 de enero de 2026 y el número de autorización en el RIPS está vacío. Fuente al margen: contrato CT-SIN001-CAP, servicios con autorización previa, versión vigente el 20 de octubre de 2026; regla AUT-001, versión 3, familia AU del Manual Único, Resolución 2284 de 2023, Anexo 3. Debajo empieza la observación 2, regla TAR-001, severidad alta, familia TA, Tarifas: el valor facturado supera la tarifa pactada; $ 1.188.000 en riesgo."
+      >
+        <div inert>
+          <div class="seccion-titulo prevenir-panel">
+            <p class="prevenir-panel-titulo">2 observaciones de la pre-auditoría</p>
+            <span class="meta">Evaluada hoy a las 9:35 a. m. · reglas 2026.11-3 · contrato, tarifas y CUPS vigentes el 20 oct. 2026</span>
+          </div>
+
+          <div class="servicio-cabecera prevenir-servicio">
+            <p class="prevenir-servicio-titulo">Servicio 1 del RIPS · apoyo diagnóstico <code>871121</code>, radiografía de tórax</p>
+            <span class="tenue">Usuario L. M. T. · prestado el 20 oct. 2026 · facturado $&nbsp;1.250.000</span>
+            <span class="cifra">$&nbsp;2.438.000 en riesgo</span>
+          </div>
+
+          <ol class="observaciones">
+            <li class="observacion">
+              <span class="numero">1</span>
+              <div class="cuerpo">
+                <div class="cabeza">
+                  <p class="prevenir-observacion-titulo">Falta el número de autorización del apoyo diagnóstico</p>
+                  <p class="valor">$&nbsp;1.250.000<small>en riesgo</small></p>
+                </div>
+                <p class="meta">
+                  <code>AUT-001</code><span class="etiqueta alta">Severidad alta</span><span class="etiqueta">AU · Autorizaciones</span>
+                </p>
+                <p class="lectura">El contrato exige autorización previa para este servicio y el RIPS no informa el número de autorización.</p>
+                <p class="lectura que-hacer">
+                  <b>Qué hacer:</b> informe el número de autorización en el RIPS o gestione la autorización con la ERP antes de radicar.
+                </p>
+                <div class="pie">
+                  <button class="boton secundario" type="button">Justificar</button>
+                </div>
+              </div>
+              <div class="al-margen">
+                <div class="prevenir-margen-titulo">Evidencia</div>
+                <dl>
+                  <div>
+                    <dt>El contrato exige autorización previa</dt>
+                    <dd>Sí, desde el 1 ene. 2026</dd>
+                  </div>
+                  <div>
+                    <dt>Número de autorización en el RIPS</dt>
+                    <dd>Vacío</dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>Ubicación en el archivo RIPS</summary>
+                  <code>usuarios[0].servicios.procedimientos[0]</code>
+                </details>
+                <div class="prevenir-margen-titulo">Fuente</div>
+                <p>Contrato CT-SIN001-CAP, servicios con autorización previa, versión vigente el 20 oct. 2026.</p>
+                <p>Regla AUT-001, versión 3. Familia AU del Manual Único, Resolución 2284 de 2023, Anexo 3.</p>
+              </div>
+            </li>
+
+            <li class="observacion prevenir-cortada">
+              <span class="numero">2</span>
+              <div class="cuerpo">
+                <div class="cabeza">
+                  <p class="prevenir-observacion-titulo">El valor facturado supera la tarifa pactada</p>
+                  <p class="valor">$&nbsp;1.188.000<small>en riesgo</small></p>
+                </div>
+                <p class="meta">
+                  <code>TAR-001</code><span class="etiqueta alta">Severidad alta</span><span class="etiqueta">TA · Tarifas</span>
+                </p>
+                <p class="lectura">
+                  El valor unitario facturado, $&nbsp;1.250.000, supera la tarifa pactada de $&nbsp;62.000 vigente en la fecha del servicio.
+                </p>
+                <p class="lectura que-hacer"><b>Qué hacer:</b> corrija el valor o anexe el otrosí que soporta la tarifa.</p>
+              </div>
+              <div class="al-margen">
+                <div class="prevenir-margen-titulo">Evidencia</div>
+                <dl>
+                  <div>
+                    <dt>Valor unitario facturado</dt>
+                    <dd>$&nbsp;1.250.000</dd>
+                  </div>
+                  <div>
+                    <dt>Tarifa pactada el 20 oct. 2026</dt>
+                    <dd>$&nbsp;62.000</dd>
+                  </div>
+                  <div>
+                    <dt>Diferencia en riesgo</dt>
+                    <dd>$&nbsp;1.188.000</dd>
+                  </div>
+                </dl>
+                <div class="prevenir-margen-titulo">Fuente</div>
+                <p>Tarifario del contrato CT-SIN001-CAP, versión 3, vigente desde el 1 ene. 2026.</p>
+                <p>Regla TAR-001, versión 2. Familia TA del Manual Único, Resolución 2284 de 2023, Anexo 3.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

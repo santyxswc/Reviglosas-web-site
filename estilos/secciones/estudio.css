@@ -1,0 +1,397 @@
+/*
+ * @file estudio.css
+ * @brief Sección «estudio»: la composición (título y entrada arriba, formulario a la izquierda y preguntas a la
+ * derecha), los campos del formulario a tamaño de página con los estados del producto (foco, error, relleno
+ * automático, lista desplegable) y la lista de preguntas plegables.
+ * @author Santiago Caicedo
+ */
+
+/* ════════════════ Composición ════════════════ */
+
+/* Dos filas sobre la rejilla de 12: título (7) y entrada (5); debajo, formulario (7) y preguntas (5).
+   Por debajo de 900 px la rejilla de base.css apila todo en el orden del documento. */
+.estudio-rejilla {
+  row-gap: clamp(2rem, 3.4vw, 3rem);
+}
+
+.estudio-titulo,
+.estudio-formulario {
+  grid-column: 1 / span 7;
+}
+
+.estudio-entrada,
+.estudio-preguntas {
+  grid-column: 8 / -1;
+}
+
+/* El formulario deja aire antes de la columna de preguntas: son dos grupos, no tres columnas de campos. */
+@media (min-width: 900px) {
+  .estudio-formulario {
+    padding-right: clamp(0.5rem, 2vw, 2rem);
+  }
+}
+
+/* ════════════════ Formulario ════════════════ */
+
+/* Las columnas dependen del ancho del formulario, no de la ventana: dos donde caben, una en el teléfono. */
+.estudio-formulario {
+  container: estudio-formulario / inline-size;
+  min-width: 0;
+}
+
+.estudio-campos,
+.estudio-envio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1rem, 2.4vw, 1.5rem);
+}
+
+@container estudio-formulario (min-width: 30rem) {
+  .estudio-campos,
+  .estudio-envio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Un campo son tres renglones: etiqueta, control y notas (ayuda y, debajo, el error). */
+.estudio-campo {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  min-width: 0;
+  scroll-margin-top: 1.5rem;
+}
+
+/* Con subrejilla, los tres renglones de dos campos vecinos comparten altura: si una etiqueta parte en dos líneas
+   o aparece un error, los controles de la fila siguen alineados. */
+@supports (grid-template-rows: subgrid) {
+  .estudio-campo {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+
+.estudio-rotulo {
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  padding-bottom: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--c-texto);
+}
+
+.estudio-opcional {
+  font-size: var(--s-t-nota);
+  font-weight: 400;
+  color: var(--c-texto-3);
+}
+
+/* El control del producto (borde de control, radio de 4 px, fondo de hoja) a tamaño de página: 48 px de alto y
+   texto de 16 px, que es lo mínimo para que iOS no amplíe la página al enfocar. */
+.estudio-control {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  padding: 0 0.875rem;
+  border: 1px solid var(--c-borde-control);
+  border-radius: var(--r-control);
+  background-color: var(--c-superficie);
+  color: var(--c-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  appearance: none;
+  transition: border-color var(--s-m-pulso) ease;
+}
+
+.estudio-control:focus-visible {
+  outline: 2px solid var(--c-foco);
+  outline-offset: 2px;
+  border-radius: var(--r-control);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .estudio-control:hover {
+    border-color: var(--c-texto-2);
+  }
+}
+
+/* El error engrosa el borde por dentro para no mover nada; el texto que lo explica va debajo. */
+.estudio-control[aria-invalid='true'] {
+  border-color: var(--c-rojo);
+  box-shadow: inset 0 0 0 1px var(--c-rojo);
+}
+
+/* Relleno automático: el navegador impone su fondo; se cubre con el azul de selección del producto. */
+.estudio-control:is(:autofill, :-webkit-autofill) {
+  -webkit-text-fill-color: var(--c-texto);
+  caret-color: var(--c-enlace);
+  box-shadow: inset 0 0 0 100vmax var(--c-seleccion);
+}
+
+.estudio-control[aria-invalid='true']:is(:autofill, :-webkit-autofill) {
+  box-shadow:
+    inset 0 0 0 1px var(--c-rojo),
+    inset 0 0 0 100vmax var(--c-seleccion);
+}
+
+/* Lista desplegable: sin la flecha del sistema; la dibuja el SVG vecino con el color del texto. */
+.estudio-seleccion {
+  position: relative;
+  min-width: 0;
+}
+
+.estudio-seleccion > select {
+  padding-right: 2.75rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* Mientras no se elige un rango, el texto de la lista va en el tono de las ayudas. */
+.estudio-seleccion > select:has(> option[value='']:checked) {
+  color: var(--c-texto-3);
+}
+
+.estudio-seleccion option {
+  background-color: var(--c-superficie);
+  color: var(--c-texto);
+}
+
+.estudio-seleccion > svg {
+  position: absolute;
+  top: 50%;
+  right: 0.875rem;
+  width: 1rem;
+  height: 1rem;
+  translate: 0 -50%;
+  fill: none;
+  stroke: var(--c-texto-2);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Área de texto: crece con lo escrito (el guion lo hace donde falta field-sizing). En una columna empieza con
+   tres renglones; junto a otro campo empieza con su misma altura, para que la fila quede pareja. */
+textarea.estudio-control {
+  height: auto;
+  min-height: calc(4.5em + 1.375rem + 2px);
+  max-height: 16rem;
+  padding-block: 0.6875rem;
+  resize: vertical;
+  overflow-y: auto;
+  field-sizing: content;
+  scrollbar-width: thin;
+}
+
+@container estudio-formulario (min-width: 30rem) {
+  textarea.estudio-control {
+    min-height: 3rem;
+  }
+}
+
+/* Notas del campo: la ayuda y, debajo, el error. El aire de abajo separa una fila de campos de la siguiente. */
+.estudio-notas {
+  min-width: 0;
+  padding-bottom: 1.25rem;
+}
+
+.estudio-ayuda,
+.estudio-error {
+  margin-top: 0.375rem;
+  font-size: var(--s-t-nota);
+  line-height: 1.45;
+}
+
+.estudio-ayuda {
+  color: var(--c-texto-3);
+}
+
+/* El error lleva la forma del rojo del semáforo (el rombo), el color y la frase: nunca solo el color. */
+.estudio-error {
+  display: flex;
+  gap: 0.4375rem;
+  font-weight: 550;
+  color: var(--c-rojo);
+}
+
+.estudio-error[hidden] {
+  display: none;
+}
+
+.estudio-error::before {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.25rem;
+  background: var(--c-rojo-marca);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* Envío: el botón y, a su lado, lo que va a pasar (antes) o lo que pasó (después). */
+.estudio-envio {
+  row-gap: 0.875rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+@container estudio-formulario (min-width: 30rem) {
+  .estudio-envio > .s-boton {
+    justify-self: start;
+  }
+}
+
+.estudio-aviso-envio {
+  min-width: 0;
+}
+
+.estudio-estado {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.45;
+  color: var(--c-texto);
+  text-wrap: pretty;
+}
+
+.estudio-estado:not(:empty) {
+  animation: estudio-entrar var(--s-m-corta) var(--s-curva-salida);
+}
+
+/* La otra salida, que aparece después de enviar: copiar la solicitud para pegarla en cualquier correo. */
+.estudio-copiar {
+  min-height: 2.75rem;
+  margin-top: 0.625rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--c-borde-control);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--c-texto);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--s-m-pulso) var(--s-curva-salida),
+    background-color var(--s-m-pulso) ease,
+    border-color var(--s-m-pulso) ease;
+}
+
+.estudio-copiar:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .estudio-copiar:hover {
+    background: var(--c-hundido);
+    border-color: var(--c-texto-2);
+  }
+}
+
+/* ════════════════ Preguntas ════════════════ */
+
+.estudio-preguntas {
+  display: grid;
+  gap: clamp(0.75rem, 1.2vw, 1rem);
+  min-width: 0;
+}
+
+/* Apiladas, las preguntas son otro bloque: más aire encima de su título que entre el título y la lista. */
+@media (max-width: 899px) {
+  .estudio-preguntas {
+    margin-top: 1.5rem;
+  }
+}
+
+.estudio-lista {
+  border-bottom: 1px solid var(--c-divisor);
+}
+
+.estudio-lista > li {
+  border-top: 1px solid var(--c-divisor);
+}
+
+/* Toda la fila de la pregunta se pulsa; el marcador del navegador se cambia por la flecha dibujada.
+   La caja sobresale 8 px a cada lado para que el anillo de foco no roce el texto; el texto sigue en la columna. */
+.estudio-pregunta > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 3.5rem;
+  margin-inline: -0.5rem;
+  padding: 0.75rem 0.5rem;
+  list-style: none;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--c-texto);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: var(--r-control);
+  transition: background-color var(--s-m-pulso) ease;
+}
+
+.estudio-pregunta > summary::-webkit-details-marker {
+  display: none;
+}
+
+.estudio-pregunta > summary:focus-visible {
+  outline-offset: 0;
+  border-radius: var(--r-control);
+}
+
+.estudio-flecha {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--c-texto-3);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform var(--s-m-corta) var(--s-curva-mov),
+    scale var(--s-m-pulso) var(--s-curva-salida);
+}
+
+.estudio-pregunta[open] .estudio-flecha {
+  transform: rotate(90deg);
+}
+
+.estudio-pregunta > summary:active .estudio-flecha {
+  scale: 0.85;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .estudio-pregunta > summary:hover {
+    background: var(--c-fondo);
+  }
+
+  .estudio-pregunta > summary:hover .estudio-flecha {
+    stroke: var(--c-texto);
+  }
+}
+
+/* La respuesta aparece con opacidad y un desplazamiento corto; la altura no se anima. */
+.estudio-respuesta {
+  padding: 0.125rem 2.25rem 1.25rem 0;
+  color: var(--c-texto-2);
+  text-wrap: pretty;
+}
+
+.estudio-pregunta[open] > .estudio-respuesta {
+  animation: estudio-entrar var(--s-m-corta) var(--s-curva-salida);
+}
+
+@keyframes estudio-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}

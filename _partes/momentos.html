@@ -1,0 +1,186 @@
+<!--
+@file momentos.html
+@brief Sección «momentos» del sitio público: los tres momentos en que ReviGlosas revisa una misma cuenta (antes de
+facturar, antes de radicar y al radicar), en orden sobre una línea de tiempo. Cada momento lleva su fragmento de
+interfaz del producto: el sello de la cuenta en borrador con lo dejado de cobrar, el sello de la cuenta por radicar con
+sus dos observaciones y la lista de chequeo de soportes del expediente. Datos sintéticos.
+@author Santiago Caicedo
+-->
+<section id="momentos" class="s-seccion">
+  <div class="s-envoltura">
+    <div class="s-encabezado">
+      <h2 class="s-h2 momentos-titulo">Tres revisiones entre el borrador y la radicación</h2>
+      <p class="s-entrada">La misma cuenta se revisa tres veces, cada vez con las reglas que ya se pueden evaluar en ese momento.</p>
+    </div>
+
+    <ol class="momentos-pasos" role="list">
+      <li class="momentos-paso">
+        <span class="momentos-riel" aria-hidden="true"><span class="momentos-marca">1</span></span>
+        <div class="momentos-texto">
+          <h3 class="s-h3">Antes de facturar</h3>
+          <p>Revisa la cuenta en borrador del HIS. Lo realizado que nadie cobró aparece con su valor dejado de cobrar, a la tarifa pactada.</p>
+        </div>
+        <div
+          class="s-hoja rg-ui momentos-fragmento"
+          role="img"
+          aria-label="Revisión de la cuenta en borrador ADM-SINT26, para SIN001. Sello ámbar: amarillo, revisar antes de facturar; dejado de cobrar, 86.000 pesos. Valor de los cargos, 1.164.000 pesos; en riesgo, estimado, 0 pesos. Realizado y no cobrado, una observación: servicio realizado que la cuenta no cobra, 86.000 pesos dejados de cobrar, regla FAC-004, ingreso no cobrado, severidad media. Lo dejado de cobrar no es una glosa probable y no se suma con el valor en riesgo."
+        >
+          <div inert>
+            <div class="vista-previa">
+              <div class="caratula">
+                <div>
+                  <p class="tipo">Cuenta en borrador para SIN001</p>
+                  <p class="momentos-numero">ADM-SINT26</p>
+                </div>
+                <p class="sello ambar compacto">
+                  <span class="sem sem-amarillo">Amarillo</span>
+                  <strong>Revisar antes de facturar</strong>
+                  <span>dejado de cobrar: $&nbsp;86.000</span>
+                </p>
+                <dl class="datos-clave">
+                  <div>
+                    <dt>Valor de los cargos</dt>
+                    <dd>$&nbsp;1.164.000</dd>
+                  </div>
+                  <div>
+                    <dt>En riesgo (estimado)</dt>
+                    <dd>$&nbsp;0</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="desplazable">
+                <p class="momentos-rotulo">Realizado y no cobrado (1)</p>
+                <ol class="observaciones-breves">
+                  <li>
+                    <span class="numero">1</span>
+                    <span class="texto">Servicio realizado que la cuenta no cobra</span>
+                    <span class="cifra momentos-valor">$&nbsp;86.000<small>dejados de cobrar</small></span>
+                    <span class="meta"><code>FAC-004</code> · ingreso no cobrado · severidad media</span>
+                  </li>
+                </ol>
+                <p class="ayuda">Lo dejado de cobrar no es una glosa probable y no se suma con el valor en riesgo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="momentos-paso">
+        <span class="momentos-riel" aria-hidden="true"><span class="momentos-marca">2</span></span>
+        <div class="momentos-texto">
+          <h3 class="s-h3">Antes de radicar</h3>
+          <p>Con la factura y el RIPS, corre las reglas de contrato, tarifa, autorización, cobertura y soportes, y el validador del Ministerio.</p>
+        </div>
+        <div
+          class="s-hoja rg-ui momentos-fragmento"
+          role="img"
+          aria-label="Vista previa de la factura SINT14, por radicar ante SIN002. Sello rojo: corregir antes de radicar, 1.870.400 pesos en riesgo. Valor de la factura, 1.870.400 pesos; contrato CT-SIN002-CAP; validación oficial, rechazada. Una observación bloqueante: el validador oficial reporta reglas de rechazo, 1.870.400 pesos, regla MUV-001. Sin el CUV del validador oficial la factura no se puede radicar."
+        >
+          <div inert>
+            <div class="vista-previa">
+              <div class="caratula">
+                <div>
+                  <p class="tipo">Cuenta por radicar ante SIN002</p>
+                  <p class="momentos-numero">Factura SINT14</p>
+                </div>
+                <p class="sello rojo compacto">
+                  <span class="sem sem-rojo">Rojo</span>
+                  <strong>Corregir antes de radicar</strong>
+                  <span>$&nbsp;1.870.400 en riesgo</span>
+                </p>
+                <dl class="datos-clave">
+                  <div>
+                    <dt>Valor de la factura</dt>
+                    <dd>$&nbsp;1.870.400</dd>
+                  </div>
+                  <div>
+                    <dt>Contrato</dt>
+                    <dd>CT-SIN002-CAP</dd>
+                  </div>
+                  <div>
+                    <dt>Validación oficial</dt>
+                    <dd>Rechazada</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="desplazable">
+                <p class="momentos-rotulo">1 observación bloqueante</p>
+                <ol class="observaciones-breves">
+                  <li>
+                    <span class="numero">1</span>
+                    <span class="texto">El validador oficial reporta reglas de rechazo</span>
+                    <span class="cifra">$&nbsp;1.870.400</span>
+                    <span class="meta"><code>MUV-001</code> · Validación oficial (MUV) · bloqueante</span>
+                  </li>
+                </ol>
+                <p class="ayuda">Sin el CUV del validador oficial la factura no se puede radicar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="momentos-paso">
+        <span class="momentos-riel" aria-hidden="true"><span class="momentos-marca">3</span></span>
+        <div class="momentos-texto">
+          <h3 class="s-h3">Al radicar</h3>
+          <p>Arma el expediente: factura, RIPS y soportes en orden, con tabla de contenido y la lista de chequeo de soportes, en un PDF o un ZIP.</p>
+        </div>
+        <div
+          class="s-hoja rg-ui momentos-fragmento"
+          role="img"
+          aria-label="Lista de chequeo de soportes del expediente de la factura SINT9, todavía provisional. Cuatro soportes exigidos, cada uno con su estado. Resumen de atención de la consulta, EV-2.1.3: cumplida, en la pieza 3, folios 6 a 7. Orden o prescripción del medicamento, EV-2.5.2: falta, no está entre los soportes. Comprobante de recibido del usuario, EV-2.5.3: exceptuada, con nota para la entidad. Orden o prescripción de la internación, EV-2.8.2: justificada, necesita excepción en el cierre."
+        >
+          <div inert>
+            <div class="vista-previa">
+              <div class="caratula">
+                <div>
+                  <p class="tipo">Expediente de la factura SINT9 · provisional</p>
+                  <p class="momentos-numero">Lista de chequeo de soportes</p>
+                </div>
+              </div>
+              <table class="datos momentos-chequeo">
+                <thead>
+                  <tr>
+                    <th scope="col">Soporte exigido</th>
+                    <th scope="col">Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="momentos-soporte">Resumen de atención de la consulta</span>
+                      <span class="momentos-donde"><code>EV-2.1.3</code> · pieza 3, folios&nbsp;6–&#8288;7</span>
+                    </td>
+                    <td><span class="sem sem-verde">Cumplida</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="momentos-soporte">Orden o prescripción del medicamento</span>
+                      <span class="momentos-donde"><code>EV-2.5.2</code> · no está entre los soportes</span>
+                    </td>
+                    <td><span class="sem sem-rojo">Falta</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="momentos-soporte">Comprobante de recibido del usuario</span>
+                      <span class="momentos-donde"><code>EV-2.5.3</code> · con nota para la entidad</span>
+                    </td>
+                    <td><span class="sem sem-amarillo">Exceptuada</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="momentos-soporte">Orden o prescripción de la internación</span>
+                      <span class="momentos-donde"><code>EV-2.8.2</code> · necesita excepción en el cierre</span>
+                    </td>
+                    <td><span class="sem sem-amarillo">Justificada</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>

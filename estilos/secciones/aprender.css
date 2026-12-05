@@ -1,0 +1,195 @@
+/*
+ * @file aprender.css
+ * @brief Estilos de la sección «aprender»: el título y la entrada en una misma fila, la viñeta del tablero ejecutivo
+ * (tabla por ERP con fila de total y causales con más valor glosado, sobre una sola hoja) a la izquierda y los
+ * puntos a la derecha. En pantallas angostas la tabla deja las columnas que caben, como las columnas amplias del
+ * producto, en vez de desplazarse por dentro. Sin movimiento.
+ * @author Santiago Caicedo
+ */
+
+/* ════════════════ Composición ════════════════ */
+
+/* Dos columnas que empiezan a la misma altura: a la izquierda el título y la viñeta; a la derecha, la entrada y
+   los puntos, con el mismo borde izquierdo. */
+.aprender-titulo {
+  grid-column: 1 / span 8;
+}
+
+.aprender-entrada {
+  grid-column: 9 / -1;
+  text-wrap: balance; /* columna angosta: cuatro líneas parejas, sin una palabra suelta al final */
+}
+
+.aprender-tablero {
+  grid-column: 1 / span 8;
+}
+
+.aprender-puntos {
+  grid-column: 9 / -1;
+}
+
+/* Portátil angosto y tableta apaisada: la tabla necesita el ancho completo y los puntos pasan debajo, en fila. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .aprender-titulo {
+    grid-column: 1 / span 7;
+  }
+
+  .aprender-entrada {
+    grid-column: 8 / -1;
+  }
+
+  .aprender-tablero,
+  .aprender-puntos {
+    grid-column: 1 / -1;
+  }
+
+  /* En fila, los títulos ocupan la misma franja para que las frases empiecen a la misma altura. */
+  .aprender-puntos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: clamp(1rem, 2.4vw, 2rem);
+    row-gap: 0.25rem;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    .aprender-puntos > li {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
+/* ════════════════ La viñeta del tablero ════════════════ */
+
+.aprender-tablero .panel-cabecera {
+  padding: var(--e-3) var(--e-4);
+  gap: var(--e-2) var(--e-3);
+}
+
+/* Lo que en el producto es el título de la vista: aquí un párrafo con sus medidas. */
+.aprender-vista {
+  font-size: var(--t-seccion);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+/* Las dos tablas van a sangre sobre la misma hoja, separadas por un filete: la hoja es su único marco. */
+.aprender-bloque + .aprender-bloque {
+  border-top: 1px solid var(--c-divisor);
+}
+
+.aprender-rotulo {
+  padding: var(--e-4) var(--e-4) var(--e-2);
+  font-size: var(--t-base);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+.aprender-tablero .aprender-tabla th:first-child,
+.aprender-tablero .aprender-tabla td:first-child {
+  padding-left: var(--e-4);
+}
+
+.aprender-tablero .aprender-tabla th:last-child,
+.aprender-tablero .aprender-tabla td:last-child {
+  padding-right: var(--e-4);
+}
+
+/* Los encabezados largos («Tasa de glosa inicial») van en dos líneas antes que apretar las cifras, y los de las
+   columnas de cifras se alinean a la derecha, con su columna. */
+.aprender-tablero .aprender-tabla thead th {
+  height: auto;
+  padding-block: 8px;
+  border-top: 1px solid var(--c-divisor);
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+
+.aprender-tablero .aprender-tabla th.num {
+  text-align: right;
+}
+
+.aprender-tablero .aprender-tabla code {
+  font-weight: 500;
+}
+
+.aprender-tablero .aprender-tabla tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Fila de total: un filete firme arriba y las cifras en negrita, como el cierre de una columna de cuentas. */
+.aprender-tablero .aprender-total td {
+  border-top: 1px solid var(--c-borde-control);
+  border-bottom: 0;
+  font-weight: 600;
+}
+
+/* La causal lleva el texto del Manual Único en una línea, cortado con puntos suspensivos si no cabe. */
+.aprender-tablero .aprender-causal {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aprender-nombre,
+.aprender-descripcion {
+  color: var(--c-texto-2);
+}
+
+/* Columnas que solo aparecen cuando hay ancho, como las «columnas amplias» de la bandeja del producto: primero se
+   va el nombre de la ERP (queda su código), después los dos valores que no son el glosado y, en el teléfono más
+   angosto, la tasa de recuperación. La tabla nunca se desplaza por dentro ni se corta. */
+@media (max-width: 819px) {
+  .aprender-nombre {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .aprender-ancha,
+  .aprender-descripcion,
+  .aprender-tablero .panel-cabecera .acciones {
+    display: none;
+  }
+
+  .aprender-tablero .aprender-causal {
+    width: auto;
+    max-width: none;
+  }
+
+  /* En el teléfono los encabezados parten donde haga falta, no solo en el salto previsto. */
+  .aprender-tablero .aprender-tabla thead th {
+    white-space: normal;
+  }
+
+  .aprender-tablero .aprender-tabla thead th br {
+    display: none;
+  }
+}
+
+/* El margen interior de la hoja baja a 12 px, como el del producto en pantallas angostas. */
+@media (max-width: 479px) {
+  .aprender-tablero .panel-cabecera,
+  .aprender-rotulo {
+    padding-inline: var(--e-3);
+  }
+
+  .aprender-tablero .aprender-tabla th:first-child,
+  .aprender-tablero .aprender-tabla td:first-child {
+    padding-left: var(--e-3);
+  }
+
+  .aprender-tablero .aprender-tabla th:last-child,
+  .aprender-tablero .aprender-tabla td:last-child {
+    padding-right: var(--e-3);
+  }
+}
+
+@media (max-width: 359px) {
+  .aprender-media {
+    display: none;
+  }
+}

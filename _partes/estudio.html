@@ -1,0 +1,261 @@
+<!--
+  @file estudio.html
+  @brief Sección «estudio» del sitio público: el formulario de solicitud del estudio retrospectivo, que arma un
+  correo con los datos escritos (no hay servidor), y la lista de preguntas plegables.
+  @author Santiago Caicedo
+-->
+<section id="estudio" class="s-seccion" data-fondo="hoja">
+  <div class="s-envoltura">
+    <div class="s-rejilla estudio-rejilla">
+      <h2 class="s-h2 estudio-titulo" id="estudio-titulo">Solicitud del estudio retrospectivo</h2>
+      <p class="s-entrada estudio-entrada">
+        Cuéntenos de su IPS y le escribimos para definir el alcance y firmar el acuerdo de confidencialidad. No envíe datos de
+        pacientes por este formulario.
+      </p>
+
+      <!-- Sin JavaScript el navegador abre el correo con action="mailto:"; con él, js/estudio.js valida y arma el mensaje. -->
+      <form
+        class="estudio-formulario"
+        id="estudio-formulario"
+        action="mailto:yefsantiagoc@gmail.com?subject=Solicitud%20del%20estudio%20retrospectivo"
+        method="post"
+        enctype="text/plain"
+        data-correo="yefsantiagoc@gmail.com"
+        data-asunto="Solicitud del estudio retrospectivo"
+        aria-labelledby="estudio-titulo"
+      >
+        <div class="estudio-campos">
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-nombre">Nombre</label>
+            <input
+              class="estudio-control"
+              id="estudio-nombre"
+              name="Nombre"
+              type="text"
+              required
+              maxlength="60"
+              autocomplete="name"
+              autocapitalize="words"
+              spellcheck="false"
+              aria-describedby="estudio-nombre-error"
+              data-falta="Escriba su nombre"
+            />
+            <div class="estudio-notas">
+              <p class="estudio-error" id="estudio-nombre-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-cargo">Cargo <span class="estudio-opcional">opcional</span></label>
+            <input
+              class="estudio-control"
+              id="estudio-cargo"
+              name="Cargo"
+              type="text"
+              maxlength="60"
+              autocomplete="organization-title"
+            />
+            <div class="estudio-notas"></div>
+          </div>
+
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-ips">IPS</label>
+            <input
+              class="estudio-control"
+              id="estudio-ips"
+              name="IPS"
+              type="text"
+              required
+              maxlength="100"
+              autocomplete="organization"
+              autocapitalize="words"
+              spellcheck="false"
+              aria-describedby="estudio-ips-error"
+              data-falta="Escriba el nombre de su IPS"
+              data-en-asunto
+            />
+            <div class="estudio-notas">
+              <p class="estudio-error" id="estudio-ips-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-ciudad">Ciudad <span class="estudio-opcional">opcional</span></label>
+            <input
+              class="estudio-control"
+              id="estudio-ciudad"
+              name="Ciudad"
+              type="text"
+              maxlength="40"
+              autocomplete="address-level2"
+              autocapitalize="words"
+              spellcheck="false"
+            />
+            <div class="estudio-notas"></div>
+          </div>
+
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-correo">Correo</label>
+            <input
+              class="estudio-control"
+              id="estudio-correo"
+              name="Correo"
+              type="email"
+              required
+              maxlength="100"
+              autocomplete="email"
+              autocapitalize="none"
+              spellcheck="false"
+              inputmode="email"
+              aria-describedby="estudio-correo-error"
+              data-falta="Escriba el correo donde le respondemos"
+              data-formato="Escriba el correo completo, con arroba y dominio"
+            />
+            <div class="estudio-notas">
+              <p class="estudio-error" id="estudio-correo-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-facturas"
+              >Facturas radicadas al mes <span class="estudio-opcional">opcional</span></label
+            >
+            <div class="estudio-seleccion">
+              <select
+                class="estudio-control"
+                id="estudio-facturas"
+                name="Facturas radicadas al mes"
+                aria-describedby="estudio-facturas-ayuda"
+              >
+                <option value="">Elija un rango</option>
+                <option>Menos de 1.000</option>
+                <option>De 1.000 a 5.000</option>
+                <option>De 5.000 a 20.000</option>
+                <option>Más de 20.000</option>
+                <option>No lo sé</option>
+              </select>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
+            </div>
+            <div class="estudio-notas">
+              <p class="estudio-ayuda" id="estudio-facturas-ayuda">Un aproximado basta.</p>
+            </div>
+          </div>
+
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-his"
+              >Sistema de información (HIS) <span class="estudio-opcional">opcional</span></label
+            >
+            <input
+              class="estudio-control"
+              id="estudio-his"
+              name="Sistema de información (HIS)"
+              type="text"
+              maxlength="60"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div class="estudio-notas"></div>
+          </div>
+
+          <div class="estudio-campo">
+            <label class="estudio-rotulo" for="estudio-mensaje">Mensaje <span class="estudio-opcional">opcional</span></label>
+            <textarea
+              class="estudio-control"
+              id="estudio-mensaje"
+              name="Mensaje"
+              rows="1"
+              maxlength="500"
+              aria-describedby="estudio-mensaje-ayuda estudio-mensaje-error"
+              data-largo="Escriba un mensaje más corto; lo demás puede añadirlo en el correo"
+            ></textarea>
+            <div class="estudio-notas">
+              <p class="estudio-ayuda" id="estudio-mensaje-ayuda">Hasta 500 caracteres, sin datos de pacientes.</p>
+              <p class="estudio-error" id="estudio-mensaje-error" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="estudio-envio">
+          <button class="s-boton" type="submit" aria-describedby="estudio-nota-envio">Enviar la solicitud</button>
+          <div class="estudio-aviso-envio">
+            <p class="s-nota" id="estudio-nota-envio">Al enviar se abre su programa de correo con la solicitud lista.</p>
+            <!-- La página no puede saber si el programa de correo se abrió: el aviso lo dice y ofrece la otra salida.
+                 «{correo}» se cambia por la dirección de data-correo. -->
+            <p
+              class="estudio-estado"
+              id="estudio-estado"
+              role="status"
+              data-enviado="Revise el correo que se abrió y envíelo. Si no se abrió ninguno, copie la solicitud y envíela a {correo}."
+              data-copiada="Solicitud copiada. Péguela en un correo para {correo}."
+              data-sin-copiar="No se pudo copiar. Escriba a {correo} con los datos del formulario."
+            ></p>
+            <button class="estudio-copiar" id="estudio-copiar" type="button" hidden>Copiar la solicitud</button>
+          </div>
+        </div>
+
+        <!-- Los errores que aparecen al salir de un campo se anuncian aquí; al enviar, el foco va al primer error. -->
+        <p class="s-oculto" id="estudio-voz" aria-live="polite"></p>
+      </form>
+
+      <div class="estudio-preguntas">
+        <h3 class="s-h3" id="estudio-preguntas-titulo">Preguntas</h3>
+        <ul class="estudio-lista" role="list" aria-labelledby="estudio-preguntas-titulo">
+          <li>
+            <details class="estudio-pregunta">
+              <summary>
+                <span>¿Hay que cambiar de HIS?</span>
+                <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <p class="estudio-respuesta">No. ReviGlosas trabaja con las exportaciones de FEV y RIPS del sistema que la IPS ya tiene.</p>
+            </details>
+          </li>
+          <li>
+            <details class="estudio-pregunta">
+              <summary>
+                <span>¿Reemplaza el validador del Ministerio?</span>
+                <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <p class="estudio-respuesta">
+                No. Ejecuta el MUV a través del agente y muestra su resultado. Las reglas oficiales no se modifican.
+              </p>
+            </details>
+          </li>
+          <li>
+            <details class="estudio-pregunta">
+              <summary>
+                <span>¿La IA responde las glosas sola?</span>
+                <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <p class="estudio-respuesta">
+                No. Propone un borrador con citas verificadas y otra persona lo aprueba.
+              </p>
+            </details>
+          </li>
+          <li>
+            <details class="estudio-pregunta">
+              <summary>
+                <span>¿Qué se necesita para el estudio?</span>
+                <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <p class="estudio-respuesta">
+                El histórico de glosas con código, valor, fecha y resultado, y los contratos y tarifas vigentes de las
+                principales ERP. Antes de recibir cualquier dato se firma un acuerdo de confidencialidad.
+              </p>
+            </details>
+          </li>
+          <li>
+            <details class="estudio-pregunta">
+              <summary>
+                <span>¿Cuánto cuesta?</span>
+                <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+              </summary>
+              <p class="estudio-respuesta">
+                El valor se define con las cifras del estudio retrospectivo y depende del volumen de facturas de la IPS.
+              </p>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+<!--
+@file seguridad.html
+@brief Sección «seguridad» del sitio público (sobre grafito): el diagrama técnico del recorrido de los datos, desde
+el HIS de la IPS hasta su base de datos, con el contorno de lo que queda en el servidor de la IPS, y la lista de
+los seis controles que protegen los datos clínicos.
+@author Santiago Caicedo
+-->
+<section id="seguridad" class="s-seccion" data-fondo="grafito">
+  <div class="s-envoltura">
+    <div class="s-encabezado seguridad-cabeza">
+      <h2 class="s-h2">Una base y una llave por IPS</h2>
+      <p class="s-entrada">
+        ReviGlosas funciona con el HIS que la IPS ya tiene. Un agente instalado en su servidor lee las exportaciones
+        de FEV y RIPS y las envía cifradas.
+      </p>
+    </div>
+
+    <div class="seguridad-cuerpo">
+      <div
+        class="seguridad-diagrama"
+        role="img"
+        aria-label="Recorrido de los datos. En el servidor de la IPS, el agente lee del HIS las exportaciones de FEV y RIPS, las guarda en una cola cifrada y ejecuta el validador del Ministerio (MUV), que le devuelve el resultado. El agente las envía cifradas, con mTLS, a ReviGlosas, que las guarda en la base de datos de la IPS: una por institución."
+      >
+        <span class="seguridad-servidor"><span class="seguridad-servidor-rotulo">En el servidor de la IPS</span></span>
+
+        <span class="seguridad-caja seguridad-caja--his"><b>HIS de la IPS</b></span>
+
+        <span class="seguridad-flecha seguridad-flecha--lee">
+          <span class="seguridad-flecha-rotulo">FEV y RIPS</span>
+          <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+        </span>
+
+        <span class="seguridad-caja seguridad-caja--agente"><b>Agente</b><span>cola cifrada · mTLS</span></span>
+
+        <span class="seguridad-flecha seguridad-flecha--muv">
+          <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+        </span>
+
+        <span class="seguridad-caja seguridad-caja--muv"><b>Validador del Ministerio (MUV)</b></span>
+
+        <span class="seguridad-flecha seguridad-flecha--envia">
+          <span class="seguridad-flecha-rotulo">envío cifrado</span>
+          <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+        </span>
+
+        <span class="seguridad-caja seguridad-caja--nucleo"><b>ReviGlosas</b></span>
+
+        <span class="seguridad-flecha seguridad-flecha--guarda">
+          <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+        </span>
+
+        <span class="seguridad-caja seguridad-caja--base"><b>Base de datos de la IPS</b><span>una por institución</span></span>
+      </div>
+
+      <dl class="seguridad-controles">
+        <div>
+          <dt class="s-h3">Base de datos por IPS</dt>
+          <dd>Cada institución tiene su base y su llave. Ninguna consulta cruza de una IPS a otra.</dd>
+        </div>
+        <div>
+          <dt class="s-h3">Identificadores cifrados</dt>
+          <dd>Los documentos de los pacientes se cifran campo por campo con la llave de la IPS.</dd>
+        </div>
+        <div>
+          <dt class="s-h3">Lecturas registradas</dt>
+          <dd>Cada consulta de una observación o un soporte queda en una bitácora encadenada por hash.</dd>
+        </div>
+        <div>
+          <dt class="s-h3">Segundo factor</dt>
+          <dd>Obligatorio para los roles que ven datos clínicos.</dd>
+        </div>
+        <div>
+          <dt class="s-h3">Texto seudonimizado</dt>
+          <dd>Ningún texto clínico llega a un modelo de lenguaje sin seudonimizar.</dd>
+        </div>
+        <div>
+          <dt class="s-h3">IA apagada por defecto</dt>
+          <dd>La IA generativa, el OCR y el reconocedor de nombres los enciende la IPS.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

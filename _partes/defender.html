@@ -1,0 +1,106 @@
+<!--
+@file defender.html
+@brief Sección «defender» del sitio público: el plazo de respuesta de una glosa, contado en días hábiles. Arriba, el
+título, la entrada y el hecho con su fuente; debajo, la carátula de la glosa GLO-SINT-1031 del prototipo aprobado con
+su calendario hábil dibujado a escala de página. El calendario es el segundo «momento» del sitio: se cuenta solo al
+entrar en pantalla (js/defender.js). Datos sintéticos.
+@author Santiago Caicedo
+-->
+<section id="defender" class="s-seccion" data-fondo="hoja">
+  <div class="s-envoltura">
+    <div class="s-rejilla defender-cabeza">
+      <h2 class="s-h2 defender-titulo">Cada glosa, con su plazo en días hábiles</h2>
+
+      <p class="s-entrada defender-entrada">
+        El plazo se cuenta desde el día siguiente a la recepción y salta sábados, domingos y festivos. ReviGlosas avisa
+        en los días 7, 12 y 14, mientras todavía hay tiempo.
+      </p>
+
+      <div class="s-hecho defender-hecho">
+        <p class="defender-afirmacion">
+          <b>15&nbsp;días hábiles</b> para
+          <span class="defender-junto">responder.<a class="s-llamada" href="#fuente-3-plazo" aria-label="Fuente 3">3</a></span>
+        </p>
+        <p class="s-fuente" id="fuente-3-plazo"><b>Fuente 3</b> Ley 1438 de 2011, artículo 57. Festivos: Ley 51 de 1983.</p>
+      </div>
+    </div>
+
+    <div
+      class="s-hoja rg-ui defender-hoja"
+      role="img"
+      aria-label="Carátula de la glosa GLO-SINT-1031 de SIN001, EPS Sintética del Pacífico, sobre la factura SINT12, radicada el 15 de octubre de 2026. Sello ámbar, plazo urgente: responder antes del lunes 23 de noviembre; queda 1 día hábil, día 14 de 15. Recibida el jueves 29 de octubre de 2026. Valor glosado: $ 1.255.000. Estado: asignada, ronda 1. Responsable: Gloria Sintética. La aprueba coordinación o auditoría médica. Calendario del plazo de respuesta: 15 días hábiles desde la recepción, según la Ley 1438 de 2011, artículo 57. El día 1 es el viernes 30 de octubre. Los festivos del lunes 2 y el lunes 16 de noviembre están tachados y no cuentan. Hay avisos el día 7 (10 de noviembre), el día 12 (18 de noviembre) y el día 14 (20 de noviembre, que es hoy). Vence el lunes 23 de noviembre, que es el día 15."
+    >
+      <div inert>
+        <div class="caratula">
+          <div>
+            <p class="tipo">Glosa de SIN001 · EPS Sintética del Pacífico sobre la <a href="#defender">factura SINT12</a>, radicada el 15 oct. 2026</p>
+            <p class="defender-numero">GLO-SINT-1031</p>
+          </div>
+          <p class="sello ambar">
+            <span class="sem sem-amarillo">Plazo urgente</span>
+            <strong>Responder antes del lun. 23 nov.</strong>
+            <span>Queda 1 día hábil · día 14 de 15</span>
+          </p>
+          <dl class="datos-clave">
+            <div>
+              <dt>Recibida</dt>
+              <dd>jue. 29 oct. 2026</dd>
+            </div>
+            <div>
+              <dt>Valor glosado</dt>
+              <dd class="grande">$&nbsp;1.255.000</dd>
+            </div>
+            <div>
+              <dt>Estado</dt>
+              <dd>Asignada, ronda 1</dd>
+            </div>
+            <div>
+              <dt>Responsable</dt>
+              <dd>Gloria Sintética (usted)</dd>
+            </div>
+            <div>
+              <dt>La aprueba</dt>
+              <dd>Coordinación o auditoría médica</dd>
+            </div>
+          </dl>
+          <div class="plazo-habil calendario defender-plazo">
+            <div class="plazo-texto urgente">
+              <strong>Queda 1 día hábil para responder</strong>
+              <span>15 días hábiles desde la recepción</span>
+              <span>Ley 1438 de 2011, artículo 57</span>
+            </div>
+            <p class="defender-contador" aria-hidden="true">día <span class="defender-cuenta">14</span> de 15</p>
+            <div
+              class="dias"
+              role="img"
+              aria-label="Calendario del plazo de respuesta: 15 días hábiles desde la recepción, el jueves 29 de octubre. Los festivos del lunes 2 y el lunes 16 de noviembre no cuentan. Hoy, viernes 20 de noviembre, es el día 14. Vence el lunes 23 de noviembre. Avisos: día 7 (10 de noviembre) a usted, día 12 (18 de noviembre) a coordinación y día 14 (hoy) a dirección."
+            >
+              <span class="mes">oct.</span>
+              <span class="semana"><span class="dia inicio">29</span><span class="dia">30</span></span>
+              <span class="mes">nov.</span>
+              <span class="semana">
+                <span class="dia festivo">2</span><span class="dia">3</span><span class="dia">4</span><span class="dia">5</span><span class="dia">6</span>
+              </span>
+              <span class="semana">
+                <span class="dia">9</span><span class="dia con-aviso">10</span><span class="dia">11</span><span class="dia">12</span><span class="dia">13</span>
+              </span>
+              <span class="semana">
+                <span class="dia festivo">16</span><span class="dia">17</span><span class="dia con-aviso">18</span><span class="dia">19</span
+                ><span class="dia hoy con-aviso">20</span>
+              </span>
+              <span class="semana"><span class="dia vence">23</span></span>
+            </div>
+            <ul class="leyenda" aria-hidden="true">
+              <li><i class="l-inicio"></i>recibida</li>
+              <li><i class="l-usado"></i>día hábil transcurrido</li>
+              <li><i class="l-festivo"></i>festivo, no cuenta</li>
+              <li><i class="l-hoy"></i>hoy</li>
+              <li><i class="l-vence"></i>vence</li>
+              <li><i class="l-aviso"></i>aviso (días 7, 12 y 14)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
