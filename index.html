@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
 @file index.html
-@brief Sitio público de ReviGlosas: una sola página que ofrece el servicio a las IPS. Barra de navegación, héroe con
-la bandeja del producto, las secciones (problema, prevenir, momentos, defender, respuesta, aprender, seguridad,
+@brief Sitio público de ReviGlosas: una sola página, sobre negro y con un campo de partículas de fondo, que ofrece
+el servicio a las IPS. Barra de navegación, héroe con la bandeja del producto, las secciones (problema, prevenir, momentos, defender, respuesta, aprender, seguridad,
 empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantallas muestran datos sintéticos.
 @author Santiago Caicedo
 -->
@@ -15,7 +15,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       name="description"
       content="ReviGlosas detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles. Para clínicas y hospitales de Colombia."
     />
-    <meta name="theme-color" content="#1b2430" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content="ReviGlosas" />
@@ -25,6 +25,10 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       content="Detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- La raíz se marca antes de pintar: las entradas al desplazarse solo aplican si hay JavaScript. -->
+    <script>
+      document.documentElement.className = 'js';
+    </script>
     <link rel="stylesheet" href="estilos/tokens.css" />
     <link rel="stylesheet" href="estilos/producto.css" />
     <link rel="stylesheet" href="estilos/base.css" />
@@ -40,6 +44,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
     <link rel="stylesheet" href="estilos/secciones/estudio.css" />
     <link rel="stylesheet" href="estilos/secciones/cierre.css" />
     <script defer src="js/sitio.js"></script>
+    <script defer src="js/campo.js"></script>
     <script defer src="js/heroe.js"></script>
     <script defer src="js/problema.js"></script>
     <script defer src="js/defender.js"></script>
@@ -53,9 +58,9 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <div class="s-envoltura">
         <a class="s-marca" href="#heroe" aria-label="ReviGlosas, ir al inicio">
           <svg viewBox="0 0 44 14" aria-hidden="true" focusable="false">
-            <path d="M7 0l7 7-7 7-7-7z" fill="#ff8a80" />
-            <path d="M22 0.75l7.25 12.75h-14.5z" fill="#f2b441" />
-            <circle cx="37.25" cy="7" r="6.5" fill="#6fcf97" />
+            <path d="M7 0l7 7-7 7-7-7z" fill="#ff5a52" />
+            <path d="M22 0.75l7.25 12.75h-14.5z" fill="#ffb829" />
+            <circle cx="37.25" cy="7" r="6.5" fill="#34d399" />
           </svg>
           ReviGlosas
         </a>
@@ -81,8 +86,9 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="heroe" class="s-seccion heroe" data-fondo="grafito">
         <div class="s-envoltura">
           <div class="heroe-texto">
-            <h1 class="s-display heroe-titulo">Pre-auditoría de cuentas médicas y defensa de glosas para IPS</h1>
+            <h1 class="s-display heroe-titulo"><span class="s-palabra"><span style="--i: 0">Pre-auditoría</span></span> <span class="s-palabra"><span style="--i: 1">de</span></span> <span class="s-palabra"><span style="--i: 2">cuentas</span></span> <span class="s-palabra"><span style="--i: 3">médicas</span></span> <span class="s-palabra"><span style="--i: 4">y</span></span> <span class="s-palabra"><span style="--i: 5">defensa</span></span> <span class="s-palabra"><span style="--i: 6">de</span></span> <span class="s-palabra"><span style="--i: 7">glosas</span></span> <span class="s-palabra"><span style="--i: 8">para</span></span> <span class="s-palabra"><span style="--i: 9">IPS</span></span></h1>
             <div class="heroe-lado">
+              <p class="s-rotulo">Para clínicas y hospitales de Colombia</p>
               <p class="s-entrada">
                 ReviGlosas detecta antes de radicar lo que la ERP va a glosar, y lleva cada glosa con su plazo legal: 15 días
                 hábiles para responder, contados con los festivos de Colombia.
@@ -273,6 +279,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="problema" class="s-seccion" data-fondo="papel">
         <div class="s-envoltura">
           <div class="s-rejilla problema-rejilla">
+            <p class="s-rotulo">El problema</p>
             <h2 class="s-h2 problema-titulo">La plata se queda en el camino</h2>
 
             <p class="problema-declaracion">
@@ -317,6 +324,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
           <div class="s-rejilla">
             <div class="prevenir-texto">
               <div class="s-encabezado">
+                <p class="s-rotulo">Prevenir</p>
                 <h2 class="s-h2">Cada cuenta, revisada antes de radicar</h2>
                 <p class="s-entrada">
                   ReviGlosas compara la factura y el RIPS con el contrato, la tarifa pactada, las autorizaciones y los
@@ -440,6 +448,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="momentos" class="s-seccion">
         <div class="s-envoltura">
           <div class="s-encabezado">
+            <p class="s-rotulo">Prevenir · tres momentos</p>
             <h2 class="s-h2 momentos-titulo">Tres revisiones entre el borrador y la radicación</h2>
             <p class="s-entrada">La misma cuenta se revisa tres veces, cada vez con las reglas que ya se pueden evaluar en ese momento.</p>
           </div>
@@ -619,6 +628,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="defender" class="s-seccion" data-fondo="hoja">
         <div class="s-envoltura">
           <div class="s-rejilla defender-cabeza">
+            <p class="s-rotulo">Defender</p>
             <h2 class="s-h2 defender-titulo">Cada glosa, con su plazo en días hábiles</h2>
 
             <p class="s-entrada defender-entrada">
@@ -719,6 +729,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
         <div class="s-envoltura">
           <div class="s-rejilla respuesta-rejilla">
             <div class="s-encabezado respuesta-cabeza">
+              <p class="s-rotulo">Defender · la respuesta</p>
               <h2 class="s-h2">Respuestas con citas verificadas</h2>
               <p class="s-entrada">
                 ReviGlosas reúne la evidencia de la cuenta y, si la IPS enciende el asistente, propone un borrador por cada
@@ -849,6 +860,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="aprender" class="s-seccion" data-fondo="hoja">
         <div class="s-envoltura">
           <div class="s-rejilla">
+            <p class="s-rotulo">Aprender</p>
             <h2 class="s-h2 aprender-titulo">Mida qué le glosan y por qué</h2>
             <p class="s-entrada aprender-entrada">Cada glosa y cada resultado quedan clasificados por ERP, causal y concepto. Así se corrige la causa y no solo la cuenta.</p>
 
@@ -980,6 +992,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="seguridad" class="s-seccion" data-fondo="grafito">
         <div class="s-envoltura">
           <div class="s-encabezado seguridad-cabeza">
+            <p class="s-rotulo">Seguridad</p>
             <h2 class="s-h2">Una base y una llave por IPS</h2>
             <p class="s-entrada">
               ReviGlosas funciona con el HIS que la IPS ya tiene. Un agente instalado en su servidor lee las exportaciones
@@ -1057,6 +1070,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="empezar" class="s-seccion" data-fondo="papel">
         <div class="s-envoltura">
           <div class="s-encabezado empezar-cabeza">
+            <p class="s-rotulo">Cómo empezar</p>
             <h2 class="s-h2">El estudio retrospectivo va primero</h2>
             <p class="s-entrada">
               Antes de cambiar nada en su operación, ReviGlosas analiza entre 12 y 24&nbsp;meses de glosas de la IPS. No se
@@ -1141,6 +1155,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <section id="estudio" class="s-seccion" data-fondo="hoja">
         <div class="s-envoltura">
           <div class="s-rejilla estudio-rejilla">
+            <p class="s-rotulo">El primer paso</p>
             <h2 class="s-h2 estudio-titulo" id="estudio-titulo">Solicitud del estudio retrospectivo</h2>
             <p class="s-entrada estudio-entrada">
               Cuéntenos de su IPS y le escribimos para definir el alcance y firmar el acuerdo de confidencialidad. No envíe datos de
@@ -1417,9 +1432,9 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
         <div class="cierre-pie">
           <a class="s-marca" href="#heroe" aria-label="ReviGlosas, ir al inicio">
             <svg viewBox="0 0 44 14" aria-hidden="true" focusable="false">
-              <path d="M7 0l7 7-7 7-7-7z" fill="#ff8a80" />
-              <path d="M22 0.75l7.25 12.75h-14.5z" fill="#f2b441" />
-              <circle cx="37.25" cy="7" r="6.5" fill="#6fcf97" />
+              <path d="M7 0l7 7-7 7-7-7z" fill="#ff5a52" />
+              <path d="M22 0.75l7.25 12.75h-14.5z" fill="#ffb829" />
+              <circle cx="37.25" cy="7" r="6.5" fill="#34d399" />
             </svg>
             ReviGlosas
           </a>
