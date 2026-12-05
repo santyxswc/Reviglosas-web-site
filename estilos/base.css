@@ -2,7 +2,8 @@
  * @file base.css
  * @brief Cimientos del sitio público: reinicio, superficies del navegador (selección, barras, foco), tipografía de
  * página, envoltura y secciones, botones y enlaces, la gramática de «hecho con su fuente al margen», la hoja que
- * enmarca las viñetas del producto, la barra de navegación y el pie. Las secciones solo agregan lo propio.
+ * enmarca las viñetas del producto, la barra de navegación, el lienzo del campo de partículas y las entradas al
+ * desplazarse. La página es negra de punta a punta; las secciones solo agregan lo propio.
  * @author Santiago Caicedo
  */
 
@@ -15,14 +16,17 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: var(--f-texto);
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: var(--s-nav);
-  scrollbar-color: var(--c-borde-control) var(--c-fondo);
-  accent-color: var(--c-grafito);
-  caret-color: var(--c-enlace);
+  scroll-behavior: smooth;
+  scrollbar-color: #3a3a44 var(--s-vacio);
+  accent-color: var(--s-iris);
+  caret-color: var(--s-iris-tenue);
+  /* El negro lo pinta la raíz: el campo de partículas va entre este fondo y el contenido. */
+  background: var(--s-vacio);
 }
 
 body {
@@ -30,21 +34,31 @@ body {
   font-size: var(--s-t-cuerpo);
   line-height: 1.55;
   color: var(--c-texto);
-  background: var(--c-fondo);
+  background: transparent;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--c-grafito);
+  background: var(--s-iris);
   color: #ffffff;
 }
 
-[data-fondo='grafito'] ::selection,
-.s-nav ::selection {
-  background: #ffffff;
-  color: var(--c-grafito);
+/* El campo de partículas: un lienzo fijo detrás de todo el contenido. Lo crea js/campo.js. */
+.s-campo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Las viñetas son interfaz clara del producto: su texto no hereda el blanco de la página. */
+.rg-ui {
+  color: var(--c-texto);
+  color-scheme: light;
 }
 
 h1,
@@ -114,7 +128,7 @@ a {
   padding: var(--e-3) var(--e-4);
   border-radius: var(--r-control);
   background: #ffffff;
-  color: var(--c-grafito);
+  color: #000000;
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
@@ -135,26 +149,28 @@ a {
 }
 
 /* Una sección ocupa al menos una pantalla y su contenido va arriba, nunca centrado en vertical.
-   El fondo cambia por sección completa: papel (por defecto), hoja (blanco) o grafito. */
+   Ninguna pinta fondo: todas flotan sobre el mismo negro, con el campo de partículas detrás. */
 .s-seccion {
   position: relative;
   padding-block: var(--s-relleno);
-  background: var(--c-fondo);
 }
 
-/* En un monitor alto la sección no crece con la ventana: se queda en 900 px para no dejar un tercio vacío. */
-@media (min-width: 1024px) and (min-height: 640px) {
-  .s-seccion {
-    min-height: min(100svh, 56.25rem);
-  }
+/* El texto de la página lleva un halo negro: las partículas que pasan por detrás no le quitan lectura. */
+.s-seccion,
+.s-nav {
+  text-shadow: 0 0 0.25em rgb(0 0 0 / 0.85), 0 0 0.9em rgb(0 0 0 / 0.9);
 }
 
-.s-seccion[data-fondo='hoja'] {
-  background: var(--c-superficie);
+.s-seccion .rg-ui,
+.s-seccion .s-boton,
+.s-nav .s-boton,
+.s-seccion input,
+.s-seccion select,
+.s-seccion textarea {
+  text-shadow: none;
 }
 
 .s-seccion[data-fondo='grafito'] {
-  background: var(--c-grafito);
   color: var(--s-sobre-grafito);
 }
 
@@ -162,9 +178,21 @@ a {
 .s-rejilla {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  --s-fila: clamp(2rem, 4vw, 3.5rem);
   column-gap: clamp(1rem, 2.4vw, 2rem);
-  row-gap: clamp(2rem, 4vw, 3.5rem);
+  row-gap: var(--s-fila);
   align-items: start;
+}
+
+/* En un encabezado de dos columnas el rótulo va arriba, a todo lo ancho. */
+.s-encabezado > .s-rotulo {
+  grid-column: 1 / -1;
+}
+
+/* El rótulo de una sección en rejilla ocupa su propia fila, pegado al título aunque la rejilla separe más. */
+.s-rejilla > .s-rotulo {
+  grid-column: 1 / -1;
+  margin-bottom: calc(clamp(1rem, 1.6vw, 1.5rem) - var(--s-fila));
 }
 
 @media (max-width: 899px) {
@@ -185,29 +213,42 @@ a {
 
 .s-display {
   font-size: var(--s-t-display);
-  line-height: 1.02;
-  letter-spacing: -0.022em;
+  line-height: 1;
+  letter-spacing: var(--s-cierre-titulo);
 }
 
 .s-h2 {
   font-size: var(--s-t-h2);
-  line-height: 1.06;
-  letter-spacing: -0.018em;
-  max-width: 18ch;
+  line-height: 1.04;
+  letter-spacing: var(--s-cierre-titulo);
+  max-width: 17ch;
 }
 
 .s-h3 {
   font-size: var(--s-t-h3);
+  font-weight: 450;
   line-height: 1.2;
-  letter-spacing: -0.008em;
+  letter-spacing: -0.02em;
 }
 
 .s-entrada {
   font-size: var(--s-t-entrada);
+  font-weight: var(--s-peso-entrada);
   line-height: 1.45;
   color: var(--c-texto-2);
   max-width: 46ch;
   text-wrap: pretty;
+}
+
+/* Rótulo: una línea corta en mayúsculas y ámbar encima de un bloque. Se usa poco. */
+.s-rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--s-azafran);
+  text-wrap: balance;
 }
 
 .s-cuerpo {
@@ -265,51 +306,44 @@ a {
 
 /* ════════════════ Botones y enlaces ════════════════ */
 
+/* El botón principal es la única mancha de color de la página: una píldora violeta. Uno por pantalla. */
 .s-boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 3rem;
-  padding: 0 1.375rem;
-  border: 1px solid var(--c-grafito);
-  border-radius: var(--r-panel);
-  background: var(--c-grafito);
+  padding: 0 1.5rem;
+  border: 1px solid var(--s-iris);
+  border-radius: var(--s-radio-boton);
+  background: var(--s-iris);
   color: #ffffff;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
     transform var(--s-m-pulso) var(--s-curva-salida),
     background-color var(--s-m-pulso) ease,
-    border-color var(--s-m-pulso) ease;
+    border-color var(--s-m-pulso) ease,
+    box-shadow var(--s-m-corta) ease;
 }
 
 .s-boton:active {
   transform: scale(0.97);
 }
 
+/* El secundario no tiene caja: texto en mayúsculas con un subrayado que se dibuja al pasar el puntero. */
 .s-boton--secundario {
-  background: transparent;
-  color: var(--c-texto);
-  border-color: var(--c-borde-control);
-}
-
-/* Sobre grafito el botón principal se invierte: es la única mancha blanca de la franja. */
-[data-fondo='grafito'] .s-boton,
-.s-nav .s-boton {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: var(--c-grafito);
-}
-
-[data-fondo='grafito'] .s-boton--secundario {
-  background: transparent;
-  border-color: var(--c-lateral-tenue);
-  color: #ffffff;
+  padding-inline: 0.25rem;
+  border-color: transparent;
+  border-radius: 4px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 100% 1px no-repeat;
+  color: var(--c-texto-2);
 }
 
 .s-boton svg {
@@ -321,24 +355,25 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
   .s-boton:hover {
-    background: var(--c-grafito-2);
-    border-color: var(--c-grafito-2);
+    background-color: var(--s-iris-alto);
+    border-color: var(--s-iris-alto);
+    box-shadow: 0 0 0 6px rgb(128 82 255 / 0.18), 0 12px 40px -8px rgb(128 82 255 / 0.6);
+  }
+
+  .s-boton--secundario {
+    background-size: 0 1px;
+    transition:
+      background-size var(--s-m-corta) var(--s-curva-salida),
+      color var(--s-m-pulso) ease,
+      transform var(--s-m-pulso) var(--s-curva-salida);
   }
 
   .s-boton--secundario:hover {
-    background: var(--c-hundido);
-    border-color: var(--c-texto-2);
-  }
-
-  [data-fondo='grafito'] .s-boton:hover,
-  .s-nav .s-boton:hover {
-    background: var(--c-seleccion);
-    border-color: var(--c-seleccion);
-  }
-
-  [data-fondo='grafito'] .s-boton--secundario:hover {
-    background: var(--s-grafito-alto);
-    border-color: #ffffff;
+    background-color: transparent;
+    background-size: 100% 1px;
+    border-color: transparent;
+    box-shadow: none;
+    color: #ffffff;
   }
 
   .s-boton:hover svg {
@@ -440,19 +475,10 @@ a {
    Sin pie de foto: el título de la sección dice qué se ve. */
 .s-hoja {
   background: var(--c-superficie);
-  border: 1px solid var(--c-divisor);
+  border: 0;
   border-radius: var(--s-radio-hoja);
   box-shadow: var(--s-sombra-hoja);
   overflow: hidden;
-}
-
-[data-fondo='hoja'] .s-hoja {
-  background: var(--c-superficie);
-}
-
-[data-fondo='grafito'] .s-hoja {
-  border-color: transparent;
-  box-shadow: var(--s-sombra-hoja-oscura);
 }
 
 /* ════════════════ Barra de navegación ════════════════ */
@@ -462,9 +488,45 @@ a {
   inset: 0 0 auto;
   z-index: 50;
   height: var(--s-nav);
-  background: var(--c-grafito);
+  /* Transparente arriba del todo; al bajar (data-bajo, lo pone sitio.js) toma un negro traslúcido con desenfoque. */
+  background: transparent;
   color: #ffffff;
-  border-bottom: 1px solid var(--s-grafito-divisor);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--s-m-corta) ease,
+    border-color var(--s-m-corta) ease;
+}
+
+.s-nav[data-bajo],
+.s-nav[data-abierto='true'] {
+  background: rgb(0 0 0 / 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+
+/* Una línea ámbar bajo la barra dice cuánto de la página se ha recorrido (donde el navegador lo permite). */
+.s-nav::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--s-azafran);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@keyframes s-avance {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .s-nav::after {
+    animation: s-avance linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
 .s-nav > .s-envoltura {
@@ -500,9 +562,11 @@ a {
 }
 
 .s-nav-enlaces a {
-  color: var(--s-sobre-grafito-2);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  color: var(--s-sobre-grafito-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
   text-decoration: none;
   padding-block: 0.5rem; /* el anillo de foco cabe dentro de la barra */
   transition: color var(--s-m-pulso) ease;
@@ -520,9 +584,9 @@ a {
 
 .s-nav .s-boton {
   min-height: 2.25rem;
-  padding: 0 0.875rem;
-  font-size: 0.875rem;
-  border-radius: var(--r-control);
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  color: #ffffff;
 }
 
 .s-nav-menu {
@@ -558,7 +622,7 @@ a {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: var(--c-grafito);
+    background: var(--s-vacio);
     overflow-y: auto;
     visibility: hidden;
     opacity: 0;
@@ -591,9 +655,10 @@ a {
     min-height: 3.25rem;
     display: flex;
     align-items: center;
-    font-size: 1.25rem;
-    font-stretch: var(--s-ancho-titulo);
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    text-transform: none;
     color: #ffffff;
     border-bottom: 1px solid var(--s-grafito-divisor);
   }
@@ -606,8 +671,10 @@ a {
     margin-top: 1.5rem;
     min-height: 3rem;
     justify-content: center;
-    font-size: 1rem;
-    color: var(--c-grafito);
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    color: #ffffff;
     border-bottom: 0;
   }
 }
@@ -616,6 +683,71 @@ a {
   .s-nav-enlaces .s-boton {
     display: none;
   }
+}
+
+/* ════════════════ Entradas al desplazarse ════════════════ */
+
+/* sitio.js marca con data-entra los bloques de cada sección y, cuando entran en pantalla, con data-visto. Solo
+   aplica si hay JavaScript (html.js) y sin movimiento reducido; si no, todo está en su sitio desde el principio.
+   La transición va en el estado de llegada: ocultar al marcar es inmediato y solo se anima la entrada. Terminada,
+   el guion retira los dos atributos. */
+html.js [data-entra] {
+  opacity: 0;
+  transform: translate3d(0, 2.75rem, 0);
+}
+
+/* Una hoja del producto sube más y crece un poco, como si se acercara desde el fondo. */
+html.js [data-entra='hoja'] {
+  transform: translate3d(0, 4.5rem, 0) scale(0.955);
+  transform-origin: 50% 100%;
+}
+
+html.js [data-entra][data-visto] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--s-m-revela) var(--s-curva-expo),
+    transform var(--s-m-revela) var(--s-curva-expo);
+  transition-delay: calc(var(--orden, 0) * 90ms);
+}
+
+html.js [data-entra='hoja'][data-visto] {
+  transition-duration: 1200ms;
+}
+
+/* Los títulos entran palabra por palabra: cada una sube desde detrás de su propia línea. La caja de afuera
+   recorta y la de adentro sube. En el héroe las palabras vienen partidas en el HTML y entran al cargar. */
+.s-palabra {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0.07em 0.18em;
+  margin: -0.08em -0.07em -0.18em;
+}
+
+.s-palabra > span {
+  display: inline-block;
+}
+
+/* El título no se desvanece ni sube entero: solo sus palabras. */
+html.js [data-entra='titulo'] {
+  opacity: 1;
+  transform: none;
+}
+
+html.js [data-entra='titulo'] .s-palabra > span {
+  transform: translate3d(0, 112%, 0);
+}
+
+html.js [data-entra='titulo'][data-visto] .s-palabra > span {
+  transform: none;
+  transition: transform 1100ms var(--s-curva-expo);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Ya en su sitio, la palabra deja de recortar: los acentos y las colas de las letras quedan libres. */
+.s-palabra[data-lista] {
+  overflow: visible;
 }
 
 /* ════════════════ Movimiento reducido ════════════════ */

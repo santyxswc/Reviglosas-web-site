@@ -3,11 +3,13 @@
  * @brief Tokens del sitio público: las fuentes autoalojadas y los tokens del producto (los mismos del prototipo
  * aprobado, que vive en el repositorio del producto: docs/diseno/prototipos/c-mezcla/tokens.css), más los que solo
  * usa el sitio: escala tipográfica de página, ancho y canal de la envoltura, colores sobre grafito y movimiento.
+ * La página es un escenario negro: los tokens del producto se declaran dos veces, claros para las viñetas (.rg-ui,
+ * que son pantallas reales del producto) y oscuros para todo lo demás (body).
  * @author Santiago Caicedo
  */
 
-/* Una sola familia, IBM Plex (SIL OFL 1.1). La Sans variable trae peso y ancho: el ancho angosto es la voz de
-   los títulos del sitio; el 87,5 %, la de las tablas del producto. La Mono solo va en códigos. */
+/* Una sola familia, IBM Plex (SIL OFL 1.1). La Sans variable trae peso y ancho: los títulos del sitio van en peso
+   400 a gran tamaño; el ancho de 87,5 % es el de las tablas del producto. La Mono solo va en códigos. */
 @font-face {
   font-family: 'Plex';
   src: url('../fuentes/ibm-plex-sans-latin-wdth-normal.woff2') format('woff2-variations');
@@ -30,8 +32,10 @@
   font-display: swap;
 }
 
-:root {
+:root,
+.rg-ui {
   /* ════════ Tokens del producto (no cambiar aquí: salen del prototipo aprobado) ════════ */
+  /* Se declaran también en .rg-ui para que cada viñeta conserve la interfaz clara del producto sobre la página negra. */
 
   /* Neutros grafito: la interfaz es gris; el color se reserva para el estado. */
   --c-superficie: #ffffff;
@@ -115,45 +119,106 @@
   --ancho-riel: 56px;
   --ancho-lista: 304px;
   --ancho-margen: 272px;
+}
 
+:root {
   /* ════════ Tokens del sitio (prefijo --s-) ════════ */
 
   /* Envoltura: un solo ancho y un solo canal, para que los bordes izquierdo y derecho coincidan en toda la página. */
   --s-ancho: 76rem; /* 1216 px */
   --s-canal: clamp(1.25rem, 4vw, 3rem);
   --s-nav: 3.5rem; /* alto de la barra fija */
-  --s-relleno: clamp(4.5rem, 9vw, 7.5rem); /* aire arriba y abajo de cada sección */
+  --s-relleno: clamp(5rem, 10vw, 9rem); /* aire arriba y abajo de cada sección */
 
-  /* Escala de página. Los títulos usan el ancho angosto de Plex; el cuerpo, el ancho normal. */
-  --s-t-display: clamp(2.5rem, 1.35rem + 4.1vw, 4.5rem); /* 40 a 72 px */
-  --s-t-h2: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); /* 32 a 52 px */
-  --s-t-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); /* 19 a 22 px */
-  --s-t-entrada: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); /* 18 a 21 px */
+  /* Escala de página. La jerarquía la da el tamaño, no el peso: títulos enormes en peso 400 y con el interletraje
+     cerrado; la entrada, en peso 300. */
+  --s-t-display: clamp(2.75rem, 0.9rem + 5.4vw, 6rem); /* 44 a 96 px */
+  --s-t-h2: clamp(2.125rem, 1.1rem + 3.3vw, 4.25rem); /* 34 a 68 px */
+  --s-t-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20 a 24 px */
+  --s-t-entrada: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); /* 18 a 22 px */
   --s-t-cuerpo: 1.0625rem; /* 17 px */
   --s-t-nota: 0.875rem; /* 14 px */
-  --s-ancho-titulo: 84%;
-  --s-peso-titulo: 620;
+  --s-ancho-titulo: 100%;
+  --s-peso-titulo: 400;
+  --s-peso-entrada: 300;
+  --s-cierre-titulo: -0.04em; /* interletraje de los títulos */
   --s-medida: 60ch;
 
-  /* Sobre grafito. Los tres estados tienen su tinta clara: las del producto no llegan a 4,5:1 sobre #1b2430. */
-  --s-sobre-grafito: #ffffff; /* 15,65:1 */
-  --s-sobre-grafito-2: #c9d1db; /* 10,16:1 */
-  --s-sobre-grafito-3: #8e99a8; /* 5,42:1 */
-  --s-grafito-divisor: #364354;
-  --s-grafito-alto: #232e3c; /* superficie un paso por encima del grafito */
-  --s-rojo-claro: #ff8a80; /* 6,9:1 sobre grafito */
-  --s-ambar-claro: #f2b441; /* 8,5:1 */
-  --s-verde-claro: #6fcf97; /* 8,2:1 */
+  /* Los tres colores propios del sitio: negro de escenario, un violeta para la acción y un ámbar para el acento. */
+  --s-vacio: #000000;
+  --s-iris: #8052ff; /* texto blanco 4,6:1 */
+  --s-iris-alto: #6f3ff5; /* al pasar el puntero: más oscuro, texto blanco 5,7:1 */
+  --s-iris-tenue: #b9a2ff; /* 9,6:1 sobre negro */
+  --s-azafran: #ffb829; /* 11,9:1 sobre negro */
+
+  /* Sobre el negro. Los tres estados tienen su tinta clara: las del producto no se leen sobre fondo oscuro. */
+  --s-sobre-grafito: #ffffff; /* 21:1 */
+  --s-sobre-grafito-2: #c4c4cc; /* 12,1:1 */
+  --s-sobre-grafito-3: #9a9aa3; /* 7,4:1 */
+  --s-grafito-divisor: #26262d;
+  --s-grafito-alto: #131317; /* superficie un paso por encima del negro */
+  --s-rojo-claro: #ff8a80; /* 9,2:1 sobre negro */
+  --s-ambar-claro: #ffc857; /* 13:1 */
+  --s-verde-claro: #6fe0a5; /* 12,6:1 */
 
   /* Elevación de las hojas del producto sobre la página. */
-  --s-sombra-hoja: 0 1px 0 rgb(23 32 43 / 0.04), 0 12px 32px -8px rgb(23 32 43 / 0.16), 0 32px 64px -24px rgb(23 32 43 / 0.18);
-  --s-sombra-hoja-oscura: 0 0 0 1px rgb(255 255 255 / 0.06), 0 24px 64px -12px rgb(0 0 0 / 0.55);
-  --s-radio-hoja: 10px;
+  /* Una hoja del producto flota sobre el negro: un filo claro y un resplandor violeta muy abierto. */
+  --s-sombra-hoja: 0 0 0 1px rgb(255 255 255 / 0.1), 0 40px 120px -32px rgb(128 82 255 / 0.42), 0 24px 60px -24px rgb(0 0 0 / 0.9);
+  --s-sombra-hoja-oscura: var(--s-sombra-hoja);
+  --s-radio-hoja: 16px;
+  --s-radio-boton: 24px;
 
-  /* Movimiento del sitio: entradas largas solo donde explican algo; todo lo demás, corto. */
+  /* Movimiento del sitio: lo que entra al desplazarse lo hace despacio y con una curva que frena largo; lo que
+     responde a la mano (botones, subrayados) sigue siendo corto. */
   --s-curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
   --s-curva-mov: cubic-bezier(0.77, 0, 0.175, 1);
+  --s-curva-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --s-m-pulso: 160ms; /* presión de un botón */
   --s-m-corta: 220ms; /* subrayados, pasos al pasar el puntero */
   --s-m-entrada: 640ms; /* entrada del héroe y los dos momentos */
+  --s-m-revela: 1000ms; /* bloques y títulos que entran al desplazarse */
+}
+
+/* ════════ La página en negro ════════ */
+
+/* Todo lo que no es una viñeta lee estos valores: los mismos nombres del producto, con tinta clara sobre negro.
+   «Grafito», que en el producto es la tinta más fuerte, aquí es blanco. */
+body {
+  --c-superficie: #0b0b0e;
+  --c-fondo: #000000;
+  --c-hundido: #17171c;
+  --c-divisor: #26262d;
+  --c-borde-control: #7a7a86; /* 4,9:1 sobre negro */
+  --c-texto: #ffffff;
+  --c-texto-2: #c4c4cc; /* 12,1:1 */
+  --c-texto-3: #9a9aa3; /* 7,4:1 */
+  --c-grafito: #ffffff;
+  --c-grafito-2: #e2e2ea;
+  --c-lateral-texto: #c4c4cc;
+  --c-lateral-tenue: #9a9aa3;
+
+  --c-enlace: var(--s-iris-tenue);
+  --c-foco: var(--s-iris-tenue);
+  --c-foco-oscuro: var(--s-iris-tenue);
+  --c-seleccion: #1a1433;
+  --c-seleccion-borde: #43327f;
+
+  --c-rojo: #ff8a80;
+  --c-rojo-marca: #ff5a52;
+  --c-rojo-fondo: #2a1110;
+  --c-rojo-borde: #6e2b27;
+  --c-ambar: #ffc857;
+  --c-ambar-marca: #ffb829;
+  --c-ambar-fondo: #2a1f08;
+  --c-ambar-borde: #6b5216;
+  --c-verde: #6fe0a5;
+  --c-verde-marca: #34d399;
+  --c-verde-fondo: #0c2419;
+  --c-verde-borde: #1f5a40;
+  --c-pendiente: #9a9aa3;
+
+  --c-dia-usado: #6a6a76;
+  --c-dia-celda: #1c1c22;
+  --c-dia-hoy: #ffffff;
+  --rayado-festivo: repeating-linear-gradient(135deg, #0b0b0e 0 3px, #2c2c35 3px 5px);
 }
