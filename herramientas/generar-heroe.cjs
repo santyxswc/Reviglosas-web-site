@@ -270,6 +270,14 @@ function regla(p) {
   return semanas;
 }
 
+/* El título se escribe palabra por palabra (caja que recorta y palabra que sube) para que su entrada al cargar sea
+   solo CSS: sin JavaScript se ve igual y un lector de pantalla lee la misma frase. */
+const porPalabras = (frase) =>
+  frase
+    .split(' ')
+    .map((palabra, i) => `<span class="s-palabra"><span style="--i: ${i}">${esc(palabra)}</span></span>`)
+    .join(' ');
+
 const c0 = cuentas[0];
 const obs0 = c0.obs
   .map(
@@ -284,16 +292,17 @@ const obs0 = c0.obs
 
 const html = `<!--
 @file heroe.html
-@brief Héroe del sitio: título, entrada, las dos acciones y la bandeja de pre-auditoría del producto con datos
-sintéticos. La bandeja funciona: al elegir una cuenta, la vista previa muestra su sello, su plazo en días hábiles y
+@brief Héroe del sitio: la primera pantalla es el título, la entrada y las dos acciones, con el campo de partículas
+al lado; debajo sube la bandeja de pre-auditoría del producto con datos sintéticos. La bandeja funciona: al elegir una cuenta, la vista previa muestra su sello, su plazo en días hábiles y
 sus observaciones. Los plazos vienen ya calculados (con el catálogo de festivos del repositorio) en el bloque de datos.
 @author Santiago Caicedo
 -->
 <section id="heroe" class="s-seccion heroe" data-fondo="grafito">
   <div class="s-envoltura">
     <div class="heroe-texto">
-      <h1 class="s-display heroe-titulo">Pre-auditoría de cuentas médicas y defensa de glosas para IPS</h1>
+      <h1 class="s-display heroe-titulo">${porPalabras('Pre-auditoría de cuentas médicas y defensa de glosas para IPS')}</h1>
       <div class="heroe-lado">
+        <p class="s-rotulo">Para clínicas y hospitales de Colombia</p>
         <p class="s-entrada">
           ReviGlosas detecta antes de radicar lo que la ERP va a glosar, y lleva cada glosa con su plazo legal: 15 días
           hábiles para responder, contados con los festivos de Colombia.

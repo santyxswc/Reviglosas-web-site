@@ -1,56 +1,49 @@
 /*
  * @file heroe.css
- * @brief Héroe del sitio sobre grafito: el título a lo ancho en dos líneas, debajo la entrada y las acciones, y
- * después la bandeja del producto, que sangra por el borde inferior de la primera pantalla. Incluye la entrada única
- * al cargar (texto, marco, semáforos y el sello que se estampa) y la versión de tableta y de teléfono.
+ * @brief Héroe del sitio sobre negro. La primera pantalla es solo texto: el título enorme a la izquierda, el rótulo,
+ * la entrada y las acciones; a la derecha queda libre para la figura del campo de partículas. Debajo sube la bandeja
+ * del producto, completa. Incluye la entrada al cargar (el título palabra por palabra, la entrada y las acciones) y
+ * la de la bandeja cuando llega a la pantalla (semáforos fila por fila y el sello que se estampa).
  * @author Santiago Caicedo
  */
 
 /* ════════════════ Composición ════════════════ */
 
 .heroe {
-  display: flex;
-  flex-direction: column;
-  padding-top: calc(var(--s-nav) + clamp(2rem, 6.5vh, 4.5rem));
-  padding-bottom: 0;
-  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: clamp(3rem, 7vw, 6.5rem);
 }
 
-.heroe > .s-envoltura {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2rem, 5vh, 3.5rem);
-  min-height: 0;
-}
-
-/* El título ocupa el ancho en dos líneas; debajo, la entrada a la izquierda y las acciones a la derecha. */
+/* La primera pantalla: el texto ocupa algo más de la mitad izquierda, centrado en vertical. */
 .heroe-texto {
   display: grid;
-  gap: clamp(1.25rem, 2.6vh, 1.75rem);
+  align-content: center;
+  gap: clamp(1.75rem, 4vh, 2.75rem);
+  min-height: min(100svh, 60rem);
+  padding-top: calc(var(--s-nav) + 1.5rem);
+  padding-bottom: clamp(2rem, 7vh, 4.5rem);
 }
 
 .heroe-titulo {
-  max-width: 31ch;
+  font-size: clamp(2.75rem, 0.6rem + 4.6vw, 5.5rem); /* 44 a 88 px */
+  max-width: 9.6em;
 }
 
 .heroe-lado {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  display: grid;
+  gap: 1rem;
 }
 
 .heroe-lado > .s-entrada {
-  flex: 1 1 26rem;
-  max-width: 50ch;
+  max-width: 35rem;
 }
 
 .heroe-acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: clamp(0.75rem, 2vh, 1.5rem);
 }
 
 /* ════════════════ El marco de la bandeja ════════════════ */
@@ -59,8 +52,8 @@
   display: flex;
   flex-direction: column;
   background: var(--c-fondo);
-  border-radius: var(--s-radio-hoja) var(--s-radio-hoja) 0 0;
-  box-shadow: var(--s-sombra-hoja-oscura);
+  border-radius: var(--s-radio-hoja);
+  box-shadow: var(--s-sombra-hoja);
   overflow: hidden;
 }
 
@@ -164,30 +157,6 @@
   font-weight: 600;
 }
 
-/* El fondo grafito sube sobre el pie del marco: la bandeja sigue por debajo de la primera pantalla. */
-.heroe::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 5.5rem;
-  background: linear-gradient(to bottom, rgb(27 36 48 / 0), rgb(27 36 48 / 0.55) 45%, var(--c-grafito) 96%);
-  pointer-events: none;
-}
-
-/* ════════════════ Escritorio: exactamente la primera pantalla ════════════════ */
-
-@media (min-width: 1024px) and (min-height: 640px) {
-  .heroe {
-    height: 100svh;
-    max-height: 60rem;
-  }
-
-  .heroe-marco {
-    flex: 1;
-    min-height: 0;
-  }
-}
-
 /* En un portátil de 1366 px se sueltan dos columnas para que la tabla respire. */
 @media (max-width: 1239px) {
   .rg-ui .heroe-col-erp,
@@ -233,8 +202,11 @@
     display: none;
   }
 
+  /* El marco se corta abajo con un desvanecido: en tableta y teléfono es una muestra, no la bandeja entera. */
   .heroe-marco {
     max-height: 37rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
   }
 
   .rg-ui .heroe-abrir {
@@ -257,12 +229,17 @@
 /* ════════════════ Teléfono: solo la vista previa de la primera cuenta ════════════════ */
 
 @media (max-width: 639px) {
-  .heroe {
-    padding-top: calc(var(--s-nav) + 2rem);
+  .heroe-texto {
+    min-height: min(100svh, 46rem);
   }
 
   .heroe-acciones {
     display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+
+  .heroe-acciones .s-boton:first-child {
     width: 100%;
   }
 
@@ -285,22 +262,15 @@
   }
 }
 
-/* ════════════════ Entrada, una sola vez al cargar ════════════════ */
+/* ════════════════ Entrada ════════════════ */
 
-/* El héroe entra una vez: el título ya está, suben la entrada y el marco, los semáforos se resuelven fila por fila
-   y el sello se estampa. Es la única entrada de la página junto con los dos momentos. Sin animaciones todo queda en
-   su sitio. */
+/* Al cargar, el título entra palabra por palabra (viene partido desde el generador) y detrás suben el rótulo, la entrada y las
+   acciones. La bandeja sube cuando llega a la pantalla, y solo entonces (data-en-escena, lo pone heroe.js) los
+   semáforos se resuelven fila por fila y el sello se estampa. Sin animaciones todo queda en su sitio. */
 @keyframes heroe-subir {
   from {
     opacity: 0;
-    transform: translateY(1rem);
-  }
-}
-
-@keyframes heroe-marco {
-  from {
-    opacity: 0;
-    transform: translateY(3rem);
+    transform: translateY(1.75rem);
   }
 }
 
@@ -319,18 +289,48 @@
   }
 }
 
-/* El título está desde el primer cuadro: es lo que se lee mientras entra lo demás. */
-.heroe-lado {
-  animation: heroe-subir var(--s-m-entrada) var(--s-curva-salida) backwards;
+/* Donde el navegador enlaza animaciones al desplazamiento, la bandeja no «aparece»: llega inclinada desde el fondo
+   y se endereza a medida que sube por la pantalla. En los demás, sube una vez (lo hace sitio.js). */
+@keyframes heroe-acercar {
+  from {
+    opacity: 0.2;
+    transform: perspective(100rem) rotateX(18deg) scale(0.86);
+  }
 }
 
-.heroe-marco {
-  animation: heroe-marco 600ms var(--s-curva-salida) 100ms backwards;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heroe-marco {
+      transform-origin: 50% 100%;
+      animation: heroe-acercar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
 }
 
-.heroe-tabla tbody .sem {
+@keyframes heroe-palabra {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+}
+
+.heroe-titulo .s-palabra > span {
+  animation: heroe-palabra 1100ms var(--s-curva-expo) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 60ms);
+}
+
+.heroe-lado > * {
+  animation: heroe-subir 1000ms var(--s-curva-expo) backwards;
+  animation-delay: calc(520ms + var(--paso, 0) * 110ms);
+}
+
+.heroe-lado > :nth-child(2) { --paso: 1; }
+.heroe-lado > :nth-child(3) { --paso: 2; }
+
+.heroe[data-en-escena] .heroe-tabla tbody .sem {
   animation: heroe-resolver 320ms var(--s-curva-salida) backwards;
-  animation-delay: calc(460ms + var(--fila, 0) * 45ms);
+  animation-delay: calc(520ms + var(--fila, 0) * 45ms);
   transform-origin: left center;
 }
 
@@ -343,30 +343,25 @@
 .heroe-tabla tbody tr:nth-child(8) .sem { --fila: 7; }
 .heroe-tabla tbody tr:nth-child(9) .sem { --fila: 8; }
 
-.heroe-vista .sello {
-  animation: heroe-estampar 280ms var(--s-curva-salida) 820ms backwards;
+.heroe[data-en-escena] .heroe-vista .sello {
+  animation: heroe-estampar 280ms var(--s-curva-salida) 960ms backwards;
   transform-origin: center;
 }
 
-/* Al cambiar de cuenta no se anima nada: es lo que se hace decenas de veces al día en el producto. */
+/* Al cambiar de cuenta no se anima nada: es lo que se hace decenas de veces al día en el producto. Y terminada la
+   entrada (data-entrado) no vuelve a correr aunque la tabla se oculte y reaparezca. */
 .heroe[data-usado] .heroe-vista .sello,
-.heroe[data-usado] .heroe-tabla tbody .sem {
-  animation: none;
-}
-
-/* Terminada la entrada (lo marca heroe.js), no vuelve a correr aunque la tabla se oculte y reaparezca. */
-.heroe[data-entrado] .heroe-lado,
-.heroe[data-entrado] .heroe-marco,
-.heroe[data-entrado] .heroe-tabla tbody .sem,
-.heroe[data-entrado] .heroe-vista .sello {
+.heroe[data-usado] .heroe-tabla tbody .sem,
+.heroe[data-entrado] .heroe-vista .sello,
+.heroe[data-entrado] .heroe-tabla tbody .sem {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroe-lado,
-  .heroe-marco,
-  .heroe-tabla tbody .sem,
-  .heroe-vista .sello {
+  .heroe-titulo .s-palabra > span,
+  .heroe-lado > *,
+  .heroe[data-en-escena] .heroe-tabla tbody .sem,
+  .heroe[data-en-escena] .heroe-vista .sello {
     animation: none;
   }
 }

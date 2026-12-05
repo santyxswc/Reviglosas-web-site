@@ -3,6 +3,7 @@
  * @brief Bandeja interactiva del héroe: al elegir una cuenta (clic, Enter, J/K o flechas), la vista previa muestra
  * su sello, sus datos, su plazo en días hábiles y sus observaciones. Solo dibuja los datos sintéticos del bloque
  * #heroe-datos, que traen los plazos ya calculados; aquí no hay lógica de calendario. El cambio es instantáneo.
+ * También da la señal de la entrada de la bandeja cuando llega a la pantalla.
  * @author Santiago Caicedo
  */
 (function () {
@@ -146,16 +147,27 @@
     if (boton) boton.focus({ preventScroll: true });
   }
 
-  // La entrada ocurre una sola vez. Al terminar se marca la sección para que no vuelva a correr si la tabla se
-  // oculta y reaparece (por ejemplo, al girar el teléfono).
-  var selloInicial = parte('sello');
+  // La entrada de la bandeja ocurre una sola vez, cuando llega a la pantalla: se marca la sección (data-en-escena)
+  // para que los semáforos se resuelvan y el sello se estampe. Al terminar se cierra (data-entrado) para que no
+  // vuelva a correr si la tabla se oculta y reaparece (por ejemplo, al girar el teléfono).
+  var marco = seccion.querySelector('.heroe-marco');
   function cerrarEntrada() {
     seccion.setAttribute('data-entrado', '');
   }
-  if (selloInicial) {
-    selloInicial.addEventListener('animationend', cerrarEntrada, { once: true });
+  if (marco && 'IntersectionObserver' in window) {
+    var alLlegar = new IntersectionObserver(
+      function (entradas) {
+        if (!entradas[0].isIntersecting) return;
+        alLlegar.disconnect();
+        seccion.setAttribute('data-en-escena', '');
+        window.setTimeout(cerrarEntrada, 2400);
+      },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.01 },
+    );
+    alLlegar.observe(marco);
+  } else {
+    cerrarEntrada();
   }
-  window.setTimeout(cerrarEntrada, 2000);
 
   cuerpo.addEventListener('click', function (evento) {
     var fila = evento.target.closest('tr[data-cuenta]');
