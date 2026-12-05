@@ -1,0 +1,7 @@
+# Finales de línea LF en todo el repositorio
+* text=auto eol=lf
+
+# Binarios
+*.woff2 binary
+*.png binary
+*.jpg binary
