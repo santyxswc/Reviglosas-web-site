@@ -2,7 +2,8 @@
  * @file armar.cjs
  * @brief Arma index.html a partir de las partes de _partes: la cabeza (con las hojas de estilo y los guiones que
  * existan), las secciones en orden y el pie. Cada sección vive en _partes/<id>.html, con sus estilos en
- * estilos/secciones/<id>.css y, si tiene comportamiento, su guion en js/<id>.js. No tiene dependencias.
+ * estilos/secciones/<id>.css y, si tiene comportamiento, su guion en js/<id>.js. Los guiones comunes son sitio.js
+ * (menú, barra y entradas al desplazarse) y campo.js (el campo de partículas). No tiene dependencias.
  * Uso: node herramientas/armar.cjs
  * @author Santiago Caicedo
  */
@@ -38,7 +39,7 @@ const hojas = ['estilos/tokens.css', 'estilos/producto.css', 'estilos/base.css']
   .map((ruta) => `    <link rel="stylesheet" href="${ruta}" />`)
   .join('\n');
 
-const guiones = ['sitio', ...ORDEN]
+const guiones = ['sitio', 'campo', ...ORDEN]
   .map((id) => `js/${id}.js`)
   .filter(existe)
   .map((ruta) => `    <script defer src="${ruta}"></script>`)

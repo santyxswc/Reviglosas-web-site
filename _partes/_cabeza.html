@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
 @file index.html
-@brief Sitio público de ReviGlosas: una sola página que ofrece el servicio a las IPS. Barra de navegación, héroe con
-la bandeja del producto, las secciones (problema, prevenir, momentos, defender, respuesta, aprender, seguridad,
+@brief Sitio público de ReviGlosas: una sola página, sobre negro y con un campo de partículas de fondo, que ofrece
+el servicio a las IPS. Barra de navegación, héroe con la bandeja del producto, las secciones (problema, prevenir, momentos, defender, respuesta, aprender, seguridad,
 empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantallas muestran datos sintéticos.
 @author Santiago Caicedo
 -->
@@ -15,7 +15,7 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       name="description"
       content="ReviGlosas detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles. Para clínicas y hospitales de Colombia."
     />
-    <meta name="theme-color" content="#1b2430" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content="ReviGlosas" />
@@ -25,6 +25,10 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       content="Detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- La raíz se marca antes de pintar: las entradas al desplazarse solo aplican si hay JavaScript. -->
+    <script>
+      document.documentElement.className = 'js';
+    </script>
     <!--ESTILOS-->
     <!--GUIONES-->
   </head>
@@ -35,9 +39,9 @@ empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantall
       <div class="s-envoltura">
         <a class="s-marca" href="#heroe" aria-label="ReviGlosas, ir al inicio">
           <svg viewBox="0 0 44 14" aria-hidden="true" focusable="false">
-            <path d="M7 0l7 7-7 7-7-7z" fill="#ff8a80" />
-            <path d="M22 0.75l7.25 12.75h-14.5z" fill="#f2b441" />
-            <circle cx="37.25" cy="7" r="6.5" fill="#6fcf97" />
+            <path d="M7 0l7 7-7 7-7-7z" fill="#ff5a52" />
+            <path d="M22 0.75l7.25 12.75h-14.5z" fill="#ffb829" />
+            <circle cx="37.25" cy="7" r="6.5" fill="#34d399" />
           </svg>
           ReviGlosas
         </a>
