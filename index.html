@@ -1,0 +1,1441 @@
+<!doctype html>
+<!--
+@file index.html
+@brief Sitio público de ReviGlosas: una sola página que ofrece el servicio a las IPS. Barra de navegación, héroe con
+la bandeja del producto, las secciones (problema, prevenir, momentos, defender, respuesta, aprender, seguridad,
+empezar y la solicitud del estudio retrospectivo) y el cierre. Todas las pantallas muestran datos sintéticos.
+@author Santiago Caicedo
+-->
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReviGlosas: pre-auditoría de cuentas médicas y defensa de glosas para IPS</title>
+    <meta
+      name="description"
+      content="ReviGlosas detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles. Para clínicas y hospitales de Colombia."
+    />
+    <meta name="theme-color" content="#1b2430" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="ReviGlosas" />
+    <meta property="og:title" content="ReviGlosas: pre-auditoría de cuentas médicas y defensa de glosas para IPS" />
+    <meta
+      property="og:description"
+      content="Detecta antes de radicar lo que la ERP va a glosar y lleva cada glosa con su plazo legal en días hábiles."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="estilos/tokens.css" />
+    <link rel="stylesheet" href="estilos/producto.css" />
+    <link rel="stylesheet" href="estilos/base.css" />
+    <link rel="stylesheet" href="estilos/secciones/heroe.css" />
+    <link rel="stylesheet" href="estilos/secciones/problema.css" />
+    <link rel="stylesheet" href="estilos/secciones/prevenir.css" />
+    <link rel="stylesheet" href="estilos/secciones/momentos.css" />
+    <link rel="stylesheet" href="estilos/secciones/defender.css" />
+    <link rel="stylesheet" href="estilos/secciones/respuesta.css" />
+    <link rel="stylesheet" href="estilos/secciones/aprender.css" />
+    <link rel="stylesheet" href="estilos/secciones/seguridad.css" />
+    <link rel="stylesheet" href="estilos/secciones/empezar.css" />
+    <link rel="stylesheet" href="estilos/secciones/estudio.css" />
+    <link rel="stylesheet" href="estilos/secciones/cierre.css" />
+    <script defer src="js/sitio.js"></script>
+    <script defer src="js/heroe.js"></script>
+    <script defer src="js/problema.js"></script>
+    <script defer src="js/defender.js"></script>
+    <script defer src="js/seguridad.js"></script>
+    <script defer src="js/estudio.js"></script>
+  </head>
+  <body>
+    <a class="s-saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="s-nav" data-abierto="false">
+      <div class="s-envoltura">
+        <a class="s-marca" href="#heroe" aria-label="ReviGlosas, ir al inicio">
+          <svg viewBox="0 0 44 14" aria-hidden="true" focusable="false">
+            <path d="M7 0l7 7-7 7-7-7z" fill="#ff8a80" />
+            <path d="M22 0.75l7.25 12.75h-14.5z" fill="#f2b441" />
+            <circle cx="37.25" cy="7" r="6.5" fill="#6fcf97" />
+          </svg>
+          ReviGlosas
+        </a>
+        <button class="s-nav-menu" type="button" aria-expanded="false" aria-controls="nav-enlaces" aria-label="Abrir el menú">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path class="s-nav-raya s-nav-raya--1" d="M3 7h14" />
+            <path class="s-nav-raya s-nav-raya--2" d="M3 13h14" />
+          </svg>
+        </button>
+        <nav class="s-nav-enlaces" id="nav-enlaces" aria-label="Secciones">
+          <a href="#prevenir">Prevenir</a>
+          <a href="#defender">Defender</a>
+          <a href="#aprender">Aprender</a>
+          <a href="#seguridad">Seguridad</a>
+          <a href="#empezar">Cómo empezar</a>
+          <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
+        </nav>
+        <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
+      </div>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <section id="heroe" class="s-seccion heroe" data-fondo="grafito">
+        <div class="s-envoltura">
+          <div class="heroe-texto">
+            <h1 class="s-display heroe-titulo">Pre-auditoría de cuentas médicas y defensa de glosas para IPS</h1>
+            <div class="heroe-lado">
+              <p class="s-entrada">
+                ReviGlosas detecta antes de radicar lo que la ERP va a glosar, y lleva cada glosa con su plazo legal: 15 días
+                hábiles para responder, contados con los festivos de Colombia.
+              </p>
+              <p class="heroe-acciones">
+                <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
+                <a class="s-boton s-boton--secundario" href="#prevenir">Ver cómo revisa una cuenta</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="heroe-marco rg-ui" role="group" aria-label="Demostración con datos sintéticos: la bandeja de pre-auditoría y la vista previa de una cuenta, con su sello, su plazo y sus observaciones.">
+            <div class="heroe-barra">
+              <p class="heroe-migas"><span>Cuentas</span><span aria-hidden="true">/</span><b>Bandeja de pre-auditoría</b></p>
+              <p class="heroe-estado">Sin radicar, por prioridad · 9 cuentas</p>
+              <p class="heroe-teclas" aria-hidden="true"><kbd>J</kbd> <kbd>K</kbd> moverse</p>
+            </div>
+
+            <div class="heroe-trabajo">
+              <div class="tabla-marco heroe-tabla">
+                <table class="datos" aria-label="Cuentas sin radicar">
+                  <thead>
+                    <tr>
+                      <th scope="col">Semáforo</th>
+                      <th scope="col">Factura</th>
+                      <th scope="col" class="heroe-col-erp">ERP</th>
+                      <th scope="col" class="num heroe-col-valor">Valor factura</th>
+                      <th scope="col" class="num" aria-sort="descending">En riesgo <span class="orden" aria-hidden="true">▼</span></th>
+                      <th scope="col" class="heroe-col-plazo">Plazo para radicar</th>
+                      <th scope="col" class="heroe-col-vence">Vence</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                      <tr data-cuenta="SINT2" class="activa">
+                        <td><span class="sem sem-rojo">Rojo</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="true" aria-controls="heroe-vista">SINT2</button></td>
+                        <td class="heroe-col-erp">SIN001</td>
+                        <td class="num heroe-col-valor">$&nbsp;2.950.000</td>
+                        <td class="num"><b>$&nbsp;2.438.000</b></td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda urgente" style="--consumido: 91%"><span class="barra"><i></i></span>Quedan 2</span></td>
+                        <td class="heroe-col-vence">mar. 24 nov.</td>
+                      </tr>
+                      <tr data-cuenta="SINT14">
+                        <td><span class="sem sem-rojo">Rojo</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT14</button></td>
+                        <td class="heroe-col-erp">SIN002</td>
+                        <td class="num heroe-col-valor">$&nbsp;1.870.400</td>
+                        <td class="num"><b>$&nbsp;1.870.400</b></td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda" style="--consumido: 73%"><span class="barra"><i></i></span>Quedan 6</span></td>
+                        <td class="heroe-col-vence">lun. 30 nov.</td>
+                      </tr>
+                      <tr data-cuenta="SINT5">
+                        <td><span class="sem sem-amarillo">Amarillo</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT5</button></td>
+                        <td class="heroe-col-erp">SIN003</td>
+                        <td class="num heroe-col-valor">$&nbsp;62.500</td>
+                        <td class="num">$&nbsp;62.500</td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda urgente" style="--consumido: 95%"><span class="barra"><i></i></span>Queda 1</span></td>
+                        <td class="heroe-col-vence">lun. 23 nov.</td>
+                      </tr>
+                      <tr data-cuenta="SINT21">
+                        <td><span class="sem sem-amarillo">Amarillo</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT21</button></td>
+                        <td class="heroe-col-erp">SIN001</td>
+                        <td class="num heroe-col-valor">$&nbsp;412.000</td>
+                        <td class="num">$&nbsp;128.000</td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda" style="--consumido: 64%"><span class="barra"><i></i></span>Quedan 8</span></td>
+                        <td class="heroe-col-vence">mié. 2 dic.</td>
+                      </tr>
+                      <tr data-cuenta="SINT17">
+                        <td><span class="sem sem-amarillo">Amarillo</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT17</button></td>
+                        <td class="heroe-col-erp">SIN002</td>
+                        <td class="num heroe-col-valor">$&nbsp;186.300</td>
+                        <td class="num">$&nbsp;97.500</td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda" style="--consumido: 55%"><span class="barra"><i></i></span>Quedan 10</span></td>
+                        <td class="heroe-col-vence">vie. 4 dic.</td>
+                      </tr>
+                      <tr data-cuenta="SINT9">
+                        <td><span class="sem sem-verde">Verde</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT9</button></td>
+                        <td class="heroe-col-erp">SIN003</td>
+                        <td class="num heroe-col-valor">$&nbsp;2.310.000</td>
+                        <td class="num vacio">$&nbsp;0</td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda urgente" style="--consumido: 86%"><span class="barra"><i></i></span>Quedan 3</span></td>
+                        <td class="heroe-col-vence">mié. 25 nov.</td>
+                      </tr>
+                      <tr data-cuenta="SINT4">
+                        <td><span class="sem sem-verde">Verde</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT4</button></td>
+                        <td class="heroe-col-erp">SIN003</td>
+                        <td class="num heroe-col-valor">$&nbsp;1.106.000</td>
+                        <td class="num vacio">$&nbsp;0</td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda" style="--consumido: 27%"><span class="barra"><i></i></span>Quedan 16</span></td>
+                        <td class="heroe-col-vence">mar. 15 dic.</td>
+                      </tr>
+                      <tr data-cuenta="SINT3">
+                        <td><span class="sem sem-verde">Verde</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT3</button></td>
+                        <td class="heroe-col-erp">SIN003</td>
+                        <td class="num heroe-col-valor">$&nbsp;1.980.000</td>
+                        <td class="num vacio">$&nbsp;0</td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda" style="--consumido: 18%"><span class="barra"><i></i></span>Quedan 18</span></td>
+                        <td class="heroe-col-vence">jue. 17 dic.</td>
+                      </tr>
+                      <tr data-cuenta="SINT10">
+                        <td><span class="sem sem-verde">Verde</span></td>
+                        <td><button class="heroe-abrir" type="button" aria-pressed="false" aria-controls="heroe-vista">SINT10</button></td>
+                        <td class="heroe-col-erp">SIN003</td>
+                        <td class="num heroe-col-valor">$&nbsp;1.465.300</td>
+                        <td class="num vacio">$&nbsp;0</td>
+                        <td class="heroe-col-plazo"><span class="plazo-celda" style="--consumido: 9%"><span class="barra"><i></i></span>Quedan 20</span></td>
+                        <td class="heroe-col-vence">lun. 21 dic.</td>
+                      </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="vista-previa heroe-vista" id="heroe-vista">
+                <div class="caratula">
+                  <div>
+                    <p class="tipo" data-heroe="tipo">Cuenta por radicar ante SIN001</p>
+                    <p class="heroe-factura" data-heroe="factura">Factura SINT2</p>
+                  </div>
+                  <p class="sello rojo compacto" data-heroe="sello">
+                    <span class="sem sem-rojo">Rojo</span>
+                    <strong>Corregir antes de radicar</strong>
+                    <span>$&nbsp;2.438.000 en riesgo</span>
+                  </p>
+                  <dl class="datos-clave">
+                    <div>
+                      <dt>Valor de la factura</dt>
+                      <dd data-heroe="valor">$&nbsp;2.950.000</dd>
+                    </div>
+                    <div>
+                      <dt>Contrato</dt>
+                      <dd data-heroe="contrato">CT-SIN001-CAP</dd>
+                    </div>
+                    <div>
+                      <dt>Validación oficial</dt>
+                      <dd data-heroe="muv">Sin validar</dd>
+                    </div>
+                  </dl>
+                  <div class="plazo-habil regla">
+                    <div class="plazo-texto urgente" data-heroe="plazo">
+                      <strong>Quedan 2 días hábiles para radicar</strong>
+                      <span>Vence el mar. 24 nov. · día 20 de 22</span>
+                    </div>
+                    <div class="dias" role="img" data-heroe="regla" aria-label="Plazo de 22 días hábiles. El día 1 fue el jueves 22 de octubre. Hoy es el día 20. Vence el martes 24 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan.">
+                          <span class="semana" style="--n: 2"><span class="dia usado"><span class="rotulo izq">22 oct.</span></span><span class="dia usado"></span></span>
+                          <span class="semana"><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span></span>
+                          <span class="semana" style="--n: 4.6"><span class="dia festivo"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span></span>
+                          <span class="semana"><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span></span>
+                          <span class="semana" style="--n: 4.6"><span class="dia festivo"></span><span class="dia usado con-aviso"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia hoy con-aviso"><span class="rotulo">hoy</span></span></span>
+                          <span class="semana" style="--n: 2"><span class="dia queda"></span><span class="dia vence"></span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="desplazable">
+                  <p class="heroe-subtitulo" data-heroe="obs-titulo">2 observaciones en 1 servicio</p>
+                  <ol class="observaciones-breves" data-heroe="obs">
+                          <li>
+                            <span class="numero" aria-hidden="true">1</span>
+                            <span class="texto">Falta el número de autorización del apoyo diagnóstico <code>871121</code></span>
+                            <span class="cifra">$&nbsp;1.250.000</span>
+                            <span class="meta"><code>AUT-001</code> · Autorizaciones (AU) · severidad alta</span>
+                          </li>
+                          <li>
+                            <span class="numero" aria-hidden="true">2</span>
+                            <span class="texto">El valor facturado supera la tarifa pactada</span>
+                            <span class="cifra">$&nbsp;1.188.000</span>
+                            <span class="meta"><code>TAR-001</code> · Tarifas (TA) · severidad alta</span>
+                          </li>
+                  </ol>
+                  <p class="ayuda" data-heroe="nota">Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script type="application/json" id="heroe-datos">
+      [{"id":"SINT2","erp":"SIN001","sem":"rojo","palabra":"Rojo","tinta":"rojo","sello":["Corregir antes de radicar","$ 2.438.000 en riesgo"],"valor":"$ 2.950.000","contrato":"CT-SIN001-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 2 días hábiles para radicar","detalle":"Vence el mar. 24 nov. · día 20 de 22","urgente":true,"inicio":"22 oct.","semanas":[{"n":2,"d":"UU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"n":2,"d":"QV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el jueves 22 de octubre. Hoy es el día 20. Vence el martes 24 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"2 observaciones en 1 servicio","obs":[{"texto":"Falta el número de autorización del apoyo diagnóstico","codigo":"871121","cifra":"$ 1.250.000","regla":"AUT-001","meta":"Autorizaciones (AU) · severidad alta"},{"texto":"El valor facturado supera la tarifa pactada","codigo":"","cifra":"$ 1.188.000","regla":"TAR-001","meta":"Tarifas (TA) · severidad alta"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT14","erp":"SIN002","sem":"rojo","palabra":"Rojo","tinta":"rojo","sello":["Corregir antes de radicar","$ 1.870.400 en riesgo"],"valor":"$ 1.870.400","contrato":"CT-SIN002-CAP","muv":"Rechazada","plazo":{"titulo":"Quedan 6 días hábiles para radicar","detalle":"Vence el lun. 30 nov. · día 16 de 22","urgente":false,"inicio":"28 oct.","semanas":[{"n":3,"d":"UUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"n":1,"d":"V"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el miércoles 28 de octubre. Hoy es el día 16. Vence el lunes 30 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"1 observación bloqueante","obs":[{"texto":"El validador oficial reporta reglas de rechazo","codigo":"","cifra":"$ 1.870.400","regla":"MUV-001","meta":"Validación oficial (MUV) · bloqueante"}],"nota":"Sin el CUV del validador oficial la factura no se puede radicar."},{"id":"SINT5","erp":"SIN003","sem":"amarillo","palabra":"Amarillo","tinta":"ambar","sello":["Revisar antes de radicar","$ 62.500 en riesgo"],"valor":"$ 62.500","contrato":"Sin contrato","muv":"Sin validar","plazo":{"titulo":"Queda 1 día hábil para radicar","detalle":"Vence el lun. 23 nov. · día 21 de 22","urgente":true,"inicio":"21 oct.","semanas":[{"n":3,"d":"UUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"n":1,"d":"V"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el miércoles 21 de octubre. Hoy es el día 21. Vence el lunes 23 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"1 observación en la cuenta","obs":[{"texto":"La FEV no tiene CUCON y no aplica ninguna excepción","codigo":"","cifra":"$ 62.500","regla":"CON-001","meta":"Devoluciones (DE) · severidad alta"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT21","erp":"SIN001","sem":"amarillo","palabra":"Amarillo","tinta":"ambar","sello":["Revisar antes de radicar","$ 128.000 en riesgo"],"valor":"$ 412.000","contrato":"CT-SIN001-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 8 días hábiles para radicar","detalle":"Vence el mié. 2 dic. · día 14 de 22","urgente":false,"inicio":"30 oct.","semanas":[{"n":1,"d":"U"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"n":3,"d":"RRV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el viernes 30 de octubre. Hoy es el día 14. Vence el miércoles 2 de diciembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"2 observaciones en 2 servicios","obs":[{"texto":"Pagos moderadores recaudados y no descontados","codigo":"","cifra":"$ 86.000","regla":"FAC-001","meta":"Facturación (FA) · severidad media"},{"texto":"Servicio excluido de la cobertura del contrato","codigo":"","cifra":"$ 42.000","regla":"COB-001","meta":"Cobertura (CO) · severidad alta"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT17","erp":"SIN002","sem":"amarillo","palabra":"Amarillo","tinta":"ambar","sello":["Revisar antes de radicar","$ 97.500 en riesgo"],"valor":"$ 186.300","contrato":"CT-SIN002-CAP","muv":"Aprobada (CUV)","plazo":{"titulo":"Quedan 10 días hábiles para radicar","detalle":"Vence el vie. 4 dic. · día 12 de 22","urgente":false,"inicio":"4 nov.","semanas":[{"n":3,"d":"UUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"d":"RRRRV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el miércoles 4 de noviembre. Hoy es el día 12. Vence el viernes 4 de diciembre. El festivo del 16 de noviembre no cuenta."},"obsTitulo":"1 observación en 1 servicio","obs":[{"texto":"Cantidad cobrada mayor que la registrada como realizada","codigo":"","cifra":"$ 97.500","regla":"FAC-002","meta":"Facturación (FA) · severidad media"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT9","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para radicar","Sin observaciones"],"valor":"$ 2.310.000","contrato":"CT-SIN003-CAP","muv":"Aprobada (CUV)","plazo":{"titulo":"Quedan 3 días hábiles para radicar","detalle":"Vence el mié. 25 nov. · día 19 de 22","urgente":true,"inicio":"23 oct.","semanas":[{"n":1,"d":"U"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"n":3,"d":"QQV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el viernes 23 de octubre. Hoy es el día 19. Vence el miércoles 25 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio y tiene CUV. Puede radicarse."},{"id":"SINT4","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para enviar al MUV","Sin observaciones"],"valor":"$ 1.106.000","contrato":"CT-SIN003-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 16 días hábiles para radicar","detalle":"Vence el mar. 15 dic. · día 6 de 22","urgente":false,"inicio":"12 nov.","semanas":[{"n":2,"d":"UU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"d":"RRRRR"},{"n":4.6,"d":"RFRRR"},{"n":2,"d":"RV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el jueves 12 de noviembre. Hoy es el día 6. Vence el martes 15 de diciembre. Los festivos del 16 de noviembre y el 8 de diciembre no cuentan."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio. Falta la validación oficial."},{"id":"SINT3","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para enviar al MUV","Sin observaciones"],"valor":"$ 1.980.000","contrato":"CT-SIN003-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 18 días hábiles para radicar","detalle":"Vence el jue. 17 dic. · día 4 de 22","urgente":false,"inicio":"17 nov.","semanas":[{"n":4,"d":"UUUH"},{"d":"RRRRR"},{"d":"RRRRR"},{"n":4.6,"d":"RFRRR"},{"n":4,"d":"RRRV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el martes 17 de noviembre. Hoy es el día 4. Vence el jueves 17 de diciembre. El festivo del 8 de diciembre no cuenta."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio. Falta la validación oficial."},{"id":"SINT10","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para enviar al MUV","Sin observaciones"],"valor":"$ 1.465.300","contrato":"CT-SIN003-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 20 días hábiles para radicar","detalle":"Vence el lun. 21 dic. · día 2 de 22","urgente":false,"inicio":"19 nov.","semanas":[{"n":2,"d":"UH"},{"d":"RRRRR"},{"d":"RRRRR"},{"n":4.6,"d":"RFRRR"},{"d":"RRRRR"},{"n":1,"d":"V"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el jueves 19 de noviembre. Hoy es el día 2. Vence el lunes 21 de diciembre. El festivo del 8 de diciembre no cuenta."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio. Falta la validación oficial."}]
+        </script>
+      </section>
+
+      <section id="problema" class="s-seccion" data-fondo="papel">
+        <div class="s-envoltura">
+          <div class="s-rejilla problema-rejilla">
+            <h2 class="s-h2 problema-titulo">La plata se queda en el camino</h2>
+
+            <p class="problema-declaracion">
+              Entre la atención y el pago, una cuenta pasa por facturación, validación, radicación, auditoría de la entidad
+              responsable de pago (ERP), glosas, respuestas y conciliación. Cada paso puede retener el dinero durante meses.
+            </p>
+
+            <ul class="problema-hechos" role="list">
+              <li class="s-hecho problema-hecho">
+                <p class="problema-afirmacion">
+                  Cerca de <b>$&nbsp;25,7&nbsp;billones</b> se les adeudan a 232&nbsp;hospitales y clínicas, y el
+                  <b>58&nbsp;%</b> está en <span class="problema-final">mora.<a class="s-llamada" href="#fuente-1" aria-label="Fuente 1">1</a></span>
+                </p>
+                <p class="s-fuente" id="fuente-1"><b>Fuente 1</b> ACHC, estudio 55 de cartera hospitalaria, corte a diciembre de 2025.</p>
+              </li>
+              <li class="s-hecho problema-hecho">
+                <p class="problema-afirmacion">
+                  Una factura se radica dentro de los <b>22&nbsp;días hábiles</b> siguientes a su
+                  <span class="problema-final">expedición.<a class="s-llamada" href="#fuente-2" aria-label="Fuente 2">2</a></span>
+                </p>
+                <p class="s-fuente" id="fuente-2"><b>Fuente 2</b> Resolución 948 de 2026.</p>
+              </li>
+              <li class="s-hecho problema-hecho">
+                <p class="problema-afirmacion">
+                  Una glosa se responde en <b>15&nbsp;días hábiles</b> desde su recepción. Si el plazo se vence, la ERP puede
+                  darla por <span class="problema-final">aceptada.<a class="s-llamada" href="#fuente-3" aria-label="Fuente 3">3</a></span>
+                </p>
+                <p class="s-fuente" id="fuente-3"><b>Fuente 3</b> Ley 1438 de 2011, artículo 57.</p>
+              </li>
+            </ul>
+
+            <p class="s-cuerpo problema-cierre">
+              Muchas glosas nacen de errores que se pueden corregir antes: una tarifa que no coincide con el contrato, un
+              soporte incompleto, una autorización sin registrar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="prevenir" class="s-seccion" data-fondo="hoja">
+        <div class="s-envoltura">
+          <div class="s-rejilla">
+            <div class="prevenir-texto">
+              <div class="s-encabezado">
+                <h2 class="s-h2">Cada cuenta, revisada antes de radicar</h2>
+                <p class="s-entrada">
+                  ReviGlosas compara la factura y el RIPS con el contrato, la tarifa pactada, las autorizaciones y los
+                  soportes, con la versión vigente en la fecha del servicio.
+                </p>
+              </div>
+
+              <ul class="s-puntos prevenir-puntos" role="list">
+                <li>
+                  <h3 class="s-h3">Ejecuta el validador del Ministerio</h3>
+                  <p>No lo reemplaza: corre el MUV desde el agente y muestra el resultado junto a las observaciones.</p>
+                </li>
+                <li>
+                  <h3 class="s-h3">Ordena por valor en riesgo</h3>
+                  <p>El semáforo dice qué corregir, qué revisar y qué radicar. Primero va lo que más pesa.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="s-hoja rg-ui prevenir-hoja"
+              role="img"
+              aria-label="Observaciones de la pre-auditoría de la factura SINT2, evaluada con las reglas 2026.11-3 y con el contrato, las tarifas y los CUPS vigentes el 20 de octubre de 2026. Servicio 1 del RIPS: apoyo diagnóstico 871121, radiografía de tórax, prestado el 20 de octubre de 2026 y facturado por $ 1.250.000; $ 2.438.000 en riesgo. Observación 1, regla AUT-001, severidad alta, familia AU, Autorizaciones: falta el número de autorización del apoyo diagnóstico; $ 1.250.000 en riesgo. El contrato exige autorización previa para este servicio y el RIPS no informa el número de autorización. Qué hacer: informar el número de autorización en el RIPS o gestionar la autorización con la ERP antes de radicar. Evidencia al margen: el contrato exige autorización previa desde el 1 de enero de 2026 y el número de autorización en el RIPS está vacío. Fuente al margen: contrato CT-SIN001-CAP, servicios con autorización previa, versión vigente el 20 de octubre de 2026; regla AUT-001, versión 3, familia AU del Manual Único, Resolución 2284 de 2023, Anexo 3. Debajo empieza la observación 2, regla TAR-001, severidad alta, familia TA, Tarifas: el valor facturado supera la tarifa pactada; $ 1.188.000 en riesgo."
+            >
+              <div inert>
+                <div class="seccion-titulo prevenir-panel">
+                  <p class="prevenir-panel-titulo">2 observaciones de la pre-auditoría</p>
+                  <span class="meta">Evaluada hoy a las 9:35 a. m. · reglas 2026.11-3 · contrato, tarifas y CUPS vigentes el 20 oct. 2026</span>
+                </div>
+
+                <div class="servicio-cabecera prevenir-servicio">
+                  <p class="prevenir-servicio-titulo">Servicio 1 del RIPS · apoyo diagnóstico <code>871121</code>, radiografía de tórax</p>
+                  <span class="tenue">Usuario L. M. T. · prestado el 20 oct. 2026 · facturado $&nbsp;1.250.000</span>
+                  <span class="cifra">$&nbsp;2.438.000 en riesgo</span>
+                </div>
+
+                <ol class="observaciones">
+                  <li class="observacion">
+                    <span class="numero">1</span>
+                    <div class="cuerpo">
+                      <div class="cabeza">
+                        <p class="prevenir-observacion-titulo">Falta el número de autorización del apoyo diagnóstico</p>
+                        <p class="valor">$&nbsp;1.250.000<small>en riesgo</small></p>
+                      </div>
+                      <p class="meta">
+                        <code>AUT-001</code><span class="etiqueta alta">Severidad alta</span><span class="etiqueta">AU · Autorizaciones</span>
+                      </p>
+                      <p class="lectura">El contrato exige autorización previa para este servicio y el RIPS no informa el número de autorización.</p>
+                      <p class="lectura que-hacer">
+                        <b>Qué hacer:</b> informe el número de autorización en el RIPS o gestione la autorización con la ERP antes de radicar.
+                      </p>
+                      <div class="pie">
+                        <button class="boton secundario" type="button">Justificar</button>
+                      </div>
+                    </div>
+                    <div class="al-margen">
+                      <div class="prevenir-margen-titulo">Evidencia</div>
+                      <dl>
+                        <div>
+                          <dt>El contrato exige autorización previa</dt>
+                          <dd>Sí, desde el 1 ene. 2026</dd>
+                        </div>
+                        <div>
+                          <dt>Número de autorización en el RIPS</dt>
+                          <dd>Vacío</dd>
+                        </div>
+                      </dl>
+                      <details>
+                        <summary>Ubicación en el archivo RIPS</summary>
+                        <code>usuarios[0].servicios.procedimientos[0]</code>
+                      </details>
+                      <div class="prevenir-margen-titulo">Fuente</div>
+                      <p>Contrato CT-SIN001-CAP, servicios con autorización previa, versión vigente el 20 oct. 2026.</p>
+                      <p>Regla AUT-001, versión 3. Familia AU del Manual Único, Resolución 2284 de 2023, Anexo 3.</p>
+                    </div>
+                  </li>
+
+                  <li class="observacion prevenir-cortada">
+                    <span class="numero">2</span>
+                    <div class="cuerpo">
+                      <div class="cabeza">
+                        <p class="prevenir-observacion-titulo">El valor facturado supera la tarifa pactada</p>
+                        <p class="valor">$&nbsp;1.188.000<small>en riesgo</small></p>
+                      </div>
+                      <p class="meta">
+                        <code>TAR-001</code><span class="etiqueta alta">Severidad alta</span><span class="etiqueta">TA · Tarifas</span>
+                      </p>
+                      <p class="lectura">
+                        El valor unitario facturado, $&nbsp;1.250.000, supera la tarifa pactada de $&nbsp;62.000 vigente en la fecha del servicio.
+                      </p>
+                      <p class="lectura que-hacer"><b>Qué hacer:</b> corrija el valor o anexe el otrosí que soporta la tarifa.</p>
+                    </div>
+                    <div class="al-margen">
+                      <div class="prevenir-margen-titulo">Evidencia</div>
+                      <dl>
+                        <div>
+                          <dt>Valor unitario facturado</dt>
+                          <dd>$&nbsp;1.250.000</dd>
+                        </div>
+                        <div>
+                          <dt>Tarifa pactada el 20 oct. 2026</dt>
+                          <dd>$&nbsp;62.000</dd>
+                        </div>
+                        <div>
+                          <dt>Diferencia en riesgo</dt>
+                          <dd>$&nbsp;1.188.000</dd>
+                        </div>
+                      </dl>
+                      <div class="prevenir-margen-titulo">Fuente</div>
+                      <p>Tarifario del contrato CT-SIN001-CAP, versión 3, vigente desde el 1 ene. 2026.</p>
+                      <p>Regla TAR-001, versión 2. Familia TA del Manual Único, Resolución 2284 de 2023, Anexo 3.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="momentos" class="s-seccion">
+        <div class="s-envoltura">
+          <div class="s-encabezado">
+            <h2 class="s-h2 momentos-titulo">Tres revisiones entre el borrador y la radicación</h2>
+            <p class="s-entrada">La misma cuenta se revisa tres veces, cada vez con las reglas que ya se pueden evaluar en ese momento.</p>
+          </div>
+
+          <ol class="momentos-pasos" role="list">
+            <li class="momentos-paso">
+              <span class="momentos-riel" aria-hidden="true"><span class="momentos-marca">1</span></span>
+              <div class="momentos-texto">
+                <h3 class="s-h3">Antes de facturar</h3>
+                <p>Revisa la cuenta en borrador del HIS. Lo realizado que nadie cobró aparece con su valor dejado de cobrar, a la tarifa pactada.</p>
+              </div>
+              <div
+                class="s-hoja rg-ui momentos-fragmento"
+                role="img"
+                aria-label="Revisión de la cuenta en borrador ADM-SINT26, para SIN001. Sello ámbar: amarillo, revisar antes de facturar; dejado de cobrar, 86.000 pesos. Valor de los cargos, 1.164.000 pesos; en riesgo, estimado, 0 pesos. Realizado y no cobrado, una observación: servicio realizado que la cuenta no cobra, 86.000 pesos dejados de cobrar, regla FAC-004, ingreso no cobrado, severidad media. Lo dejado de cobrar no es una glosa probable y no se suma con el valor en riesgo."
+              >
+                <div inert>
+                  <div class="vista-previa">
+                    <div class="caratula">
+                      <div>
+                        <p class="tipo">Cuenta en borrador para SIN001</p>
+                        <p class="momentos-numero">ADM-SINT26</p>
+                      </div>
+                      <p class="sello ambar compacto">
+                        <span class="sem sem-amarillo">Amarillo</span>
+                        <strong>Revisar antes de facturar</strong>
+                        <span>dejado de cobrar: $&nbsp;86.000</span>
+                      </p>
+                      <dl class="datos-clave">
+                        <div>
+                          <dt>Valor de los cargos</dt>
+                          <dd>$&nbsp;1.164.000</dd>
+                        </div>
+                        <div>
+                          <dt>En riesgo (estimado)</dt>
+                          <dd>$&nbsp;0</dd>
+                        </div>
+                      </dl>
+                    </div>
+                    <div class="desplazable">
+                      <p class="momentos-rotulo">Realizado y no cobrado (1)</p>
+                      <ol class="observaciones-breves">
+                        <li>
+                          <span class="numero">1</span>
+                          <span class="texto">Servicio realizado que la cuenta no cobra</span>
+                          <span class="cifra momentos-valor">$&nbsp;86.000<small>dejados de cobrar</small></span>
+                          <span class="meta"><code>FAC-004</code> · ingreso no cobrado · severidad media</span>
+                        </li>
+                      </ol>
+                      <p class="ayuda">Lo dejado de cobrar no es una glosa probable y no se suma con el valor en riesgo.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="momentos-paso">
+              <span class="momentos-riel" aria-hidden="true"><span class="momentos-marca">2</span></span>
+              <div class="momentos-texto">
+                <h3 class="s-h3">Antes de radicar</h3>
+                <p>Con la factura y el RIPS, corre las reglas de contrato, tarifa, autorización, cobertura y soportes, y el validador del Ministerio.</p>
+              </div>
+              <div
+                class="s-hoja rg-ui momentos-fragmento"
+                role="img"
+                aria-label="Vista previa de la factura SINT14, por radicar ante SIN002. Sello rojo: corregir antes de radicar, 1.870.400 pesos en riesgo. Valor de la factura, 1.870.400 pesos; contrato CT-SIN002-CAP; validación oficial, rechazada. Una observación bloqueante: el validador oficial reporta reglas de rechazo, 1.870.400 pesos, regla MUV-001. Sin el CUV del validador oficial la factura no se puede radicar."
+              >
+                <div inert>
+                  <div class="vista-previa">
+                    <div class="caratula">
+                      <div>
+                        <p class="tipo">Cuenta por radicar ante SIN002</p>
+                        <p class="momentos-numero">Factura SINT14</p>
+                      </div>
+                      <p class="sello rojo compacto">
+                        <span class="sem sem-rojo">Rojo</span>
+                        <strong>Corregir antes de radicar</strong>
+                        <span>$&nbsp;1.870.400 en riesgo</span>
+                      </p>
+                      <dl class="datos-clave">
+                        <div>
+                          <dt>Valor de la factura</dt>
+                          <dd>$&nbsp;1.870.400</dd>
+                        </div>
+                        <div>
+                          <dt>Contrato</dt>
+                          <dd>CT-SIN002-CAP</dd>
+                        </div>
+                        <div>
+                          <dt>Validación oficial</dt>
+                          <dd>Rechazada</dd>
+                        </div>
+                      </dl>
+                    </div>
+                    <div class="desplazable">
+                      <p class="momentos-rotulo">1 observación bloqueante</p>
+                      <ol class="observaciones-breves">
+                        <li>
+                          <span class="numero">1</span>
+                          <span class="texto">El validador oficial reporta reglas de rechazo</span>
+                          <span class="cifra">$&nbsp;1.870.400</span>
+                          <span class="meta"><code>MUV-001</code> · Validación oficial (MUV) · bloqueante</span>
+                        </li>
+                      </ol>
+                      <p class="ayuda">Sin el CUV del validador oficial la factura no se puede radicar.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="momentos-paso">
+              <span class="momentos-riel" aria-hidden="true"><span class="momentos-marca">3</span></span>
+              <div class="momentos-texto">
+                <h3 class="s-h3">Al radicar</h3>
+                <p>Arma el expediente: factura, RIPS y soportes en orden, con tabla de contenido y la lista de chequeo de soportes, en un PDF o un ZIP.</p>
+              </div>
+              <div
+                class="s-hoja rg-ui momentos-fragmento"
+                role="img"
+                aria-label="Lista de chequeo de soportes del expediente de la factura SINT9, todavía provisional. Cuatro soportes exigidos, cada uno con su estado. Resumen de atención de la consulta, EV-2.1.3: cumplida, en la pieza 3, folios 6 a 7. Orden o prescripción del medicamento, EV-2.5.2: falta, no está entre los soportes. Comprobante de recibido del usuario, EV-2.5.3: exceptuada, con nota para la entidad. Orden o prescripción de la internación, EV-2.8.2: justificada, necesita excepción en el cierre."
+              >
+                <div inert>
+                  <div class="vista-previa">
+                    <div class="caratula">
+                      <div>
+                        <p class="tipo">Expediente de la factura SINT9 · provisional</p>
+                        <p class="momentos-numero">Lista de chequeo de soportes</p>
+                      </div>
+                    </div>
+                    <table class="datos momentos-chequeo">
+                      <thead>
+                        <tr>
+                          <th scope="col">Soporte exigido</th>
+                          <th scope="col">Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <span class="momentos-soporte">Resumen de atención de la consulta</span>
+                            <span class="momentos-donde"><code>EV-2.1.3</code> · pieza 3, folios&nbsp;6–&#8288;7</span>
+                          </td>
+                          <td><span class="sem sem-verde">Cumplida</span></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="momentos-soporte">Orden o prescripción del medicamento</span>
+                            <span class="momentos-donde"><code>EV-2.5.2</code> · no está entre los soportes</span>
+                          </td>
+                          <td><span class="sem sem-rojo">Falta</span></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="momentos-soporte">Comprobante de recibido del usuario</span>
+                            <span class="momentos-donde"><code>EV-2.5.3</code> · con nota para la entidad</span>
+                          </td>
+                          <td><span class="sem sem-amarillo">Exceptuada</span></td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="momentos-soporte">Orden o prescripción de la internación</span>
+                            <span class="momentos-donde"><code>EV-2.8.2</code> · necesita excepción en el cierre</span>
+                          </td>
+                          <td><span class="sem sem-amarillo">Justificada</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="defender" class="s-seccion" data-fondo="hoja">
+        <div class="s-envoltura">
+          <div class="s-rejilla defender-cabeza">
+            <h2 class="s-h2 defender-titulo">Cada glosa, con su plazo en días hábiles</h2>
+
+            <p class="s-entrada defender-entrada">
+              El plazo se cuenta desde el día siguiente a la recepción y salta sábados, domingos y festivos. ReviGlosas avisa
+              en los días 7, 12 y 14, mientras todavía hay tiempo.
+            </p>
+
+            <div class="s-hecho defender-hecho">
+              <p class="defender-afirmacion">
+                <b>15&nbsp;días hábiles</b> para
+                <span class="defender-junto">responder.<a class="s-llamada" href="#fuente-3-plazo" aria-label="Fuente 3">3</a></span>
+              </p>
+              <p class="s-fuente" id="fuente-3-plazo"><b>Fuente 3</b> Ley 1438 de 2011, artículo 57. Festivos: Ley 51 de 1983.</p>
+            </div>
+          </div>
+
+          <div
+            class="s-hoja rg-ui defender-hoja"
+            role="img"
+            aria-label="Carátula de la glosa GLO-SINT-1031 de SIN001, EPS Sintética del Pacífico, sobre la factura SINT12, radicada el 15 de octubre de 2026. Sello ámbar, plazo urgente: responder antes del lunes 23 de noviembre; queda 1 día hábil, día 14 de 15. Recibida el jueves 29 de octubre de 2026. Valor glosado: $ 1.255.000. Estado: asignada, ronda 1. Responsable: Gloria Sintética. La aprueba coordinación o auditoría médica. Calendario del plazo de respuesta: 15 días hábiles desde la recepción, según la Ley 1438 de 2011, artículo 57. El día 1 es el viernes 30 de octubre. Los festivos del lunes 2 y el lunes 16 de noviembre están tachados y no cuentan. Hay avisos el día 7 (10 de noviembre), el día 12 (18 de noviembre) y el día 14 (20 de noviembre, que es hoy). Vence el lunes 23 de noviembre, que es el día 15."
+          >
+            <div inert>
+              <div class="caratula">
+                <div>
+                  <p class="tipo">Glosa de SIN001 · EPS Sintética del Pacífico sobre la <a href="#defender">factura SINT12</a>, radicada el 15 oct. 2026</p>
+                  <p class="defender-numero">GLO-SINT-1031</p>
+                </div>
+                <p class="sello ambar">
+                  <span class="sem sem-amarillo">Plazo urgente</span>
+                  <strong>Responder antes del lun. 23 nov.</strong>
+                  <span>Queda 1 día hábil · día 14 de 15</span>
+                </p>
+                <dl class="datos-clave">
+                  <div>
+                    <dt>Recibida</dt>
+                    <dd>jue. 29 oct. 2026</dd>
+                  </div>
+                  <div>
+                    <dt>Valor glosado</dt>
+                    <dd class="grande">$&nbsp;1.255.000</dd>
+                  </div>
+                  <div>
+                    <dt>Estado</dt>
+                    <dd>Asignada, ronda 1</dd>
+                  </div>
+                  <div>
+                    <dt>Responsable</dt>
+                    <dd>Gloria Sintética (usted)</dd>
+                  </div>
+                  <div>
+                    <dt>La aprueba</dt>
+                    <dd>Coordinación o auditoría médica</dd>
+                  </div>
+                </dl>
+                <div class="plazo-habil calendario defender-plazo">
+                  <div class="plazo-texto urgente">
+                    <strong>Queda 1 día hábil para responder</strong>
+                    <span>15 días hábiles desde la recepción</span>
+                    <span>Ley 1438 de 2011, artículo 57</span>
+                  </div>
+                  <p class="defender-contador" aria-hidden="true">día <span class="defender-cuenta">14</span> de 15</p>
+                  <div
+                    class="dias"
+                    role="img"
+                    aria-label="Calendario del plazo de respuesta: 15 días hábiles desde la recepción, el jueves 29 de octubre. Los festivos del lunes 2 y el lunes 16 de noviembre no cuentan. Hoy, viernes 20 de noviembre, es el día 14. Vence el lunes 23 de noviembre. Avisos: día 7 (10 de noviembre) a usted, día 12 (18 de noviembre) a coordinación y día 14 (hoy) a dirección."
+                  >
+                    <span class="mes">oct.</span>
+                    <span class="semana"><span class="dia inicio">29</span><span class="dia">30</span></span>
+                    <span class="mes">nov.</span>
+                    <span class="semana">
+                      <span class="dia festivo">2</span><span class="dia">3</span><span class="dia">4</span><span class="dia">5</span><span class="dia">6</span>
+                    </span>
+                    <span class="semana">
+                      <span class="dia">9</span><span class="dia con-aviso">10</span><span class="dia">11</span><span class="dia">12</span><span class="dia">13</span>
+                    </span>
+                    <span class="semana">
+                      <span class="dia festivo">16</span><span class="dia">17</span><span class="dia con-aviso">18</span><span class="dia">19</span
+                      ><span class="dia hoy con-aviso">20</span>
+                    </span>
+                    <span class="semana"><span class="dia vence">23</span></span>
+                  </div>
+                  <ul class="leyenda" aria-hidden="true">
+                    <li><i class="l-inicio"></i>recibida</li>
+                    <li><i class="l-usado"></i>día hábil transcurrido</li>
+                    <li><i class="l-festivo"></i>festivo, no cuenta</li>
+                    <li><i class="l-hoy"></i>hoy</li>
+                    <li><i class="l-vence"></i>vence</li>
+                    <li><i class="l-aviso"></i>aviso (días 7, 12 y 14)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="respuesta" class="s-seccion" data-fondo="papel">
+        <div class="s-envoltura">
+          <div class="s-rejilla respuesta-rejilla">
+            <div class="s-encabezado respuesta-cabeza">
+              <h2 class="s-h2">Respuestas con citas verificadas</h2>
+              <p class="s-entrada">
+                ReviGlosas reúne la evidencia de la cuenta y, si la IPS enciende el asistente, propone un borrador por cada
+                línea glosada. Cada cita se comprueba palabra por palabra contra su fuente.
+              </p>
+            </div>
+
+            <div
+              class="s-hoja rg-ui respuesta-hoja"
+              role="img"
+              aria-label="Respuesta por línea a la glosa GLO-SINT-1031, versión 2, sin guardar. Aviso: borrador del asistente con 5 de 6 citas verificadas, propuesto hoy a las 9:12 a. m. con las normas vigentes el 29 de octubre de 2026 y 4 páginas de soportes; la cita C5 de la línea 2 no está en su fuente y hay que revisarla antes de pedir la aprobación. Línea 1, causal TA0201, Tarifas: consulta 890201, servicio 1 del RIPS, $ 5.000 glosados. Complemento de la ERP: «El valor facturado supera el pactado en el contrato.» Respuesta del Manual Único: RE9702, glosa aceptada al 100 %. Valor aceptado: $ 5.000 de $ 5.000. Argumento: «La IPS acepta la glosa. La consulta 890201 se facturó con un valor distinto al que pacta el contrato CT-SIN001-CAP para la fecha del servicio (cita C1), y la causal TA0201 corresponde a esa diferencia (cita C2).» Las 2 citas están verificadas. Al margen, cita C1: contrato CT-SIN001-CAP, tarifario v3, «890201 Consulta de primera vez por medicina general · valor fijo pactado», verificada. Cita C2: Manual Único, Anexo Técnico 3, texto de la causal TA0201, Resolución 2284 de 2023, verificada. Al pie: para pedir la aprobación, revise la línea 2; el botón «Guardar y pedir aprobación» está desactivado."
+            >
+              <div inert>
+                <div class="aviso asistente">
+                  <svg class="icono" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h6l2.5 2.5V14H4zM6 9l1.5 1.5L10.5 7" /></svg>
+                  <div class="texto">
+                    <strong>Borrador del asistente: 5 de 6 citas verificadas</strong>
+                    <span
+                      >Propuesto hoy a las 9:12 a. m. con las normas vigentes el 29 oct. 2026 (paquete normas-2) y 4 páginas de soportes. La cita C5
+                      de la línea 2 no está en su fuente: revísela antes de pedir la aprobación. El asistente solo propone; la respuesta es suya.</span
+                    >
+                  </div>
+                </div>
+
+                <div class="panel-cabecera">
+                  <p class="respuesta-panel-titulo">Respuesta por línea</p>
+                  <span class="tenue">versión 2, sin guardar</span>
+                  <div class="acciones">
+                    <button class="boton sutil" type="button">Redactar de nuevo con el asistente</button>
+                  </div>
+                </div>
+
+                <div class="linea">
+                  <span class="numero">1</span>
+                  <div class="cuerpo">
+                    <div class="cabeza">
+                      <p class="respuesta-linea-titulo"><code>TA0201</code> · Tarifas</p>
+                      <span class="tenue">Consulta <code>890201</code> · servicio 1 del RIPS</span>
+                      <span class="cifra">$&nbsp;5.000 glosados</span>
+                    </div>
+                    <p class="complemento">Complemento de la ERP: «El valor facturado supera el pactado en el contrato.»</p>
+                    <div class="controles">
+                      <label class="campo"
+                        ><span>Respuesta del Manual Único</span>
+                        <select>
+                          <option>RE9702 · Glosa aceptada al 100 %</option>
+                        </select></label
+                      >
+                      <label class="campo"
+                        ><span>Valor aceptado</span><input value="5.000" inputmode="decimal" /><span class="vista-cifra">$&nbsp;5.000 de $&nbsp;5.000</span></label
+                      >
+                    </div>
+                    <div class="campo">
+                      <span>Argumento</span>
+                      <div class="argumento">
+                        La IPS acepta la glosa. La consulta <code>890201</code> se facturó con un valor distinto al que pacta el contrato CT-SIN001-CAP
+                        para la fecha del servicio <span class="cita">C1</span>, y la causal <code>TA0201</code> corresponde a esa diferencia
+                        <span class="cita">C2</span>.
+                      </div>
+                      <div class="argumento-pie">
+                        <span class="estado-cita verificada"
+                          ><svg viewBox="0 0 12 12" aria-hidden="true">
+                            <circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+                            <path d="m3.6 6.1 1.6 1.6 3.2-3.3" fill="none" stroke="currentColor" stroke-width="1.5" /></svg
+                          >2 citas verificadas</span
+                        ><span>196 caracteres · mínimo 20</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="al-margen">
+                    <div class="nota-cita">
+                      <span class="cita">C1</span>
+                      <span class="fuente">Contrato CT-SIN001-CAP, tarifario v3</span>
+                      <span class="fragmento">«890201 Consulta de primera vez por medicina general · valor fijo pactado»</span>
+                      <span class="procedencia">Vigente desde el 1 ene. 2026; aplica al servicio del 14 oct. 2026</span>
+                      <span class="estado-cita verificada"
+                        ><svg viewBox="0 0 12 12" aria-hidden="true">
+                          <circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+                          <path d="m3.6 6.1 1.6 1.6 3.2-3.3" fill="none" stroke="currentColor" stroke-width="1.5" /></svg
+                        >verificada</span
+                      >
+                    </div>
+                    <div class="nota-cita">
+                      <span class="cita">C2</span>
+                      <span class="fuente">Manual Único, Anexo Técnico 3</span>
+                      <span class="fragmento"
+                        >«TA0201 El cargo por consulta, interconsulta o atención (visita) domiciliaria que viene relacionado o justificado en los soportes de
+                        cobro, presenta diferencias con los valores pactados o establecidos por la norma»</span
+                      >
+                      <span class="procedencia">Resolución 2284 de 2023, catálogo de la IPS vigente el 29 oct. 2026</span>
+                      <span class="estado-cita verificada"
+                        ><svg viewBox="0 0 12 12" aria-hidden="true">
+                          <circle cx="6" cy="6" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+                          <path d="m3.6 6.1 1.6 1.6 3.2-3.3" fill="none" stroke="currentColor" stroke-width="1.5" /></svg
+                        >verificada</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="respuesta-pie">
+                  <span class="respuesta-motivo">Para pedir la aprobación, revise la línea 2</span>
+                  <div class="acciones">
+                    <button class="boton" type="button" aria-disabled="true">Guardar y pedir aprobación</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ul class="s-puntos respuesta-puntos">
+              <li>
+                <h3 class="s-h3">Marca la cita que no aparece</h3>
+                <p>Si un fragmento no está en su fuente, la línea queda marcada y no se puede pedir la aprobación sin revisarla.</p>
+              </li>
+              <li>
+                <h3 class="s-h3">Exige la aprobación de otra persona</h3>
+                <p>Nada se envía a la ERP sin una aprobación registrada.</p>
+              </li>
+              <li>
+                <h3 class="s-h3">Deja la IA apagada por defecto</h3>
+                <p>La IA generativa llega apagada. La IPS decide si la enciende y para qué.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="aprender" class="s-seccion" data-fondo="hoja">
+        <div class="s-envoltura">
+          <div class="s-rejilla">
+            <h2 class="s-h2 aprender-titulo">Mida qué le glosan y por qué</h2>
+            <p class="s-entrada aprender-entrada">Cada glosa y cada resultado quedan clasificados por ERP, causal y concepto. Así se corrige la causa y no solo la cuenta.</p>
+
+            <div
+              class="s-hoja rg-ui aprender-tablero"
+              role="img"
+              aria-label="Tablero ejecutivo del 1 de julio al 30 de septiembre de 2026. Tabla por ERP. SIN001, EPS Sintética del Pacífico: valor radicado 1.842.630.400 pesos, valor glosado 381.424.500, tasa de glosa inicial 20,7 %, valor recuperado 214.360.600, tasa de recuperación 56,2 %. SIN002, EPS Sintética Andina: radicado 1.264.118.900, glosado 180.769.000, tasa de glosa inicial 14,3 %, recuperado 111.715.200, tasa de recuperación 61,8 %. SIN003, Aseguradora SOAT Sintética: radicado 399.312.000, glosado 126.182.600, tasa de glosa inicial 31,6 %, recuperado 48.580.300, tasa de recuperación 38,5 %. SIN004, EPS Sintética del Sur: radicado 976.219.400, glosado 91.764.600, tasa de glosa inicial 9,4 %, recuperado 66.162.300, tasa de recuperación 72,1 %. Total: radicado 4.482.280.700, glosado 780.140.700, tasa de glosa inicial 17,4 %, recuperado 440.818.400, tasa de recuperación 56,5 %. Causales con más valor glosado: TA0201, 1.284 líneas, 191.914.600 pesos, 24,6 % de lo glosado; SO3405, 962 líneas, 141.985.600 pesos, 18,2 %; AU0802, 517 líneas, 92.836.700 pesos, 11,9 %."
+            >
+              <div inert>
+                <div class="panel-cabecera">
+                  <p class="aprender-vista">Tablero ejecutivo</p>
+                  <span class="tenue">1 jul. a 30 sep. 2026</span>
+                  <span class="acciones">
+                    <button class="boton secundario" type="button">Descargar Excel</button>
+                    <button class="boton secundario" type="button">Descargar PDF</button>
+                  </span>
+                </div>
+
+                <div class="aprender-bloque">
+                  <p class="aprender-rotulo">Por ERP</p>
+                  <table class="datos aprender-tabla">
+                    <thead>
+                      <tr>
+                        <th scope="col">ERP</th>
+                        <th scope="col" class="num aprender-ancha">Valor radicado</th>
+                        <th scope="col" class="num">Valor glosado</th>
+                        <th scope="col" class="num">Tasa de glosa <br />inicial</th>
+                        <th scope="col" class="num aprender-ancha">Valor recuperado</th>
+                        <th scope="col" class="num aprender-media">Tasa de <br />recuperación</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>SIN001</code><span class="aprender-nombre"> EPS Sintética del Pacífico</span></td>
+                        <td class="num aprender-ancha">$&nbsp;1.842.630.400</td>
+                        <td class="num">$&nbsp;381.424.500</td>
+                        <td class="num">20,7&nbsp;%</td>
+                        <td class="num aprender-ancha">$&nbsp;214.360.600</td>
+                        <td class="num aprender-media">56,2&nbsp;%</td>
+                      </tr>
+                      <tr>
+                        <td><code>SIN002</code><span class="aprender-nombre"> EPS Sintética Andina</span></td>
+                        <td class="num aprender-ancha">$&nbsp;1.264.118.900</td>
+                        <td class="num">$&nbsp;180.769.000</td>
+                        <td class="num">14,3&nbsp;%</td>
+                        <td class="num aprender-ancha">$&nbsp;111.715.200</td>
+                        <td class="num aprender-media">61,8&nbsp;%</td>
+                      </tr>
+                      <tr>
+                        <td><code>SIN003</code><span class="aprender-nombre"> Aseguradora SOAT Sintética</span></td>
+                        <td class="num aprender-ancha">$&nbsp;399.312.000</td>
+                        <td class="num">$&nbsp;126.182.600</td>
+                        <td class="num">31,6&nbsp;%</td>
+                        <td class="num aprender-ancha">$&nbsp;48.580.300</td>
+                        <td class="num aprender-media">38,5&nbsp;%</td>
+                      </tr>
+                      <tr>
+                        <td><code>SIN004</code><span class="aprender-nombre"> EPS Sintética del Sur</span></td>
+                        <td class="num aprender-ancha">$&nbsp;976.219.400</td>
+                        <td class="num">$&nbsp;91.764.600</td>
+                        <td class="num">9,4&nbsp;%</td>
+                        <td class="num aprender-ancha">$&nbsp;66.162.300</td>
+                        <td class="num aprender-media">72,1&nbsp;%</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr class="aprender-total">
+                        <td>Total</td>
+                        <td class="num aprender-ancha">$&nbsp;4.482.280.700</td>
+                        <td class="num">$&nbsp;780.140.700</td>
+                        <td class="num">17,4&nbsp;%</td>
+                        <td class="num aprender-ancha">$&nbsp;440.818.400</td>
+                        <td class="num aprender-media">56,5&nbsp;%</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+
+                <div class="aprender-bloque">
+                  <p class="aprender-rotulo">Causales con más valor glosado</p>
+                  <table class="datos aprender-tabla">
+                    <thead>
+                      <tr>
+                        <th scope="col">Causal</th>
+                        <th scope="col" class="num aprender-ancha">Líneas</th>
+                        <th scope="col" class="num">Valor glosado</th>
+                        <th scope="col" class="num">Participación</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="aprender-causal"><code>TA0201</code><span class="aprender-descripcion"> El cargo por consulta, interconsulta o atención (visita) domiciliaria que viene relacionado o justificado en los soportes de cobro, presenta diferencias con los valores pactados o establecidos por la norma</span></td>
+                        <td class="num aprender-ancha">1.284</td>
+                        <td class="num">$&nbsp;191.914.600</td>
+                        <td class="num">24,6&nbsp;%</td>
+                      </tr>
+                      <tr>
+                        <td class="aprender-causal"><code>SO3405</code><span class="aprender-descripcion"> Existe ausencia total, parcial o inconsistencia en el resumen de atención</span></td>
+                        <td class="num aprender-ancha">962</td>
+                        <td class="num">$&nbsp;141.985.600</td>
+                        <td class="num">18,2&nbsp;%</td>
+                      </tr>
+                      <tr>
+                        <td class="aprender-causal"><code>AU0802</code><span class="aprender-descripcion"> Los apoyos diagnósticos relacionados o justificados en los soportes de la factura de venta en salud no corresponden con los autorizados</span></td>
+                        <td class="num aprender-ancha">517</td>
+                        <td class="num">$&nbsp;92.836.700</td>
+                        <td class="num">11,9&nbsp;%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <ul class="s-puntos aprender-puntos" role="list">
+              <li>
+                <h3 class="s-h3">Entrega el estudio retrospectivo</h3>
+                <p>Entre 12 y 24 meses de glosas en un informe: causas, plazos incumplidos y dinero recuperable estimado.</p>
+              </li>
+              <li>
+                <h3 class="s-h3">Prueba cada regla antes de activarla</h3>
+                <p>Una regla nueva se evalúa primero sobre cuentas pasadas y corre en paralelo, sin tocar la operación, hasta que se mide.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="seguridad" class="s-seccion" data-fondo="grafito">
+        <div class="s-envoltura">
+          <div class="s-encabezado seguridad-cabeza">
+            <h2 class="s-h2">Una base y una llave por IPS</h2>
+            <p class="s-entrada">
+              ReviGlosas funciona con el HIS que la IPS ya tiene. Un agente instalado en su servidor lee las exportaciones
+              de FEV y RIPS y las envía cifradas.
+            </p>
+          </div>
+
+          <div class="seguridad-cuerpo">
+            <div
+              class="seguridad-diagrama"
+              role="img"
+              aria-label="Recorrido de los datos. En el servidor de la IPS, el agente lee del HIS las exportaciones de FEV y RIPS, las guarda en una cola cifrada y ejecuta el validador del Ministerio (MUV), que le devuelve el resultado. El agente las envía cifradas, con mTLS, a ReviGlosas, que las guarda en la base de datos de la IPS: una por institución."
+            >
+              <span class="seguridad-servidor"><span class="seguridad-servidor-rotulo">En el servidor de la IPS</span></span>
+
+              <span class="seguridad-caja seguridad-caja--his"><b>HIS de la IPS</b></span>
+
+              <span class="seguridad-flecha seguridad-flecha--lee">
+                <span class="seguridad-flecha-rotulo">FEV y RIPS</span>
+                <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+              </span>
+
+              <span class="seguridad-caja seguridad-caja--agente"><b>Agente</b><span>cola cifrada · mTLS</span></span>
+
+              <span class="seguridad-flecha seguridad-flecha--muv">
+                <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+              </span>
+
+              <span class="seguridad-caja seguridad-caja--muv"><b>Validador del Ministerio (MUV)</b></span>
+
+              <span class="seguridad-flecha seguridad-flecha--envia">
+                <span class="seguridad-flecha-rotulo">envío cifrado</span>
+                <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+              </span>
+
+              <span class="seguridad-caja seguridad-caja--nucleo"><b>ReviGlosas</b></span>
+
+              <span class="seguridad-flecha seguridad-flecha--guarda">
+                <i class="seguridad-trazo"><i class="seguridad-pulso"><i></i></i></i>
+              </span>
+
+              <span class="seguridad-caja seguridad-caja--base"><b>Base de datos de la IPS</b><span>una por institución</span></span>
+            </div>
+
+            <dl class="seguridad-controles">
+              <div>
+                <dt class="s-h3">Base de datos por IPS</dt>
+                <dd>Cada institución tiene su base y su llave. Ninguna consulta cruza de una IPS a otra.</dd>
+              </div>
+              <div>
+                <dt class="s-h3">Identificadores cifrados</dt>
+                <dd>Los documentos de los pacientes se cifran campo por campo con la llave de la IPS.</dd>
+              </div>
+              <div>
+                <dt class="s-h3">Lecturas registradas</dt>
+                <dd>Cada consulta de una observación o un soporte queda en una bitácora encadenada por hash.</dd>
+              </div>
+              <div>
+                <dt class="s-h3">Segundo factor</dt>
+                <dd>Obligatorio para los roles que ven datos clínicos.</dd>
+              </div>
+              <div>
+                <dt class="s-h3">Texto seudonimizado</dt>
+                <dd>Ningún texto clínico llega a un modelo de lenguaje sin seudonimizar.</dd>
+              </div>
+              <div>
+                <dt class="s-h3">IA apagada por defecto</dt>
+                <dd>La IA generativa, el OCR y el reconocedor de nombres los enciende la IPS.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="empezar" class="s-seccion" data-fondo="papel">
+        <div class="s-envoltura">
+          <div class="s-encabezado empezar-cabeza">
+            <h2 class="s-h2">El estudio retrospectivo va primero</h2>
+            <p class="s-entrada">
+              Antes de cambiar nada en su operación, ReviGlosas analiza entre 12 y 24&nbsp;meses de glosas de la IPS. No se
+              prometen porcentajes antes de medir la línea base.
+            </p>
+          </div>
+
+          <div class="empezar-linea">
+            <ul class="empezar-leyenda" aria-hidden="true">
+              <li><i class="empezar-semana"></i>duración mínima</li>
+              <li><i class="empezar-semana empezar-semana--hasta"></i>hasta la máxima</li>
+              <li><i class="empezar-muesca"></i>acompañamiento diario</li>
+              <li><i class="empezar-punto"></i>decisión</li>
+            </ul>
+
+            <ol class="empezar-fases" role="list">
+              <li class="empezar-fase empezar-fase--estudio">
+                <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">1</span>Estudio retrospectivo</h3>
+                <p class="empezar-duracion">3 a 4&nbsp;semanas</p>
+                <span class="empezar-tramo" aria-hidden="true">
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"><span class="empezar-rotulo">3</span></i>
+                  <i class="empezar-semana empezar-semana--hasta"><span class="empezar-rotulo">4</span></i>
+                </span>
+                <p class="empezar-texto">Causas, ERP, servicios, glosas vencidas y dinero recuperable estimado, sobre datos históricos.</p>
+                <p class="empezar-riesgo"><span>Riesgo para la operación:</span> <b>ninguno</b></p>
+              </li>
+
+              <li class="empezar-fase empezar-fase--sombra">
+                <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">2</span>Modo sombra</h3>
+                <p class="empezar-duracion">4&nbsp;semanas</p>
+                <span class="empezar-tramo" aria-hidden="true">
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"><span class="empezar-rotulo">4</span></i>
+                </span>
+                <p class="empezar-texto">ReviGlosas evalúa las cuentas nuevas en paralelo, sin cambiar el proceso, y se compara con las glosas reales.</p>
+                <p class="empezar-riesgo"><span>Riesgo para la operación:</span> <b>ninguno</b></p>
+              </li>
+
+              <li class="empezar-fase empezar-fase--operacion">
+                <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">3</span>Operación asistida</h3>
+                <p class="empezar-duracion">8 a 12&nbsp;semanas</p>
+                <span class="empezar-tramo" aria-hidden="true">
+                  <i class="empezar-semana empezar-semana--diaria"></i>
+                  <i class="empezar-semana empezar-semana--diaria"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"></i>
+                  <i class="empezar-semana"><span class="empezar-rotulo">8</span></i>
+                  <i class="empezar-semana empezar-semana--hasta"></i>
+                  <i class="empezar-semana empezar-semana--hasta"></i>
+                  <i class="empezar-semana empezar-semana--hasta"></i>
+                  <i class="empezar-semana empezar-semana--hasta"><span class="empezar-rotulo">12</span></i>
+                </span>
+                <p class="empezar-texto">Pre-auditoría antes de radicar y gestión de glosas con plazos, con acompañamiento diario las dos primeras semanas.</p>
+                <p class="empezar-riesgo"><span>Riesgo para la operación:</span> <b>bajo</b></p>
+              </li>
+
+              <li class="empezar-fase empezar-fase--decision">
+                <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">4</span>Decisión</h3>
+                <span class="empezar-tramo" aria-hidden="true"><i class="empezar-punto"></i></span>
+                <p class="empezar-texto">Informe de resultados frente a la línea base: continuar, ajustar o terminar.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="empezar-cierre">
+            <p class="s-cuerpo">
+              ReviGlosas está construido de punta a punta y probado con datos sintéticos. Nada del proceso de su IPS depende
+              de él para radicar: si se retira, la operación sigue igual.
+            </p>
+            <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="estudio" class="s-seccion" data-fondo="hoja">
+        <div class="s-envoltura">
+          <div class="s-rejilla estudio-rejilla">
+            <h2 class="s-h2 estudio-titulo" id="estudio-titulo">Solicitud del estudio retrospectivo</h2>
+            <p class="s-entrada estudio-entrada">
+              Cuéntenos de su IPS y le escribimos para definir el alcance y firmar el acuerdo de confidencialidad. No envíe datos de
+              pacientes por este formulario.
+            </p>
+
+            <!-- Sin JavaScript el navegador abre el correo con action="mailto:"; con él, js/estudio.js valida y arma el mensaje. -->
+            <form
+              class="estudio-formulario"
+              id="estudio-formulario"
+              action="mailto:yefsantiagoc@gmail.com?subject=Solicitud%20del%20estudio%20retrospectivo"
+              method="post"
+              enctype="text/plain"
+              data-correo="yefsantiagoc@gmail.com"
+              data-asunto="Solicitud del estudio retrospectivo"
+              aria-labelledby="estudio-titulo"
+            >
+              <div class="estudio-campos">
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-nombre">Nombre</label>
+                  <input
+                    class="estudio-control"
+                    id="estudio-nombre"
+                    name="Nombre"
+                    type="text"
+                    required
+                    maxlength="60"
+                    autocomplete="name"
+                    autocapitalize="words"
+                    spellcheck="false"
+                    aria-describedby="estudio-nombre-error"
+                    data-falta="Escriba su nombre"
+                  />
+                  <div class="estudio-notas">
+                    <p class="estudio-error" id="estudio-nombre-error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-cargo">Cargo <span class="estudio-opcional">opcional</span></label>
+                  <input
+                    class="estudio-control"
+                    id="estudio-cargo"
+                    name="Cargo"
+                    type="text"
+                    maxlength="60"
+                    autocomplete="organization-title"
+                  />
+                  <div class="estudio-notas"></div>
+                </div>
+
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-ips">IPS</label>
+                  <input
+                    class="estudio-control"
+                    id="estudio-ips"
+                    name="IPS"
+                    type="text"
+                    required
+                    maxlength="100"
+                    autocomplete="organization"
+                    autocapitalize="words"
+                    spellcheck="false"
+                    aria-describedby="estudio-ips-error"
+                    data-falta="Escriba el nombre de su IPS"
+                    data-en-asunto
+                  />
+                  <div class="estudio-notas">
+                    <p class="estudio-error" id="estudio-ips-error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-ciudad">Ciudad <span class="estudio-opcional">opcional</span></label>
+                  <input
+                    class="estudio-control"
+                    id="estudio-ciudad"
+                    name="Ciudad"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="address-level2"
+                    autocapitalize="words"
+                    spellcheck="false"
+                  />
+                  <div class="estudio-notas"></div>
+                </div>
+
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-correo">Correo</label>
+                  <input
+                    class="estudio-control"
+                    id="estudio-correo"
+                    name="Correo"
+                    type="email"
+                    required
+                    maxlength="100"
+                    autocomplete="email"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    inputmode="email"
+                    aria-describedby="estudio-correo-error"
+                    data-falta="Escriba el correo donde le respondemos"
+                    data-formato="Escriba el correo completo, con arroba y dominio"
+                  />
+                  <div class="estudio-notas">
+                    <p class="estudio-error" id="estudio-correo-error" hidden></p>
+                  </div>
+                </div>
+
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-facturas"
+                    >Facturas radicadas al mes <span class="estudio-opcional">opcional</span></label
+                  >
+                  <div class="estudio-seleccion">
+                    <select
+                      class="estudio-control"
+                      id="estudio-facturas"
+                      name="Facturas radicadas al mes"
+                      aria-describedby="estudio-facturas-ayuda"
+                    >
+                      <option value="">Elija un rango</option>
+                      <option>Menos de 1.000</option>
+                      <option>De 1.000 a 5.000</option>
+                      <option>De 5.000 a 20.000</option>
+                      <option>Más de 20.000</option>
+                      <option>No lo sé</option>
+                    </select>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" /></svg>
+                  </div>
+                  <div class="estudio-notas">
+                    <p class="estudio-ayuda" id="estudio-facturas-ayuda">Un aproximado basta.</p>
+                  </div>
+                </div>
+
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-his"
+                    >Sistema de información (HIS) <span class="estudio-opcional">opcional</span></label
+                  >
+                  <input
+                    class="estudio-control"
+                    id="estudio-his"
+                    name="Sistema de información (HIS)"
+                    type="text"
+                    maxlength="60"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <div class="estudio-notas"></div>
+                </div>
+
+                <div class="estudio-campo">
+                  <label class="estudio-rotulo" for="estudio-mensaje">Mensaje <span class="estudio-opcional">opcional</span></label>
+                  <textarea
+                    class="estudio-control"
+                    id="estudio-mensaje"
+                    name="Mensaje"
+                    rows="1"
+                    maxlength="500"
+                    aria-describedby="estudio-mensaje-ayuda estudio-mensaje-error"
+                    data-largo="Escriba un mensaje más corto; lo demás puede añadirlo en el correo"
+                  ></textarea>
+                  <div class="estudio-notas">
+                    <p class="estudio-ayuda" id="estudio-mensaje-ayuda">Hasta 500 caracteres, sin datos de pacientes.</p>
+                    <p class="estudio-error" id="estudio-mensaje-error" hidden></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="estudio-envio">
+                <button class="s-boton" type="submit" aria-describedby="estudio-nota-envio">Enviar la solicitud</button>
+                <div class="estudio-aviso-envio">
+                  <p class="s-nota" id="estudio-nota-envio">Al enviar se abre su programa de correo con la solicitud lista.</p>
+                  <!-- La página no puede saber si el programa de correo se abrió: el aviso lo dice y ofrece la otra salida.
+                       «{correo}» se cambia por la dirección de data-correo. -->
+                  <p
+                    class="estudio-estado"
+                    id="estudio-estado"
+                    role="status"
+                    data-enviado="Revise el correo que se abrió y envíelo. Si no se abrió ninguno, copie la solicitud y envíela a {correo}."
+                    data-copiada="Solicitud copiada. Péguela en un correo para {correo}."
+                    data-sin-copiar="No se pudo copiar. Escriba a {correo} con los datos del formulario."
+                  ></p>
+                  <button class="estudio-copiar" id="estudio-copiar" type="button" hidden>Copiar la solicitud</button>
+                </div>
+              </div>
+
+              <!-- Los errores que aparecen al salir de un campo se anuncian aquí; al enviar, el foco va al primer error. -->
+              <p class="s-oculto" id="estudio-voz" aria-live="polite"></p>
+            </form>
+
+            <div class="estudio-preguntas">
+              <h3 class="s-h3" id="estudio-preguntas-titulo">Preguntas</h3>
+              <ul class="estudio-lista" role="list" aria-labelledby="estudio-preguntas-titulo">
+                <li>
+                  <details class="estudio-pregunta">
+                    <summary>
+                      <span>¿Hay que cambiar de HIS?</span>
+                      <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                    </summary>
+                    <p class="estudio-respuesta">No. ReviGlosas trabaja con las exportaciones de FEV y RIPS del sistema que la IPS ya tiene.</p>
+                  </details>
+                </li>
+                <li>
+                  <details class="estudio-pregunta">
+                    <summary>
+                      <span>¿Reemplaza el validador del Ministerio?</span>
+                      <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                    </summary>
+                    <p class="estudio-respuesta">
+                      No. Ejecuta el MUV a través del agente y muestra su resultado. Las reglas oficiales no se modifican.
+                    </p>
+                  </details>
+                </li>
+                <li>
+                  <details class="estudio-pregunta">
+                    <summary>
+                      <span>¿La IA responde las glosas sola?</span>
+                      <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                    </summary>
+                    <p class="estudio-respuesta">
+                      No. Propone un borrador con citas verificadas y otra persona lo aprueba.
+                    </p>
+                  </details>
+                </li>
+                <li>
+                  <details class="estudio-pregunta">
+                    <summary>
+                      <span>¿Qué se necesita para el estudio?</span>
+                      <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                    </summary>
+                    <p class="estudio-respuesta">
+                      El histórico de glosas con código, valor, fecha y resultado, y los contratos y tarifas vigentes de las
+                      principales ERP. Antes de recibir cualquier dato se firma un acuerdo de confidencialidad.
+                    </p>
+                  </details>
+                </li>
+                <li>
+                  <details class="estudio-pregunta">
+                    <summary>
+                      <span>¿Cuánto cuesta?</span>
+                      <svg class="estudio-flecha" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+                    </summary>
+                    <p class="estudio-respuesta">
+                      El valor se define con las cifras del estudio retrospectivo y depende del volumen de facturas de la IPS.
+                    </p>
+                  </details>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+</main>
+
+    <footer id="cierre" class="s-seccion cierre" data-fondo="grafito">
+      <div class="s-envoltura">
+        <div class="cierre-llamado">
+          <div class="cierre-lado">
+            <h2 class="s-display cierre-linea"><span>Radique limpio.</span> <span>Responda a tiempo.</span></h2>
+            <p class="s-entrada">
+              El primer paso es un estudio de las glosas de su IPS: sobre datos históricos y sin tocar la operación.
+            </p>
+            <p><a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a></p>
+          </div>
+          <div class="rg-ui cierre-sello" role="img" aria-label="Sello verde del producto: lista para radicar, sin observaciones.">
+            <p class="sello verde">
+              <span class="sem sem-verde">Verde</span>
+              <strong>Lista para radicar</strong>
+              <span>Sin observaciones</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="cierre-pie">
+          <a class="s-marca" href="#heroe" aria-label="ReviGlosas, ir al inicio">
+            <svg viewBox="0 0 44 14" aria-hidden="true" focusable="false">
+              <path d="M7 0l7 7-7 7-7-7z" fill="#ff8a80" />
+              <path d="M22 0.75l7.25 12.75h-14.5z" fill="#f2b441" />
+              <circle cx="37.25" cy="7" r="6.5" fill="#6fcf97" />
+            </svg>
+            ReviGlosas
+          </a>
+          <nav class="cierre-enlaces" aria-label="Pie de página">
+            <a class="s-enlace" href="#prevenir">Prevenir</a>
+            <a class="s-enlace" href="#defender">Defender</a>
+            <a class="s-enlace" href="#aprender">Aprender</a>
+            <a class="s-enlace" href="#seguridad">Seguridad</a>
+            <a class="s-enlace" href="#empezar">Cómo empezar</a>
+          </nav>
+          <p class="s-nota cierre-legal">
+            © 2026 ReviGlosas. Software propietario, todos los derechos reservados. Las pantallas de esta página
+            muestran datos sintéticos.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
