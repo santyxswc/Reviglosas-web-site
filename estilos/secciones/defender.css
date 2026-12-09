@@ -1,486 +1,208 @@
 /*
  * @file defender.css
- * @brief Sección «defender»: título y entrada a la izquierda (7 columnas) y el hecho con su fuente a la derecha (5);
- * debajo, la hoja con la carátula de la glosa y su calendario hábil a todo el ancho. El calendario se dibuja más
- * grande que en el producto: una sola fila mientras cabe y, cuando la hoja se angosta, una semana por renglón con
- * los días bajo su día de la semana. Al final, el «momento»: el estado sin contar que arma js/defender.js y las
- * transiciones con que cada día se cuenta. Sin guion o con movimiento reducido nada de eso aplica.
+ * @brief Sección «defender»: la glosa de ejemplo con su ficha y su calendario de días hábiles (los días se llenan en orden cuando la tarjeta llega a la pantalla) y el trío de la respuesta.
  * @author Santiago Caicedo
  */
 
-/* ════════════════ Composición ════════════════ */
-
-/* La rejilla presta sus columnas; entre el título, la entrada y el hecho el aire es el de un encabezado. */
-.defender-cabeza {
-  --s-fila: clamp(1rem, 1.6vw, 1.5rem);
+.defender-glosa {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-.defender-titulo,
-.defender-entrada {
-  grid-column: 1 / span 7;
+.defender-ficha {
+  display: grid;
+  justify-items: start;
+  gap: 0.875rem;
 }
 
-/* El hecho va a la derecha, a la altura de la entrada: las dos primeras líneas comparten renglón. */
-.defender-hecho {
-  grid-column: 8 / -1;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 0.625rem;
-}
-
-.defender-afirmacion {
-  font-size: var(--s-t-entrada);
-  line-height: 1.45;
-}
-
-.defender-afirmacion > b {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* La llamada no se separa de la última palabra del hecho al partir el renglón. */
-.defender-junto {
-  white-space: nowrap;
-}
-
-.defender-hecho > .s-fuente {
-  scroll-margin-top: 45vh;
-  transition: border-color var(--s-m-pulso) ease;
-}
-
-.defender-hecho > .s-fuente > b {
-  transition: color var(--s-m-pulso) ease;
-}
-
-/* La llamada señala su fuente: con el teclado, por el enlace o con el puntero, el filete y el rótulo toman el azul. */
-.defender-hecho:has(.s-llamada:focus-visible) > .s-fuente,
-.defender-hecho > .s-fuente:target {
-  border-left-color: var(--c-enlace);
-}
-
-.defender-hecho:has(.s-llamada:focus-visible) > .s-fuente > b,
-.defender-hecho > .s-fuente:target > b {
-  color: var(--c-enlace);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .defender-hecho:has(.s-llamada:hover) > .s-fuente {
-    border-left-color: var(--c-enlace);
-  }
-
-  .defender-hecho:has(.s-llamada:hover) > .s-fuente > b {
-    color: var(--c-enlace);
-  }
-}
-
-/* ════════════════ La hoja: carátula de la glosa ════════════════ */
-
-/* La hoja es el contenedor que decide cómo se dibuja el calendario; su margen interior entra en la cuenta del
-   ancho de cada día. */
-.defender-hoja {
-  --defender-margen: clamp(1rem, 2.6vw, 2rem);
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-  container: defender-hoja / inline-size;
-}
-
-.defender-hoja .caratula {
-  gap: var(--e-4) var(--e-5);
-  padding: calc(var(--defender-margen) * 0.875) var(--defender-margen) var(--defender-margen);
-  border-bottom: 0;
-}
-
-/* Lo que en el prototipo era el h1 de la carátula (aquí no ensucia el esquema de la página). */
-.defender-hoja .defender-numero {
-  font-size: var(--t-titulo);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-
-.defender-hoja .datos-clave {
-  column-gap: clamp(1.5rem, 4cqi, 3rem);
-}
-
-/* ════════════════ El calendario hábil, a escala de página ════════════════ */
-
-/* Medidas de la fila: el ancho de un día sale de repartir el ancho de la hoja entre los 18 días dibujados. */
-.defender-hoja .defender-plazo {
-  --defender-entre-dias: 4px;
-  --defender-entre-semanas: 18px;
-  --defender-mes: 2.25rem;
-  gap: 0 var(--e-5);
-  margin-top: var(--e-1);
-  padding-top: var(--e-5);
-  border-top: 1px solid var(--c-hundido);
-}
-
-.defender-hoja .plazo-texto {
-  grid-area: texto;
-  gap: 2px;
-}
-
-.defender-hoja .plazo-texto strong,
-.defender-hoja .defender-contador {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-}
-
-.defender-hoja .plazo-texto span {
-  font-size: var(--t-base);
-}
-
-/* El contador acompaña la cuenta. No mueve nada al cambiar: dígitos tabulares y dos cifras de ancho reservado. */
-.defender-hoja .defender-contador {
-  grid-area: contador;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.defender-hoja .defender-cuenta {
-  display: inline-block;
-  min-width: 2ch;
-  text-align: right;
-}
-
-.defender-hoja .calendario .dias {
-  grid-area: dias;
-}
-
-.defender-hoja .calendario .semana {
-  gap: var(--defender-entre-dias);
-}
-
-.defender-hoja .calendario .mes {
-  flex: none;
-  width: var(--defender-mes);
-  padding-right: 0;
-  font-size: var(--t-tabla);
-}
-
-.defender-hoja .calendario .dia {
-  width: var(--defender-celda, 2.75rem);
-  height: calc(var(--defender-celda, 2.75rem) - 4px);
-  border-radius: var(--r-panel);
-  font-size: clamp(0.9375rem, calc(var(--defender-celda, 2.75rem) * 0.36), 1.1875rem);
+.defender-urgente {
+  border-color: rgb(255 200 87 / 0.5);
+  background: rgb(255 200 87 / 0.1);
+  color: var(--n-ambar);
   font-weight: 500;
 }
 
-.defender-hoja .calendario .dia.festivo {
-  text-decoration-thickness: 2px;
+.defender-ficha .s-h3 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
 }
 
-/* La muesca del aviso crece con la celda. */
-.defender-hoja .dia.con-aviso::before {
-  top: -12px;
-  border-width: 8px 6px 0;
+.defender-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem 1.25rem;
+  width: 100%;
+  margin-block: 0.5rem;
 }
 
-.defender-hoja .leyenda {
-  grid-area: leyenda;
-  gap: 6px var(--e-5);
-  font-size: var(--t-tabla);
+.defender-datos dt {
+  color: var(--n-texto-3);
+  font-size: 0.8125rem;
 }
 
-.defender-hoja .leyenda li {
-  gap: 7px;
+.defender-datos dd {
+  color: var(--n-texto);
+  font-weight: 500;
 }
 
-.defender-hoja .leyenda i {
-  width: 14px;
-  height: 14px;
+.defender-ficha .s-fuente {
+  width: 100%;
+}
+
+/* ── El calendario: cinco columnas, de lunes a viernes ── */
+
+.defender-dias {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.defender-semana {
+  padding-bottom: 0.25rem;
+  color: var(--n-texto-3);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.defender-dias .dia {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 3.5rem;
+  border: 1px solid var(--n-linea);
+  border-radius: 10px;
+  line-height: 1.15;
+}
+
+.defender-dias .dia b {
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.defender-dias .dia i {
+  font-size: 0.6875rem;
+  font-style: normal;
+  opacity: 0.85;
+}
+
+.defender-dias .vacio {
+  border-color: transparent;
+}
+
+.defender-dias .recibida {
+  border-style: dashed;
+  border-color: var(--n-linea-fuerte);
+  color: var(--n-texto);
+}
+
+.defender-dias .usado {
+  border-color: rgb(95 227 161 / 0.35);
+  background: rgb(95 227 161 / 0.16);
+  color: var(--n-texto);
+}
+
+.defender-dias .festivo {
+  background: repeating-linear-gradient(135deg, transparent 0 4px, rgb(214 244 238 / 0.08) 4px 6px);
+  color: var(--n-texto-3);
+}
+
+.defender-dias .festivo b {
+  text-decoration: line-through;
+}
+
+.defender-dias .hoy {
+  border-color: var(--n-ambar);
+  background: var(--n-ambar);
+  color: #2a1c00;
+  box-shadow: 0 0 28px -4px rgb(255 200 87 / 0.7);
+}
+
+.defender-dias .vence {
+  border: 1.5px solid var(--n-rojo);
+  color: var(--n-rojo);
+}
+
+/* El aviso: un punto en la esquina del día. */
+.defender-dias .aviso::after {
+  content: '';
+  position: absolute;
+  top: 0.3125rem;
+  right: 0.3125rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--n-ambar);
+}
+
+.defender-dias .hoy.aviso::after {
+  background: #2a1c00;
+}
+
+.defender-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.25rem;
+  margin-top: 1rem;
+  color: var(--n-texto-3);
+  font-size: 0.8125rem;
+}
+
+.defender-leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+
+.defender-leyenda .marca {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid var(--n-linea-fuerte);
   border-radius: 3px;
 }
 
-.defender-hoja .leyenda i.l-aviso {
-  width: 0;
-  height: 0;
-  border-width: 7px 5.5px 0;
-  border-radius: 0;
-}
+.defender-leyenda .usado { background: rgb(95 227 161 / 0.3); border-color: rgb(95 227 161 / 0.5); }
+.defender-leyenda .festivo { background: repeating-linear-gradient(135deg, transparent 0 2px, rgb(214 244 238 / 0.3) 2px 3px); }
+.defender-leyenda .aviso { width: 0.4375rem; height: 0.4375rem; border: 0; border-radius: 50%; background: var(--n-ambar); }
+.defender-leyenda .hoy { background: var(--n-ambar); border-color: var(--n-ambar); }
+.defender-leyenda .vence { border-color: var(--n-rojo); }
 
-/* ──────── Hoja ancha: el plazo completo en una sola fila, como una regla ──────── */
-
-@container defender-hoja (min-width: 56rem) {
-  .defender-hoja .defender-plazo {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'texto contador'
-      'dias dias'
-      'leyenda leyenda';
-  }
-
-  .defender-hoja .plazo-texto {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 0;
-  }
-
-  .defender-hoja .plazo-texto strong {
-    flex-basis: 100%;
-  }
-
-  .defender-hoja .plazo-texto span + span::before {
-    content: '·';
-    margin-inline: 0.5em;
-  }
-
-  /* Lo que queda para los 18 días después de quitar 13 separaciones dentro de las semanas, 4 fines de semana y
-     2 rótulos de mes con su espacio. Con la hoja a 1216 px da 52 px exactos por día. */
-  .defender-hoja .calendario .dias {
-    --defender-libre: calc(
-      100cqi - 2 * var(--defender-margen) - 2 * var(--defender-mes) - 13 * var(--defender-entre-dias) - 4 *
-        var(--defender-entre-semanas) - 10px
-    );
-    --defender-celda: calc(var(--defender-libre) / 18);
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 0;
-    margin-top: 1.625rem;
-  }
-
-  .defender-hoja .calendario .semana + .semana,
-  .defender-hoja .calendario .semana + .mes {
-    margin-left: var(--defender-entre-semanas);
-  }
-
-  .defender-hoja .calendario .mes + .semana {
-    margin-left: 5px;
-  }
-
-  .defender-hoja .leyenda {
-    margin-top: 1.125rem;
+/* Cuando la tarjeta llega a la pantalla, los días se llenan en orden. */
+@keyframes defender-dia {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
   }
 }
 
-@container defender-hoja (min-width: 68rem) {
-  .defender-hoja .defender-plazo {
-    --defender-mes: 2.5rem;
+@media (prefers-reduced-motion: no-preference) {
+  .js .defender-glosa:not([data-visto]) .dia {
+    opacity: 0;
+  }
+
+  .js .defender-glosa[data-visto] .dia {
+    animation: defender-dia 420ms var(--n-curva) backwards;
+    animation-delay: calc(350ms + var(--d, 0) * 70ms);
   }
 }
 
-/* Portátil pequeño: la misma fila con menos aire entre días y entre semanas. */
-@container defender-hoja (min-width: 56rem) and (max-width: 67.99rem) {
-  .defender-hoja .defender-plazo {
-    --defender-entre-dias: 3px;
-    --defender-entre-semanas: 12px;
-    --defender-mes: 2rem;
-  }
+.defender-respuesta {
+  margin-top: clamp(4rem, 9vw, 7.5rem);
 }
 
-/* ──────── Hoja angosta: una semana por renglón, cada día bajo su día de la semana ──────── */
-
-@container defender-hoja (max-width: 55.99rem) {
-  .defender-hoja .defender-plazo {
-    --defender-entre-dias: 5px;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'texto texto contador'
-      'dias leyenda leyenda';
-    column-gap: clamp(1.25rem, 5cqi, 2.5rem);
-  }
-
-  .defender-hoja .calendario .dias {
-    --defender-celda: 3.25rem;
-    display: grid;
-    grid-template-columns: var(--defender-mes) auto;
-    justify-content: start;
-    gap: 1.25rem 0;
-    margin-top: 1.375rem;
-  }
-
-  /* Entre renglones la muesca se arrima a su día para que no parezca del día de arriba. */
-  .defender-hoja .dia.con-aviso::before {
-    top: -11px;
-  }
-
-  .defender-hoja .calendario .mes {
-    grid-column: 1;
-  }
-
-  .defender-hoja .calendario .semana {
-    grid-column: 2;
-    width: calc(5 * var(--defender-celda) + 4 * var(--defender-entre-dias));
-  }
-
-  /* La primera semana empieza en jueves: sus dos días van al final del renglón. La última, el lunes. */
-  .defender-hoja .calendario .mes:first-child + .semana {
-    justify-content: flex-end;
-  }
-
-  .defender-hoja .leyenda {
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1.375rem;
-  }
+/* Trío de tarjetas a la misma altura. */
+.s-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-/* Tableta: el calendario a la izquierda y, a su lado, el plazo arriba y la leyenda abajo. */
-@container defender-hoja (min-width: 38rem) and (max-width: 55.99rem) {
-  .defender-hoja .defender-plazo {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas:
-      'dias texto'
-      'dias contador'
-      'dias leyenda';
-  }
-
-  .defender-hoja .calendario .dias {
-    --defender-celda: 3.5rem;
-    margin-top: 0;
-  }
-
-  .defender-hoja .defender-contador {
-    margin-top: var(--e-4);
-  }
-
-  .defender-hoja .leyenda {
-    align-self: end;
-    margin-top: var(--e-5);
-  }
-}
-
-/* Teléfono: todo en una columna y los cinco días de la semana reparten el ancho de la hoja. */
-@container defender-hoja (max-width: 29.99rem) {
-  .defender-hoja .defender-plazo {
+@media (max-width: 899px) {
+  .defender-glosa,
+  .s-trio {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      'texto'
-      'contador'
-      'dias'
-      'leyenda';
-  }
-
-  .defender-hoja .defender-contador {
-    margin-top: var(--e-3);
-  }
-
-  .defender-hoja .calendario .dias {
-    --defender-libre: calc(100cqi - 2 * var(--defender-margen) - var(--defender-mes) - 4 * var(--defender-entre-dias));
-    --defender-celda: clamp(2.125rem, var(--defender-libre) / 5, 3.5rem);
-    margin-top: var(--e-4);
-  }
-
-  .defender-hoja .leyenda {
-    flex-direction: row;
-    gap: 6px var(--e-4);
-    margin-top: var(--e-4);
-  }
-}
-
-/* Donde el navegador sabe redondear, el día mide píxeles enteros: todas las celdas quedan del mismo ancho y lo
-   que sobra se reparte entre las semanas. */
-@supports (width: round(down, 1px, 1px)) {
-  @container defender-hoja (min-width: 56rem) {
-    .defender-hoja .calendario .dias {
-      --defender-celda: round(down, var(--defender-libre) / 18, 1px);
-    }
-  }
-
-  @container defender-hoja (max-width: 29.99rem) {
-    .defender-hoja .calendario .dias {
-      --defender-celda: round(down, clamp(2.125rem, var(--defender-libre) / 5, 3.5rem), 1px);
-    }
-  }
-}
-
-/* ════════════════ El momento: el plazo se cuenta solo ════════════════ */
-
-/* js/defender.js pone .defender-armado en el plazo justo antes de que el calendario entre en pantalla, marca cada
-   día con .defender-contado en su turno y al terminar quita las dos clases: el estado final es el de arriba, sin
-   nada añadido. Solo se mueven opacity, transform y clip-path. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  /* Sin contar: una tapa del color de la hoja cubre el día y repite su número en gris. */
-  .defender-armado .dia:not(.inicio)::after {
-    content: attr(data-defender-dia);
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    border-radius: inherit;
-    background: var(--c-superficie);
-    box-shadow: inset 0 0 0 1px var(--c-divisor);
-    color: var(--c-texto-3);
-    font-weight: 400;
-  }
-
-  /* Día hábil transcurrido: la tapa se va y la celda queda rellena, con un asiento corto. */
-  .defender-armado .dia.defender-contado {
-    animation: defender-contar 300ms var(--s-curva-salida);
-  }
-
-  .defender-armado .dia.defender-contado::after {
-    opacity: 0;
-    transition: opacity 200ms var(--s-curva-salida);
-  }
-
-  /* Festivo: no se cuenta, se tacha. La tapa se retira de izquierda a derecha, como el trazo. */
-  .defender-armado .dia.festivo::after {
-    clip-path: inset(0);
-  }
-
-  .defender-armado .dia.festivo.defender-contado {
-    animation: none;
-  }
-
-  .defender-armado .dia.festivo.defender-contado::after {
-    opacity: 1;
-    clip-path: inset(0 0 0 100%);
-    transition: clip-path 320ms var(--s-curva-salida);
-  }
-
-  /* La muesca del aviso cae sobre su día cuando la cuenta llega a él. */
-  .defender-armado .dia.con-aviso::before {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-
-  .defender-armado .dia.con-aviso.defender-contado::before {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 200ms var(--s-curva-salida) 40ms,
-      transform 360ms var(--s-curva-salida) 40ms;
-  }
-
-  /* Hoy se asienta con más recorrido; el vencimiento cae desde arriba, como un sello. */
-  .defender-armado .dia.hoy.defender-contado {
-    animation: defender-hoy 420ms var(--s-curva-salida);
-  }
-
-  .defender-armado .dia.vence.defender-contado {
-    animation: defender-sellar 460ms var(--s-curva-salida);
-  }
-
-  /* El contador no se ve hasta el día 1. */
-  .defender-armado .defender-contador {
-    opacity: 0;
-  }
-
-  .defender-armado.defender-contando .defender-contador {
-    opacity: 1;
-    transition: opacity 160ms var(--s-curva-salida);
-  }
-}
-
-@keyframes defender-contar {
-  from {
-    transform: scale(0.92);
-  }
-}
-
-@keyframes defender-hoy {
-  from {
-    transform: scale(0.84);
-  }
-}
-
-@keyframes defender-sellar {
-  from {
-    transform: scale(1.18);
   }
 }

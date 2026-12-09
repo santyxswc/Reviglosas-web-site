@@ -1,195 +1,109 @@
 /*
  * @file aprender.css
- * @brief Estilos de la sección «aprender»: el título y la entrada en una misma fila, la viñeta del tablero ejecutivo
- * (tabla por ERP con fila de total y causales con más valor glosado, sobre una sola hoja) a la izquierda y los
- * puntos a la derecha. En pantallas angostas la tabla deja las columnas que caben, como las columnas amplias del
- * producto, en vez de desplazarse por dentro. Sin movimiento.
+ * @brief Sección «aprender»: el tablero por ERP (una tabla que se desliza de lado en pantallas angostas, con las tasas en barra) y la fila de tarjetas con medallón, que también usa «seguridad».
  * @author Santiago Caicedo
  */
 
-/* ════════════════ Composición ════════════════ */
-
-/* Dos columnas que empiezan a la misma altura: a la izquierda el título y la viñeta; a la derecha, la entrada y
-   los puntos, con el mismo borde izquierdo. */
-.aprender-titulo {
-  grid-column: 1 / span 8;
-}
-
-.aprender-entrada {
-  grid-column: 9 / -1;
-  text-wrap: balance; /* columna angosta: cuatro líneas parejas, sin una palabra suelta al final */
-}
-
 .aprender-tablero {
-  grid-column: 1 / span 8;
+  gap: 1.25rem;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-.aprender-puntos {
-  grid-column: 9 / -1;
+.aprender-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
 }
 
-/* Portátil angosto y tableta apaisada: la tabla necesita el ancho completo y los puntos pasan debajo, en fila. */
-@media (min-width: 900px) and (max-width: 1279px) {
-  .aprender-titulo {
-    grid-column: 1 / span 7;
-  }
-
-  .aprender-entrada {
-    grid-column: 8 / -1;
-  }
-
-  .aprender-tablero,
-  .aprender-puntos {
-    grid-column: 1 / -1;
-  }
-
-  /* En fila, los títulos ocupan la misma franja para que las frases empiecen a la misma altura. */
-  .aprender-puntos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto;
-    column-gap: clamp(1rem, 2.4vw, 2rem);
-    row-gap: 0.25rem;
-  }
-
-  @supports (grid-template-rows: subgrid) {
-    .aprender-puntos > li {
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-    }
-  }
+.aprender-desliza {
+  overflow-x: auto;
+  margin-inline: -0.25rem;
+  padding-inline: 0.25rem;
 }
 
-/* ════════════════ La viñeta del tablero ════════════════ */
-
-.aprender-tablero .panel-cabecera {
-  padding: var(--e-3) var(--e-4);
-  gap: var(--e-2) var(--e-3);
+.aprender-tabla {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Lo que en el producto es el título de la vista: aquí un párrafo con sus medidas. */
-.aprender-vista {
-  font-size: var(--t-seccion);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.25;
+.aprender-tabla th,
+.aprender-tabla td {
+  padding: 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--n-linea);
+  text-align: left;
+  white-space: nowrap;
 }
 
-/* Las dos tablas van a sangre sobre la misma hoja, separadas por un filete: la hoja es su único marco. */
-.aprender-bloque + .aprender-bloque {
-  border-top: 1px solid var(--c-divisor);
+.aprender-tabla thead th {
+  color: var(--n-texto-3);
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
-.aprender-rotulo {
-  padding: var(--e-4) var(--e-4) var(--e-2);
-  font-size: var(--t-base);
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.25;
-}
-
-.aprender-tablero .aprender-tabla th:first-child,
-.aprender-tablero .aprender-tabla td:first-child {
-  padding-left: var(--e-4);
-}
-
-.aprender-tablero .aprender-tabla th:last-child,
-.aprender-tablero .aprender-tabla td:last-child {
-  padding-right: var(--e-4);
-}
-
-/* Los encabezados largos («Tasa de glosa inicial») van en dos líneas antes que apretar las cifras, y los de las
-   columnas de cifras se alinean a la derecha, con su columna. */
-.aprender-tablero .aprender-tabla thead th {
-  height: auto;
-  padding-block: 8px;
-  border-top: 1px solid var(--c-divisor);
-  line-height: 1.3;
-  vertical-align: bottom;
-}
-
-.aprender-tablero .aprender-tabla th.num {
+.aprender-tabla .num {
   text-align: right;
 }
 
-.aprender-tablero .aprender-tabla code {
-  font-weight: 500;
+.aprender-tabla tbody th,
+.aprender-tabla tfoot th {
+  color: var(--n-texto);
+  font-weight: 600;
 }
 
-.aprender-tablero .aprender-tabla tbody tr:last-child td {
-  border-bottom: 0;
+.aprender-tabla tbody th span {
+  display: block;
+  color: var(--n-texto-3);
+  font-size: 0.8125rem;
+  font-weight: 350;
 }
 
-/* Fila de total: un filete firme arriba y las cifras en negrita, como el cierre de una columna de cuentas. */
-.aprender-tablero .aprender-total td {
-  border-top: 1px solid var(--c-borde-control);
+.aprender-tabla td {
+  color: var(--n-texto);
+}
+
+.aprender-tabla tfoot th,
+.aprender-tabla tfoot td {
   border-bottom: 0;
   font-weight: 600;
 }
 
-/* La causal lleva el texto del Manual Único en una línea, cortado con puntos suspensivos si no cabe. */
-.aprender-tablero .aprender-causal {
-  width: 100%;
-  max-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* La tasa: la cifra y, debajo, una barra con su proporción (--v, de 0 a 100). */
+.aprender-tasa {
+  display: grid;
+  gap: 0.3125rem;
+  min-width: 7rem;
 }
 
-.aprender-nombre,
-.aprender-descripcion {
-  color: var(--c-texto-2);
+.aprender-tasa::after {
+  content: '';
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--n-ambar) calc(var(--v) * 1%), rgb(214 244 238 / 0.1) 0);
 }
 
-/* Columnas que solo aparecen cuando hay ancho, como las «columnas amplias» de la bandeja del producto: primero se
-   va el nombre de la ERP (queda su código), después los dos valores que no son el glosado y, en el teléfono más
-   angosto, la tasa de recuperación. La tabla nunca se desplaza por dentro ni se corta. */
-@media (max-width: 819px) {
-  .aprender-nombre {
-    display: none;
-  }
+.aprender-tasa--ok::after {
+  background: linear-gradient(90deg, var(--n-verde) calc(var(--v) * 1%), rgb(214 244 238 / 0.1) 0);
 }
 
-@media (max-width: 639px) {
-  .aprender-ancha,
-  .aprender-descripcion,
-  .aprender-tablero .panel-cabecera .acciones {
-    display: none;
-  }
-
-  .aprender-tablero .aprender-causal {
-    width: auto;
-    max-width: none;
-  }
-
-  /* En el teléfono los encabezados parten donde haga falta, no solo en el salto previsto. */
-  .aprender-tablero .aprender-tabla thead th {
-    white-space: normal;
-  }
-
-  .aprender-tablero .aprender-tabla thead th br {
-    display: none;
-  }
+/* Fila de tarjetas con medallón. */
+.s-medallas {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4.5rem clamp(1rem, 3vw, 2.5rem);
+  margin-top: 5.5rem;
 }
 
-/* El margen interior de la hoja baja a 12 px, como el del producto en pantallas angostas. */
-@media (max-width: 479px) {
-  .aprender-tablero .panel-cabecera,
-  .aprender-rotulo {
-    padding-inline: var(--e-3);
-  }
-
-  .aprender-tablero .aprender-tabla th:first-child,
-  .aprender-tablero .aprender-tabla td:first-child {
-    padding-left: var(--e-3);
-  }
-
-  .aprender-tablero .aprender-tabla th:last-child,
-  .aprender-tablero .aprender-tabla td:last-child {
-    padding-right: var(--e-3);
-  }
-}
-
-@media (max-width: 359px) {
-  .aprender-media {
-    display: none;
+@media (max-width: 859px) {
+  .s-medallas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
   }
 }

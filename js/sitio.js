@@ -1,231 +1,157 @@
 /*
  * @file sitio.js
- * @brief Comportamiento común del sitio: el menú del teléfono (abrir, cerrar con Escape o al elegir un enlace), la
- * barra que toma fondo al bajar, la marca del enlace de la sección que se está leyendo y las entradas al desplazarse
- * (los títulos entran palabra por palabra; los bloques y las hojas del producto suben al llegar a la pantalla).
+ * @brief Comportamiento común del sitio: el menú del teléfono, el fondo de la barra al bajar, la sección activa en la
+ * barra, las entradas al desplazarse (data-entra pasa a data-visto), el párrafo que se enciende palabra por palabra
+ * (data-enciende) y las frases que cruzan la pantalla (data-cruza). Sin dependencias. Con movimiento reducido no
+ * mueve nada: marca todo como visto y deja las frases quietas.
  * @author Santiago Caicedo
  */
 (function () {
   'use strict';
 
-  var barra = document.querySelector('.s-nav');
-  if (!barra) return;
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var boton = barra.querySelector('.s-nav-menu');
-  var panel = barra.querySelector('.s-nav-enlaces');
+  /* ── Menú del teléfono ── */
+  var nav = document.querySelector('.s-nav');
+  var boton = nav && nav.querySelector('.s-nav-menu');
+  var enlaces = nav && nav.querySelector('.s-nav-enlaces');
 
-  /** Abre o cierra el menú del teléfono y deja el estado dicho para los lectores de pantalla. */
+  /** Abre o cierra el menú y deja el botón diciendo lo que hará. */
   function abrir(abierto) {
-    barra.setAttribute('data-abierto', String(abierto));
-    if (boton) {
-      boton.setAttribute('aria-expanded', String(abierto));
-      boton.setAttribute('aria-label', abierto ? 'Cerrar el menú' : 'Abrir el menú');
-    }
-    document.documentElement.style.overflow = abierto ? 'hidden' : '';
+    nav.setAttribute('data-abierto', String(abierto));
+    boton.setAttribute('aria-expanded', String(abierto));
+    boton.setAttribute('aria-label', abierto ? 'Cerrar el menú' : 'Abrir el menú');
   }
 
-  if (boton && panel) {
+  if (nav && boton && enlaces) {
     boton.addEventListener('click', function () {
-      abrir(barra.getAttribute('data-abierto') !== 'true');
+      abrir(nav.getAttribute('data-abierto') !== 'true');
     });
-
-    panel.addEventListener('click', function (evento) {
+    enlaces.addEventListener('click', function (evento) {
       if (evento.target.closest('a')) abrir(false);
     });
-
     document.addEventListener('keydown', function (evento) {
-      if (evento.key === 'Escape' && barra.getAttribute('data-abierto') === 'true') {
+      if (evento.key === 'Escape' && nav.getAttribute('data-abierto') === 'true') {
         abrir(false);
         boton.focus();
       }
     });
+  }
 
-    // Si la ventana crece hasta el escritorio con el menú abierto, se cierra para no dejar la página bloqueada.
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (consulta) {
-      if (consulta.matches) abrir(false);
+  /* ── Sección activa en la barra ── */
+  var porSeccion = {};
+  if (enlaces) {
+    Array.prototype.forEach.call(enlaces.querySelectorAll('a[href^="#"]:not(.s-boton)'), function (enlace) {
+      porSeccion[enlace.getAttribute('href').slice(1)] = enlace;
     });
   }
 
-  // La barra es transparente arriba del todo; al bajar toma un fondo para que los enlaces se lean sobre el contenido.
-  var bajo = false;
-  function leerBajada() {
-    var ahora = (window.scrollY || 0) > 24;
-    if (ahora === bajo) return;
-    bajo = ahora;
-    if (bajo) barra.setAttribute('data-bajo', '');
-    else barra.removeAttribute('data-bajo');
-  }
-  window.addEventListener('scroll', leerBajada, { passive: true });
-  leerBajada();
-
-  if (!('IntersectionObserver' in window)) return;
-
-  // ───────────────────────── Enlace de la sección que se lee ─────────────────────────
-
-  // Cada enlace de la barra responde por una o dos secciones seguidas.
-  var grupos = {
-    prevenir: ['prevenir', 'momentos'],
-    defender: ['defender', 'respuesta'],
-    aprender: ['aprender'],
-    seguridad: ['seguridad'],
-    empezar: ['empezar', 'estudio'],
-  };
-  var enlaces = {};
-  var duenoDe = {};
-  Object.keys(grupos).forEach(function (clave) {
-    var enlace = barra.querySelector('.s-nav-enlaces a[href="#' + clave + '"]');
-    if (!enlace) return;
-    enlaces[clave] = enlace;
-    grupos[clave].forEach(function (id) {
-      duenoDe[id] = clave;
-    });
-  });
-
-  var visibles = {};
-  var observador = new IntersectionObserver(
-    function (entradas) {
-      entradas.forEach(function (entrada) {
-        visibles[entrada.target.id] = entrada.isIntersecting;
-      });
-      var actual = null;
-      Object.keys(duenoDe).forEach(function (id) {
-        if (visibles[id] && !actual) actual = duenoDe[id];
-      });
-      Object.keys(enlaces).forEach(function (clave) {
-        if (clave === actual) enlaces[clave].setAttribute('aria-current', 'true');
-        else enlaces[clave].removeAttribute('aria-current');
-      });
-    },
-    // Cuenta como «la que se lee» la sección que cruza la franja central de la ventana.
-    { rootMargin: '-45% 0px -50% 0px' },
-  );
-
-  Object.keys(duenoDe).forEach(function (id) {
-    var seccion = document.getElementById(id);
-    if (seccion) observador.observe(seccion);
-  });
-
-  // ───────────────────────── Entradas al desplazarse ─────────────────────────
-
-  // Con movimiento reducido no se marca nada: todo está en su sitio desde el principio.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  /* Qué entra y cómo. El orden importa: un bloque que ya está dentro de otro marcado no se marca. */
-  var TITULOS = '.s-display, .s-h2';
-  // La bandeja del héroe ya entra enlazada al desplazamiento donde el navegador lo permite (heroe.css).
-  var enlazada = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-  var HOJAS = '.s-hoja, .cierre-sello' + (enlazada ? '' : ', .heroe-marco');
-  var BLOQUES = [
-    '.s-rotulo',
-    '.s-entrada',
-    '.s-puntos > li',
-    '.s-hecho',
-    '.problema-cierre',
-    '.momentos-texto',
-    '.defender-plazo',
-    '.seguridad-cuerpo',
-    '.seguridad-controles > div',
-    '.empezar-linea',
-    '.empezar-fase',
-    '.empezar-cierre',
-    '.estudio-formulario',
-    '.estudio-preguntas',
-    '.cierre-lado > p:not(.s-entrada)',
-    '.cierre-pie',
-  ].join(', ');
-
-  /** Envuelve cada palabra del título en dos cajas: la de afuera recorta y la de adentro sube. */
-  function partirEnPalabras(titulo) {
-    var nodos = [];
-    var caminante = document.createTreeWalker(titulo, NodeFilter.SHOW_TEXT);
-    while (caminante.nextNode()) nodos.push(caminante.currentNode);
-    var cuenta = 0;
-    nodos.forEach(function (nodo) {
-      // Las llamadas a las fuentes (los números al lado del texto) se dejan como están.
-      if (nodo.parentNode.closest('.s-llamada, .s-oculto')) return;
-      var trozos = nodo.nodeValue.split(/(\s+)/);
-      var fragmento = document.createDocumentFragment();
-      trozos.forEach(function (trozo) {
-        if (!trozo) return;
-        if (/^\s+$/.test(trozo)) {
-          fragmento.appendChild(document.createTextNode(' '));
-          return;
-        }
-        var caja = document.createElement('span');
-        caja.className = 's-palabra';
-        var palabra = document.createElement('span');
-        palabra.style.setProperty('--i', String(cuenta++));
-        palabra.textContent = trozo;
-        caja.appendChild(palabra);
-        fragmento.appendChild(caja);
-      });
-      nodo.parentNode.replaceChild(fragmento, nodo);
-    });
-    return cuenta;
-  }
-
-  var porEntrar = [];
-  function marcar(elemento, tipo) {
-    if (elemento.hasAttribute('data-entra')) return;
-    // El héroe entra al cargar con su propia animación; la declaración del problema se enciende con el desplazamiento.
-    if (elemento.closest('.heroe-texto, .problema-declaracion')) return;
-    if (elemento.parentElement && elemento.parentElement.closest('[data-entra]')) return;
-    elemento.setAttribute('data-entra', tipo);
-    porEntrar.push(elemento);
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll(HOJAS), function (hoja) {
-    marcar(hoja, 'hoja');
-  });
-  Array.prototype.forEach.call(document.querySelectorAll(TITULOS), function (titulo) {
-    marcar(titulo, 'titulo');
-    if (titulo.getAttribute('data-entra') === 'titulo') titulo.setAttribute('data-palabras', String(partirEnPalabras(titulo)));
-  });
-  Array.prototype.forEach.call(document.querySelectorAll(BLOQUES), function (bloque) {
-    marcar(bloque, 'bloque');
-  });
-
-  /** Terminada la entrada se retiran las marcas: el elemento queda como si nunca se hubiera movido. */
-  function soltar(elemento, espera) {
-    window.setTimeout(function () {
-      if (elemento.getAttribute('data-entra') === 'titulo') {
-        // Las palabras ya están en su sitio: dejan de recortar para que acentos y colas queden libres.
-        Array.prototype.forEach.call(elemento.querySelectorAll('.s-palabra'), function (caja) {
-          caja.setAttribute('data-lista', '');
+  if ('IntersectionObserver' in window) {
+    var activa = new IntersectionObserver(
+      function (entradas) {
+        entradas.forEach(function (entrada) {
+          var enlace = porSeccion[entrada.target.id];
+          if (!enlace) return;
+          if (entrada.isIntersecting) enlace.setAttribute('aria-current', 'true');
+          else enlace.removeAttribute('aria-current');
         });
-        return;
-      }
-      elemento.removeAttribute('data-entra');
-      elemento.removeAttribute('data-visto');
-      elemento.style.removeProperty('--orden');
-    }, espera);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    Object.keys(porSeccion).forEach(function (id) {
+      var seccion = document.getElementById(id);
+      if (seccion) activa.observe(seccion);
+    });
   }
 
-  var entradas = new IntersectionObserver(
-    function (lote) {
-      var orden = 0;
-      lote
-        .filter(function (entrada) {
-          // Entra lo que llega a la pantalla y también lo que ya quedó arriba (al saltar con un enlace).
-          return entrada.isIntersecting || entrada.boundingClientRect.top < 0;
-        })
-        .sort(function (a, b) {
-          return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left;
-        })
-        .forEach(function (entrada) {
-          var elemento = entrada.target;
-          entradas.unobserve(elemento);
-          var paso = entrada.isIntersecting ? Math.min(orden++, 5) : 0;
-          elemento.style.setProperty('--orden', String(paso));
-          elemento.setAttribute('data-visto', '');
-          var palabras = Number(elemento.getAttribute('data-palabras') || 0);
-          soltar(elemento, 1300 + paso * 90 + palabras * 55);
+  /* ── Entradas al desplazarse ── */
+  var entran = Array.prototype.slice.call(document.querySelectorAll('[data-entra]'));
+  if (quieto || !('IntersectionObserver' in window)) {
+    entran.forEach(function (bloque) {
+      bloque.setAttribute('data-visto', '');
+    });
+  } else {
+    var alLlegar = new IntersectionObserver(
+      function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (!entrada.isIntersecting) return;
+          entrada.target.setAttribute('data-visto', '');
+          alLlegar.unobserve(entrada.target);
         });
-    },
-    { rootMargin: '0px 0px -10% 0px', threshold: 0.01 },
-  );
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+    );
+    entran.forEach(function (bloque) {
+      alLlegar.observe(bloque);
+    });
+  }
 
-  porEntrar.forEach(function (elemento) {
-    entradas.observe(elemento);
+  /* ── Párrafos que se encienden palabra por palabra ── */
+  var encienden = Array.prototype.slice.call(document.querySelectorAll('[data-enciende]')).map(function (parrafo) {
+    var palabras = parrafo.textContent.trim().split(/\s+/);
+    parrafo.textContent = '';
+    var trozos = palabras.map(function (palabra, indice) {
+      var trozo = document.createElement('span');
+      trozo.className = 's-pal';
+      trozo.textContent = palabra;
+      if (indice) parrafo.appendChild(document.createTextNode(' '));
+      parrafo.appendChild(trozo);
+      return trozo;
+    });
+    return { parrafo: parrafo, trozos: trozos, hasta: -1 };
   });
+
+  var cruzan = Array.prototype.slice.call(document.querySelectorAll('[data-cruza]'));
+
+  /** Acota un número entre 0 y 1. */
+  function entre01(valor) {
+    return Math.min(1, Math.max(0, valor));
+  }
+
+  /** Lee el desplazamiento una vez por cuadro y actualiza la barra, los párrafos y las frases. */
+  function alDesplazar() {
+    pendiente = false;
+    var alto = window.innerHeight;
+
+    if (nav) {
+      if (window.scrollY > 24) nav.setAttribute('data-bajo', '');
+      else nav.removeAttribute('data-bajo');
+    }
+
+    if (quieto) return;
+
+    // Empieza a encenderse cuando el párrafo asoma por abajo y termina cuando su centro pasa el centro de la pantalla.
+    encienden.forEach(function (item) {
+      var caja = item.parrafo.getBoundingClientRect();
+      var avance = entre01((alto * 0.9 - caja.top) / (alto * 0.4 + caja.height));
+      var hasta = Math.round(avance * item.trozos.length);
+      if (hasta === item.hasta) return;
+      item.hasta = hasta;
+      item.trozos.forEach(function (trozo, indice) {
+        if (indice < hasta) trozo.setAttribute('data-on', '');
+        else trozo.removeAttribute('data-on');
+      });
+    });
+
+    // Cada frase recorre unos 30 vw mientras cruza: una entra por la izquierda y la otra
+    // por la derecha, y se cruzan en el centro.
+    cruzan.forEach(function (frase) {
+      var caja = frase.parentNode.getBoundingClientRect();
+      if (caja.bottom < -alto * 0.2 || caja.top > alto * 1.2) return;
+      var avance = entre01((alto - caja.top) / (alto + caja.height));
+      var sentido = frase.getAttribute('data-cruza') === 'izq' ? 1 : -1;
+      frase.style.setProperty('--x', ((avance - 0.5) * 30 * sentido).toFixed(2));
+    });
+  }
+
+  var pendiente = false;
+  function pedir() {
+    if (pendiente) return;
+    pendiente = true;
+    window.requestAnimationFrame(alDesplazar);
+  }
+
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  alDesplazar();
 })();

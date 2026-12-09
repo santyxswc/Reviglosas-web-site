@@ -1,107 +1,101 @@
 <!--
 @file defender.html
-@brief Sección «defender» del sitio público: el plazo de respuesta de una glosa, contado en días hábiles. Arriba, el
-título, la entrada y el hecho con su fuente; debajo, la carátula de la glosa GLO-SINT-1031 del prototipo aprobado con
-su calendario hábil dibujado a escala de página. El calendario es el segundo «momento» del sitio: se cuenta solo al
-entrar en pantalla (js/defender.js). Datos sintéticos.
+@brief Sección «defender»: una glosa sintética con su plazo de 15 días hábiles dibujado en un calendario (ejemplo
+fijo, comprobado contra el catálogo de festivos: la página no calcula plazos) y, debajo, cómo se arma la respuesta:
+citas verificadas, aprobación de otra persona e IA apagada por defecto.
 @author Santiago Caicedo
 -->
-<section id="defender" class="s-seccion" data-fondo="hoja">
+<section id="defender" class="s-seccion defender">
   <div class="s-envoltura">
-    <div class="s-rejilla defender-cabeza">
-      <p class="s-rotulo">Defender</p>
-      <h2 class="s-h2 defender-titulo">Cada glosa, con su plazo en días hábiles</h2>
-
-      <p class="s-entrada defender-entrada">
-        El plazo se cuenta desde el día siguiente a la recepción y salta sábados, domingos y festivos. ReviGlosas avisa
-        en los días 7, 12 y 14, mientras todavía hay tiempo.
-      </p>
-
-      <div class="s-hecho defender-hecho">
-        <p class="defender-afirmacion">
-          <b>15&nbsp;días hábiles</b> para
-          <span class="defender-junto">responder.<a class="s-llamada" href="#fuente-3-plazo" aria-label="Fuente 3">3</a></span>
+    <div class="s-cabeza" data-entra>
+      <h2 class="s-h2">Cada glosa, con su plazo <span class="s-tinta">en días hábiles</span></h2>
+      <div class="s-cabeza-lado">
+        <p>
+          El plazo se cuenta desde el día siguiente a la recepción y <b>salta sábados, domingos y festivos</b>.
+          ReviGlosas avisa en los días 7, 12 y 14, mientras todavía hay tiempo.
         </p>
-        <p class="s-fuente" id="fuente-3-plazo"><b>Fuente 3</b> Ley 1438 de 2011, artículo 57. Festivos: Ley 51 de 1983.</p>
       </div>
     </div>
 
-    <div
-      class="s-hoja rg-ui defender-hoja"
-      role="img"
-      aria-label="Carátula de la glosa GLO-SINT-1031 de SIN001, EPS Sintética del Pacífico, sobre la factura SINT12, radicada el 15 de octubre de 2026. Sello ámbar, plazo urgente: responder antes del lunes 23 de noviembre; queda 1 día hábil, día 14 de 15. Recibida el jueves 29 de octubre de 2026. Valor glosado: $ 1.255.000. Estado: asignada, ronda 1. Responsable: Gloria Sintética. La aprueba coordinación o auditoría médica. Calendario del plazo de respuesta: 15 días hábiles desde la recepción, según la Ley 1438 de 2011, artículo 57. El día 1 es el viernes 30 de octubre. Los festivos del lunes 2 y el lunes 16 de noviembre están tachados y no cuentan. Hay avisos el día 7 (10 de noviembre), el día 12 (18 de noviembre) y el día 14 (20 de noviembre, que es hoy). Vence el lunes 23 de noviembre, que es el día 15."
-    >
-      <div inert>
-        <div class="caratula">
-          <div>
-            <p class="tipo">Glosa de SIN001 · EPS Sintética del Pacífico sobre la <a href="#defender">factura SINT12</a>, radicada el 15 oct. 2026</p>
-            <p class="defender-numero">GLO-SINT-1031</p>
-          </div>
-          <p class="sello ambar">
-            <span class="sem sem-amarillo">Plazo urgente</span>
-            <strong>Responder antes del lun. 23 nov.</strong>
-            <span>Queda 1 día hábil · día 14 de 15</span>
-          </p>
-          <dl class="datos-clave">
-            <div>
-              <dt>Recibida</dt>
-              <dd>jue. 29 oct. 2026</dd>
-            </div>
-            <div>
-              <dt>Valor glosado</dt>
-              <dd class="grande">$&nbsp;1.255.000</dd>
-            </div>
-            <div>
-              <dt>Estado</dt>
-              <dd>Asignada, ronda 1</dd>
-            </div>
-            <div>
-              <dt>Responsable</dt>
-              <dd>Gloria Sintética (usted)</dd>
-            </div>
-            <div>
-              <dt>La aprueba</dt>
-              <dd>Coordinación o auditoría médica</dd>
-            </div>
-          </dl>
-          <div class="plazo-habil calendario defender-plazo">
-            <div class="plazo-texto urgente">
-              <strong>Queda 1 día hábil para responder</strong>
-              <span>15 días hábiles desde la recepción</span>
-              <span>Ley 1438 de 2011, artículo 57</span>
-            </div>
-            <p class="defender-contador" aria-hidden="true">día <span class="defender-cuenta">14</span> de 15</p>
-            <div
-              class="dias"
-              role="img"
-              aria-label="Calendario del plazo de respuesta: 15 días hábiles desde la recepción, el jueves 29 de octubre. Los festivos del lunes 2 y el lunes 16 de noviembre no cuentan. Hoy, viernes 20 de noviembre, es el día 14. Vence el lunes 23 de noviembre. Avisos: día 7 (10 de noviembre) a usted, día 12 (18 de noviembre) a coordinación y día 14 (hoy) a dirección."
-            >
-              <span class="mes">oct.</span>
-              <span class="semana"><span class="dia inicio">29</span><span class="dia">30</span></span>
-              <span class="mes">nov.</span>
-              <span class="semana">
-                <span class="dia festivo">2</span><span class="dia">3</span><span class="dia">4</span><span class="dia">5</span><span class="dia">6</span>
-              </span>
-              <span class="semana">
-                <span class="dia">9</span><span class="dia con-aviso">10</span><span class="dia">11</span><span class="dia">12</span><span class="dia">13</span>
-              </span>
-              <span class="semana">
-                <span class="dia festivo">16</span><span class="dia">17</span><span class="dia con-aviso">18</span><span class="dia">19</span
-                ><span class="dia hoy con-aviso">20</span>
-              </span>
-              <span class="semana"><span class="dia vence">23</span></span>
-            </div>
-            <ul class="leyenda" aria-hidden="true">
-              <li><i class="l-inicio"></i>recibida</li>
-              <li><i class="l-usado"></i>día hábil transcurrido</li>
-              <li><i class="l-festivo"></i>festivo, no cuenta</li>
-              <li><i class="l-hoy"></i>hoy</li>
-              <li><i class="l-vence"></i>vence</li>
-              <li><i class="l-aviso"></i>aviso (días 7, 12 y 14)</li>
-            </ul>
-          </div>
-        </div>
+    <div class="s-tarjeta defender-glosa" data-entra>
+      <div class="defender-ficha">
+        <p class="s-pildora defender-urgente">Plazo urgente · queda 1 día hábil</p>
+        <h3 class="s-h3">Responder antes del lun. 23 nov.</h3>
+        <p class="s-nota">Glosa GLO-SINT-1031 de SIN001 sobre la factura SINT12. Ejemplo con datos sintéticos.</p>
+        <dl class="defender-datos">
+          <div><dt>Recibida</dt><dd>jue. 29 oct. 2026</dd></div>
+          <div><dt>Valor glosado</dt><dd class="s-cifra">$ 1.255.000</dd></div>
+          <div><dt>Estado</dt><dd>Asignada, ronda 1</dd></div>
+          <div><dt>La aprueba</dt><dd>Coordinación o auditoría médica</dd></div>
+        </dl>
+        <p class="s-fuente">15 días hábiles desde la recepción: Ley 1438 de 2011, artículo 57. Festivos: Ley 51 de 1983.</p>
       </div>
+
+      <div class="defender-calendario">
+        <div
+          class="defender-dias"
+          role="img"
+          aria-label="Calendario del plazo de respuesta: 15 días hábiles desde la recepción, el jueves 29 de octubre. El día 1 es el viernes 30 de octubre. Los festivos del lunes 2 y el lunes 16 de noviembre no cuentan. Hay avisos el día 7 (10 de noviembre), el día 12 (18 de noviembre) y el día 14 (20 de noviembre, que es hoy). Vence el lunes 23 de noviembre, que es el día 15."
+        >
+          <span class="defender-semana">lun.</span><span class="defender-semana">mar.</span><span class="defender-semana">mié.</span><span class="defender-semana">jue.</span><span class="defender-semana">vie.</span>
+
+          <span class="dia vacio"></span><span class="dia vacio"></span><span class="dia vacio"></span>
+          <span class="dia recibida" style="--d: 0"><b>29</b><i>recibida</i></span>
+          <span class="dia usado" style="--d: 1"><b>30</b><i>día 1</i></span>
+
+          <span class="dia festivo" style="--d: 2"><b>2</b><i>festivo</i></span>
+          <span class="dia usado" style="--d: 3"><b>3</b><i>día 2</i></span>
+          <span class="dia usado" style="--d: 4"><b>4</b><i>día 3</i></span>
+          <span class="dia usado" style="--d: 5"><b>5</b><i>día 4</i></span>
+          <span class="dia usado" style="--d: 6"><b>6</b><i>día 5</i></span>
+
+          <span class="dia usado" style="--d: 7"><b>9</b><i>día 6</i></span>
+          <span class="dia usado aviso" style="--d: 8"><b>10</b><i>día 7</i></span>
+          <span class="dia usado" style="--d: 9"><b>11</b><i>día 8</i></span>
+          <span class="dia usado" style="--d: 10"><b>12</b><i>día 9</i></span>
+          <span class="dia usado" style="--d: 11"><b>13</b><i>día 10</i></span>
+
+          <span class="dia festivo" style="--d: 12"><b>16</b><i>festivo</i></span>
+          <span class="dia usado" style="--d: 13"><b>17</b><i>día 11</i></span>
+          <span class="dia usado aviso" style="--d: 14"><b>18</b><i>día 12</i></span>
+          <span class="dia usado" style="--d: 15"><b>19</b><i>día 13</i></span>
+          <span class="dia hoy aviso" style="--d: 16"><b>20</b><i>hoy · día 14</i></span>
+
+          <span class="dia vence" style="--d: 17"><b>23</b><i>vence</i></span>
+        </div>
+        <ul class="defender-leyenda" role="list" aria-hidden="true">
+          <li><span class="marca usado"></span>día hábil transcurrido</li>
+          <li><span class="marca festivo"></span>festivo, no cuenta</li>
+          <li><span class="marca aviso"></span>aviso (días 7, 12 y 14)</li>
+          <li><span class="marca hoy"></span>hoy</li>
+          <li><span class="marca vence"></span>vence</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="s-cabeza defender-respuesta" data-entra>
+      <h2 class="s-h2">Respuestas <span class="s-tinta">con citas verificadas</span></h2>
+      <div class="s-cabeza-lado">
+        <p>
+          ReviGlosas reúne la evidencia de la cuenta y, si la IPS enciende el asistente, propone un borrador por cada
+          línea glosada. <b>Cada cita se comprueba palabra por palabra contra su fuente.</b>
+        </p>
+      </div>
+    </div>
+
+    <div class="s-trio">
+      <article class="s-tarjeta" data-entra style="--i: 0">
+        <h3 class="s-h3">Marca la cita que no aparece <svg class="s-icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cita" /></svg></h3>
+        <p>Si un fragmento no está en su fuente, la línea queda marcada y no se puede pedir la aprobación sin revisarla.</p>
+      </article>
+      <article class="s-tarjeta" data-entra style="--i: 1">
+        <h3 class="s-h3">Exige la aprobación de otra persona <svg class="s-icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-personas" /></svg></h3>
+        <p>Nada se envía a la ERP sin una aprobación registrada.</p>
+      </article>
+      <article class="s-tarjeta" data-entra style="--i: 2">
+        <h3 class="s-h3">Deja la IA apagada por defecto <svg class="s-icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-interruptor" /></svg></h3>
+        <p>La IA generativa llega apagada. La IPS decide si la enciende y para qué. El asistente solo propone; la respuesta es suya.</p>
+      </article>
     </div>
   </div>
 </section>

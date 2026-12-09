@@ -1,91 +1,55 @@
 <!--
 @file empezar.html
-@brief Sección «empezar» del sitio público: las cuatro fases para adoptar ReviGlosas sobre una línea de tiempo en
-semanas, con cada tramo a la medida de su duración (del estudio retrospectivo a la decisión), el compromiso de que
-la operación de la IPS no depende del producto y el botón para pedir el estudio.
+@brief Sección «empezar»: las cuatro etapas, en orden, desde el estudio retrospectivo hasta la decisión, cada una con
+su duración y su riesgo para la operación.
 @author Santiago Caicedo
 -->
-<section id="empezar" class="s-seccion" data-fondo="papel">
+<section id="empezar" class="s-seccion empezar">
   <div class="s-envoltura">
-    <div class="s-encabezado empezar-cabeza">
-      <p class="s-rotulo">Cómo empezar</p>
-      <h2 class="s-h2">El estudio retrospectivo va primero</h2>
-      <p class="s-entrada">
-        Antes de cambiar nada en su operación, ReviGlosas analiza entre 12 y 24&nbsp;meses de glosas de la IPS. No se
-        prometen porcentajes antes de medir la línea base.
-      </p>
+    <div class="s-cabeza" data-entra>
+      <h2 class="s-h2">El estudio retrospectivo <span class="s-tinta">va primero</span></h2>
+      <div class="s-cabeza-lado">
+        <p>
+          Antes de cambiar nada en su operación, ReviGlosas analiza entre 12 y 24 meses de glosas de la IPS.
+          <b>No se prometen porcentajes antes de medir la línea base.</b>
+        </p>
+        <a class="s-boton s-boton--chico" href="#estudio">Pedir el estudio</a>
+      </div>
     </div>
 
-    <div class="empezar-linea">
-      <ul class="empezar-leyenda" aria-hidden="true">
-        <li><i class="empezar-semana"></i>duración mínima</li>
-        <li><i class="empezar-semana empezar-semana--hasta"></i>hasta la máxima</li>
-        <li><i class="empezar-muesca"></i>acompañamiento diario</li>
-        <li><i class="empezar-punto"></i>decisión</li>
-      </ul>
+    <ol class="empezar-etapas" role="list">
+      <li class="s-tarjeta s-tarjeta--clara empezar-etapa" data-entra style="--i: 0">
+        <p class="empezar-numero" aria-hidden="true">1</p>
+        <h3 class="s-h3">Estudio retrospectivo</h3>
+        <p class="empezar-duracion">3 a 4 semanas</p>
+        <p>Causas, ERP, servicios, glosas vencidas y dinero recuperable estimado, sobre datos históricos.</p>
+        <p class="s-fuente">Riesgo para la operación: <b>ninguno</b></p>
+      </li>
+      <li class="s-tarjeta empezar-etapa" data-entra style="--i: 1">
+        <p class="empezar-numero" aria-hidden="true">2</p>
+        <h3 class="s-h3">Modo sombra</h3>
+        <p class="empezar-duracion">4 semanas</p>
+        <p>ReviGlosas evalúa las cuentas nuevas en paralelo, sin cambiar el proceso, y se compara con las glosas reales.</p>
+        <p class="s-fuente">Riesgo para la operación: <b>ninguno</b></p>
+      </li>
+      <li class="s-tarjeta empezar-etapa" data-entra style="--i: 2">
+        <p class="empezar-numero" aria-hidden="true">3</p>
+        <h3 class="s-h3">Operación asistida</h3>
+        <p class="empezar-duracion">8 a 12 semanas</p>
+        <p>Pre-auditoría antes de radicar y gestión de glosas con plazos, con acompañamiento diario las dos primeras semanas.</p>
+        <p class="s-fuente">Riesgo para la operación: <b>bajo</b></p>
+      </li>
+      <li class="s-tarjeta empezar-etapa" data-entra style="--i: 3">
+        <p class="empezar-numero" aria-hidden="true">4</p>
+        <h3 class="s-h3">Decisión</h3>
+        <p class="empezar-duracion">Al cierre</p>
+        <p>Informe de resultados frente a la línea base: continuar, ajustar o terminar.</p>
+      </li>
+    </ol>
 
-      <ol class="empezar-fases" role="list">
-        <li class="empezar-fase empezar-fase--estudio">
-          <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">1</span>Estudio retrospectivo</h3>
-          <p class="empezar-duracion">3 a 4&nbsp;semanas</p>
-          <span class="empezar-tramo" aria-hidden="true">
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"><span class="empezar-rotulo">3</span></i>
-            <i class="empezar-semana empezar-semana--hasta"><span class="empezar-rotulo">4</span></i>
-          </span>
-          <p class="empezar-texto">Causas, ERP, servicios, glosas vencidas y dinero recuperable estimado, sobre datos históricos.</p>
-          <p class="empezar-riesgo"><span>Riesgo para la operación:</span> <b>ninguno</b></p>
-        </li>
-
-        <li class="empezar-fase empezar-fase--sombra">
-          <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">2</span>Modo sombra</h3>
-          <p class="empezar-duracion">4&nbsp;semanas</p>
-          <span class="empezar-tramo" aria-hidden="true">
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"><span class="empezar-rotulo">4</span></i>
-          </span>
-          <p class="empezar-texto">ReviGlosas evalúa las cuentas nuevas en paralelo, sin cambiar el proceso, y se compara con las glosas reales.</p>
-          <p class="empezar-riesgo"><span>Riesgo para la operación:</span> <b>ninguno</b></p>
-        </li>
-
-        <li class="empezar-fase empezar-fase--operacion">
-          <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">3</span>Operación asistida</h3>
-          <p class="empezar-duracion">8 a 12&nbsp;semanas</p>
-          <span class="empezar-tramo" aria-hidden="true">
-            <i class="empezar-semana empezar-semana--diaria"></i>
-            <i class="empezar-semana empezar-semana--diaria"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"></i>
-            <i class="empezar-semana"><span class="empezar-rotulo">8</span></i>
-            <i class="empezar-semana empezar-semana--hasta"></i>
-            <i class="empezar-semana empezar-semana--hasta"></i>
-            <i class="empezar-semana empezar-semana--hasta"></i>
-            <i class="empezar-semana empezar-semana--hasta"><span class="empezar-rotulo">12</span></i>
-          </span>
-          <p class="empezar-texto">Pre-auditoría antes de radicar y gestión de glosas con plazos, con acompañamiento diario las dos primeras semanas.</p>
-          <p class="empezar-riesgo"><span>Riesgo para la operación:</span> <b>bajo</b></p>
-        </li>
-
-        <li class="empezar-fase empezar-fase--decision">
-          <h3 class="s-h3 empezar-titulo"><span class="empezar-numero" aria-hidden="true">4</span>Decisión</h3>
-          <span class="empezar-tramo" aria-hidden="true"><i class="empezar-punto"></i></span>
-          <p class="empezar-texto">Informe de resultados frente a la línea base: continuar, ajustar o terminar.</p>
-        </li>
-      </ol>
-    </div>
-
-    <div class="empezar-cierre">
-      <p class="s-cuerpo">
-        ReviGlosas está construido de punta a punta y probado con datos sintéticos. Nada del proceso de su IPS depende
-        de él para radicar: si se retira, la operación sigue igual.
-      </p>
-      <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
-    </div>
+    <p class="s-entrada empezar-nota" data-entra>
+      ReviGlosas está construido de punta a punta y probado con datos sintéticos. Nada del proceso de su IPS depende
+      de él para radicar: si se retira, la operación sigue igual.
+    </p>
   </div>
 </section>

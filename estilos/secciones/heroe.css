@@ -1,367 +1,144 @@
 /*
  * @file heroe.css
- * @brief Héroe del sitio sobre negro. La primera pantalla es solo texto: el título enorme a la izquierda, el rótulo,
- * la entrada y las acciones; a la derecha queda libre para la figura del campo de partículas. Debajo sube la bandeja
- * del producto, completa. Incluye la entrada al cargar (el título palabra por palabra, la entrada y las acciones) y
- * la de la bandeja cuando llega a la pantalla (semáforos fila por fila y el sello que se estampa).
+ * @brief Héroe: el resplandor que cae desde arriba, el texto centrado, las acciones y la fila de cuatro datos escalonados. Incluye la entrada al cargar.
  * @author Santiago Caicedo
  */
 
-/* ════════════════ Composición ════════════════ */
-
 .heroe {
-  padding-top: 0;
-  padding-bottom: clamp(3rem, 7vw, 6.5rem);
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--n-nav) + clamp(3.5rem, 9vh, 6.5rem));
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+  overflow: hidden;
 }
 
-/* La primera pantalla: el texto ocupa algo más de la mitad izquierda, centrado en vertical. */
+/* La luz: una media elipse agua-verde pegada al borde de arriba, que se apaga hacia el azul noche. */
+.heroe-luz {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 auto;
+  height: min(46rem, 100%);
+  background:
+    radial-gradient(58% 92% at 50% -10%, rgb(64 214 206 / 0.95), rgb(47 208 143 / 0.62) 36%, rgb(47 208 143 / 0.18) 64%, transparent 84%),
+    radial-gradient(90% 60% at 50% 0%, rgb(20 80 92 / 0.55), transparent 75%);
+}
+
 .heroe-texto {
   display: grid;
-  align-content: center;
-  gap: clamp(1.75rem, 4vh, 2.75rem);
-  min-height: min(100svh, 60rem);
-  padding-top: calc(var(--s-nav) + 1.5rem);
-  padding-bottom: clamp(2rem, 7vh, 4.5rem);
+  justify-items: center;
+  gap: 1.375rem;
+  text-align: center;
 }
 
 .heroe-titulo {
-  font-size: clamp(2.75rem, 0.6rem + 4.6vw, 5.5rem); /* 44 a 88 px */
-  max-width: 9.6em;
+  max-width: 15.5em;
+  filter: drop-shadow(0 6px 30px rgb(4 30 34 / 0.45));
 }
 
-.heroe-lado {
-  display: grid;
-  gap: 1rem;
-}
-
-.heroe-lado > .s-entrada {
-  max-width: 35rem;
+.heroe-entrada {
+  max-width: 30rem;
 }
 
 .heroe-acciones {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.75rem;
-  margin-top: clamp(0.75rem, 2vh, 1.5rem);
+  justify-content: center;
+  gap: 1rem 1.75rem;
+  margin-top: 0.5rem;
 }
 
-/* ════════════════ El marco de la bandeja ════════════════ */
-
-.heroe-marco {
-  display: flex;
-  flex-direction: column;
-  background: var(--c-fondo);
-  border-radius: var(--s-radio-hoja);
-  box-shadow: var(--s-sombra-hoja);
-  overflow: hidden;
+.heroe-acciones .s-boton {
+  min-width: 15rem;
 }
 
-.heroe-barra {
-  display: flex;
-  align-items: center;
-  gap: var(--e-4);
-  height: 44px;
-  flex: none;
-  padding: 0 var(--e-4);
-  background: var(--c-superficie);
-  border-bottom: 1px solid var(--c-divisor);
-  font-size: var(--t-base);
-}
-
-.heroe-migas {
-  display: flex;
-  gap: var(--e-2);
-  color: var(--c-texto-2);
-  white-space: nowrap;
-}
-
-.heroe-migas b {
-  font-weight: 600;
-  color: var(--c-texto);
-}
-
-.heroe-estado {
-  color: var(--c-texto-3);
-  font-size: var(--t-tabla);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.heroe-teclas {
-  margin-left: auto;
-  color: var(--c-texto-3);
-  font-size: var(--t-micro);
-  white-space: nowrap;
-}
-
-.heroe-trabajo {
+.heroe-datos {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: var(--e-3);
-  padding: var(--e-3);
-  align-items: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(3.5rem, 8vw, 6.5rem);
 }
 
-/* La tabla: cada fila se puede elegir. El nombre de la factura es el botón; el resto de la fila lo acompaña. */
-.heroe-tabla tbody tr {
-  cursor: pointer;
-}
-
-.heroe-tabla .datos th {
-  position: static;
-}
-
-.rg-ui .heroe-abrir {
-  all: unset;
-  font-weight: 600;
-  color: var(--c-texto);
-  cursor: pointer;
-  /* El botón ocupa el alto de la fila para que sea fácil de pulsar. */
-  display: inline-flex;
+.heroe-dato {
+  display: flex;
   align-items: center;
-  min-height: var(--alto-fila);
-  padding-right: var(--e-2);
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--n-linea);
+  border-radius: var(--n-radio-chico);
+  background: rgb(6 19 27 / 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 0.875rem;
+  line-height: 1.3;
 }
 
-.rg-ui .heroe-abrir:focus-visible {
-  outline: 2px solid var(--c-foco);
-  outline-offset: -2px;
-  border-radius: 2px;
+/* Las tarjetas pares bajan un poco: la fila no queda en regla. */
+.heroe-dato:nth-child(even) {
+  translate: 0 1rem;
 }
 
-/* La vista previa del héroe no se desplaza por dentro: muestra todo y el héroe la corta abajo. */
-.rg-ui .heroe-vista {
+.heroe-dato b {
   display: block;
+  color: var(--n-texto);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
 }
 
-.rg-ui .heroe-vista .desplazable {
-  overflow: visible;
-}
-
-/* Los tres datos clave caben siempre en una fila: la carátula no cambia de alto al pasar de una cuenta a otra. */
-.rg-ui .heroe-vista .datos-clave {
-  column-gap: var(--e-3);
-}
-
-.rg-ui .heroe-factura {
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.25;
-}
-
-.rg-ui .heroe-subtitulo {
-  font-size: var(--t-base);
-  font-weight: 600;
-}
-
-/* En un portátil de 1366 px se sueltan dos columnas para que la tabla respire. */
-@media (max-width: 1239px) {
-  .rg-ui .heroe-col-erp,
-  .heroe-teclas {
-    display: none;
-  }
-
-  .heroe-trabajo {
-    grid-template-columns: minmax(0, 1fr) 340px;
+@media (max-width: 959px) {
+  .heroe-datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1239px) {
-  /* Con la vista previa más angosta, el sello baja debajo del nombre de la factura para no apretarlo. */
-  .rg-ui .heroe-vista .caratula {
+@media (max-width: 519px) {
+  .heroe-datos {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rg-ui .heroe-vista .sello {
-    justify-self: start;
-  }
-}
-
-@media (max-width: 1099px) {
-  .rg-ui .heroe-col-vence {
-    display: none;
-  }
-}
-
-/* ════════════════ Tableta: la tabla arriba y la vista previa debajo ════════════════ */
-
-@media (max-width: 1023px) {
-  .heroe-trabajo {
-    grid-template-columns: minmax(0, 1fr);
+  .heroe-dato:nth-child(even) {
+    translate: none;
   }
 
-  .rg-ui .heroe-col-vence {
-    display: table-cell;
-  }
-
-  /* Seis cuentas bastan para elegir; debajo queda a la vista la carátula con su sello. */
-  .heroe-tabla tbody tr:nth-child(n + 7) {
-    display: none;
-  }
-
-  /* El marco se corta abajo con un desvanecido: en tableta y teléfono es una muestra, no la bandeja entera. */
-  .heroe-marco {
-    max-height: 37rem;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
-  }
-
-  .rg-ui .heroe-abrir {
-    min-height: 44px;
-  }
-
-  .rg-ui .heroe-tabla .datos td {
-    height: 44px;
-  }
-
-  .rg-ui .heroe-vista .caratula {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .rg-ui .heroe-vista .sello {
-    justify-self: end;
-  }
-}
-
-/* ════════════════ Teléfono: solo la vista previa de la primera cuenta ════════════════ */
-
-@media (max-width: 639px) {
-  .heroe-texto {
-    min-height: min(100svh, 46rem);
-  }
-
-  .heroe-acciones {
-    display: grid;
-    justify-items: start;
-    gap: 0.5rem;
-  }
-
-  .heroe-acciones .s-boton:first-child {
+  .heroe-acciones .s-boton {
     width: 100%;
   }
-
-  /* La tabla no cabe con dignidad en un teléfono: se retira (y con ella sus botones) y queda la carátula. */
-  .heroe-estado,
-  .heroe-tabla {
-    display: none;
-  }
-
-  .heroe-marco {
-    max-height: 27rem;
-  }
-
-  .rg-ui .heroe-vista .caratula {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .rg-ui .heroe-vista .sello {
-    justify-self: start;
-  }
 }
 
-/* ════════════════ Entrada ════════════════ */
-
-/* Al cargar, el título entra palabra por palabra (viene partido desde el generador) y detrás suben el rótulo, la entrada y las
-   acciones. La bandeja sube cuando llega a la pantalla, y solo entonces (data-en-escena, lo pone heroe.js) los
-   semáforos se resuelven fila por fila y el sello se estampa. Sin animaciones todo queda en su sitio. */
+/* Al cargar: la luz se abre y el texto y los datos suben uno tras otro. */
 @keyframes heroe-subir {
   from {
     opacity: 0;
-    transform: translateY(1.75rem);
+    transform: translateY(1.5rem);
+    filter: blur(6px);
   }
 }
 
-@keyframes heroe-resolver {
+@keyframes heroe-abrir {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.7, 0.5);
   }
 }
 
-@keyframes heroe-estampar {
-  from {
-    opacity: 0;
-    transform: scale(1.14);
-    filter: blur(2px);
+@media (prefers-reduced-motion: no-preference) {
+  .heroe-luz {
+    transform-origin: 50% 0;
+    animation: heroe-abrir 1600ms var(--n-curva) backwards;
   }
-}
 
-/* Donde el navegador enlaza animaciones al desplazamiento, la bandeja no «aparece»: llega inclinada desde el fondo
-   y se endereza a medida que sube por la pantalla. En los demás, sube una vez (lo hace sitio.js). */
-@keyframes heroe-acercar {
-  from {
-    opacity: 0.2;
-    transform: perspective(100rem) rotateX(18deg) scale(0.86);
+  .heroe-texto > *,
+  .heroe-dato {
+    animation: heroe-subir 1000ms var(--n-curva) backwards;
+    animation-delay: calc(200ms + var(--p, 0) * 110ms);
   }
-}
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .heroe-marco {
-      transform-origin: 50% 100%;
-      animation: heroe-acercar linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-  }
-}
-
-@keyframes heroe-palabra {
-  from {
-    transform: translate3d(0, 112%, 0);
-  }
-}
-
-.heroe-titulo .s-palabra > span {
-  animation: heroe-palabra 1100ms var(--s-curva-expo) backwards;
-  animation-delay: calc(80ms + var(--i, 0) * 60ms);
-}
-
-.heroe-lado > * {
-  animation: heroe-subir 1000ms var(--s-curva-expo) backwards;
-  animation-delay: calc(520ms + var(--paso, 0) * 110ms);
-}
-
-.heroe-lado > :nth-child(2) { --paso: 1; }
-.heroe-lado > :nth-child(3) { --paso: 2; }
-
-.heroe[data-en-escena] .heroe-tabla tbody .sem {
-  animation: heroe-resolver 320ms var(--s-curva-salida) backwards;
-  animation-delay: calc(520ms + var(--fila, 0) * 45ms);
-  transform-origin: left center;
-}
-
-.heroe-tabla tbody tr:nth-child(2) .sem { --fila: 1; }
-.heroe-tabla tbody tr:nth-child(3) .sem { --fila: 2; }
-.heroe-tabla tbody tr:nth-child(4) .sem { --fila: 3; }
-.heroe-tabla tbody tr:nth-child(5) .sem { --fila: 4; }
-.heroe-tabla tbody tr:nth-child(6) .sem { --fila: 5; }
-.heroe-tabla tbody tr:nth-child(7) .sem { --fila: 6; }
-.heroe-tabla tbody tr:nth-child(8) .sem { --fila: 7; }
-.heroe-tabla tbody tr:nth-child(9) .sem { --fila: 8; }
-
-.heroe[data-en-escena] .heroe-vista .sello {
-  animation: heroe-estampar 280ms var(--s-curva-salida) 960ms backwards;
-  transform-origin: center;
-}
-
-/* Al cambiar de cuenta no se anima nada: es lo que se hace decenas de veces al día en el producto. Y terminada la
-   entrada (data-entrado) no vuelve a correr aunque la tabla se oculte y reaparezca. */
-.heroe[data-usado] .heroe-vista .sello,
-.heroe[data-usado] .heroe-tabla tbody .sem,
-.heroe[data-entrado] .heroe-vista .sello,
-.heroe[data-entrado] .heroe-tabla tbody .sem {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .heroe-titulo .s-palabra > span,
-  .heroe-lado > *,
-  .heroe[data-en-escena] .heroe-tabla tbody .sem,
-  .heroe[data-en-escena] .heroe-vista .sello {
-    animation: none;
-  }
+  .heroe-texto > :nth-child(2) { --p: 1; }
+  .heroe-texto > :nth-child(3) { --p: 2; }
+  .heroe-texto > :nth-child(4) { --p: 3; }
+  .heroe-dato:nth-child(1) { --p: 5; }
+  .heroe-dato:nth-child(2) { --p: 6; }
+  .heroe-dato:nth-child(3) { --p: 7; }
+  .heroe-dato:nth-child(4) { --p: 8; }
 }

@@ -1,0 +1,337 @@
+/*
+ * @file bandeja.css
+ * @brief Sección «bandeja»: el marco con la pantalla del producto, en oscuro (redefine sus tokens de color), su tabla, su vista previa y su entrada. Las clases de dentro son las del prototipo aprobado.
+ * @author Santiago Caicedo
+ */
+
+.bandeja {
+  isolation: isolate;
+}
+
+/* La bandeja va en oscuro para que no rompa la página: los mismos tokens del producto, con las superficies en el
+   azul noche del sitio y las tintas claras. La estructura y los componentes siguen siendo los del prototipo. */
+.bandeja-marco.rg-ui {
+  --c-superficie: #0d222c;
+  --c-fondo: #081a23;
+  --c-hundido: #12303b;
+  --c-divisor: #1e3f4a;
+  --c-borde-control: #6f8f98;
+  --c-texto: #f1f8f6;
+  --c-texto-2: #b4c7ca;
+  --c-texto-3: #8aa1a7;
+  --c-grafito: #f1f8f6;
+  --c-grafito-2: #d5e4e3;
+  --c-lateral-texto: #b4c7ca;
+  --c-lateral-tenue: #8aa1a7;
+
+  --c-enlace: #7deaa8;
+  --c-foco: #7deaa8;
+  --c-foco-oscuro: #7deaa8;
+  --c-seleccion: #123a3c;
+  --c-seleccion-borde: #2f8f86;
+
+  --c-rojo: #ff8a80;
+  --c-rojo-marca: #ff6b61;
+  --c-rojo-fondo: #2c1416;
+  --c-rojo-borde: #7a332f;
+  --c-ambar: #ffc857;
+  --c-ambar-marca: #f5b13a;
+  --c-ambar-fondo: #2b230f;
+  --c-ambar-borde: #6f5718;
+  --c-verde: #6fe0a5;
+  --c-verde-marca: #3ddc97;
+  --c-verde-fondo: #0d2a20;
+  --c-verde-borde: #226348;
+  --c-pendiente: #8aa1a7;
+
+  --c-dia-usado: #5f8088;
+  --c-dia-celda: #173540;
+  --c-dia-hoy: #f1f8f6;
+  --rayado-festivo: repeating-linear-gradient(135deg, #0d222c 0 3px, #2a4a55 3px 5px);
+  --sombra-flotante: 0 1px 0 rgb(0 0 0 / 0.2), 0 6px 16px rgb(0 0 0 / 0.4);
+
+  color: var(--c-texto);
+  color-scheme: dark;
+}
+
+/* ════════════════ El marco de la bandeja ════════════════ */
+
+.bandeja-marco {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-fondo);
+  border-radius: var(--s-radio-hoja);
+  box-shadow: var(--s-sombra-hoja);
+  overflow: hidden;
+}
+
+.bandeja-barra {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  height: 44px;
+  flex: none;
+  padding: 0 var(--e-4);
+  background: var(--c-superficie);
+  border-bottom: 1px solid var(--c-divisor);
+  font-size: var(--t-base);
+}
+
+.bandeja-migas {
+  display: flex;
+  gap: var(--e-2);
+  color: var(--c-texto-2);
+  white-space: nowrap;
+}
+
+.bandeja-migas b {
+  font-weight: 600;
+  color: var(--c-texto);
+}
+
+.bandeja-estado {
+  color: var(--c-texto-3);
+  font-size: var(--t-tabla);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bandeja-teclas {
+  margin-left: auto;
+  color: var(--c-texto-3);
+  font-size: var(--t-micro);
+  white-space: nowrap;
+}
+
+.bandeja-trabajo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--e-3);
+  padding: var(--e-3);
+  align-items: start;
+}
+
+/* La tabla: cada fila se puede elegir. El nombre de la factura es el botón; el resto de la fila lo acompaña. */
+.bandeja-tabla tbody tr {
+  cursor: pointer;
+}
+
+.bandeja-tabla .datos th {
+  position: static;
+}
+
+.rg-ui .bandeja-abrir {
+  all: unset;
+  font-weight: 600;
+  color: var(--c-texto);
+  cursor: pointer;
+  /* El botón ocupa el alto de la fila para que sea fácil de pulsar. */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alto-fila);
+  padding-right: var(--e-2);
+}
+
+.rg-ui .bandeja-abrir:focus-visible {
+  outline: 2px solid var(--c-foco);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+/* La vista previa del héroe no se desplaza por dentro: muestra todo y el héroe la corta abajo. */
+.rg-ui .bandeja-vista {
+  display: block;
+}
+
+.rg-ui .bandeja-vista .desplazable {
+  overflow: visible;
+}
+
+/* Los tres datos clave caben siempre en una fila: la carátula no cambia de alto al pasar de una cuenta a otra. */
+.rg-ui .bandeja-vista .datos-clave {
+  column-gap: var(--e-3);
+}
+
+.rg-ui .bandeja-factura {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+.rg-ui .bandeja-subtitulo {
+  font-size: var(--t-base);
+  font-weight: 600;
+}
+
+/* En un portátil de 1366 px se sueltan dos columnas para que la tabla respire. */
+@media (max-width: 1239px) {
+  .rg-ui .bandeja-col-erp,
+  .bandeja-teclas {
+    display: none;
+  }
+
+  .bandeja-trabajo {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+@media (max-width: 1239px) {
+  /* Con la vista previa más angosta, el sello baja debajo del nombre de la factura para no apretarlo. */
+  .rg-ui .bandeja-vista .caratula {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rg-ui .bandeja-vista .sello {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 1099px) {
+  .rg-ui .bandeja-col-vence {
+    display: none;
+  }
+}
+
+/* ════════════════ Tableta: la tabla arriba y la vista previa debajo ════════════════ */
+
+@media (max-width: 1023px) {
+  .bandeja-trabajo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rg-ui .bandeja-col-vence {
+    display: table-cell;
+  }
+
+  /* Seis cuentas bastan para elegir; debajo queda a la vista la carátula con su sello. */
+  .bandeja-tabla tbody tr:nth-child(n + 7) {
+    display: none;
+  }
+
+  /* El marco se corta abajo con un desvanecido: en tableta y teléfono es una muestra, no la bandeja entera. */
+  .bandeja-marco {
+    max-height: 37rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
+  }
+
+  .rg-ui .bandeja-abrir {
+    min-height: 44px;
+  }
+
+  .rg-ui .bandeja-tabla .datos td {
+    height: 44px;
+  }
+
+  .rg-ui .bandeja-vista .caratula {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rg-ui .bandeja-vista .sello {
+    justify-self: end;
+  }
+}
+
+/* ════════════════ Teléfono: solo la vista previa de la primera cuenta ════════════════ */
+
+@media (max-width: 639px) {
+
+
+
+  /* La tabla no cabe con dignidad en un teléfono: se retira (y con ella sus botones) y queda la carátula. */
+  .bandeja-estado,
+  .bandeja-tabla {
+    display: none;
+  }
+
+  .bandeja-marco {
+    max-height: 27rem;
+  }
+
+  .rg-ui .bandeja-vista .caratula {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rg-ui .bandeja-vista .sello {
+    justify-self: start;
+  }
+}
+
+/* ════════════════ Entrada ════════════════ */
+
+/* Al cargar, el título entra palabra por palabra (viene partido desde el generador) y detrás suben el rótulo, la entrada y las
+   acciones. La bandeja sube cuando llega a la pantalla, y solo entonces (data-en-escena, lo pone bandeja.js) los
+   semáforos se resuelven fila por fila y el sello se estampa. Sin animaciones todo queda en su sitio. */
+@keyframes bandeja-resolver {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes bandeja-estampar {
+  from {
+    opacity: 0;
+    transform: scale(1.14);
+    filter: blur(2px);
+  }
+}
+
+/* Donde el navegador enlaza animaciones al desplazamiento, la bandeja no «aparece»: llega inclinada desde el fondo
+   y se endereza a medida que sube por la pantalla. En los demás, sube una vez (lo hace sitio.js). */
+@keyframes bandeja-acercar {
+  from {
+    opacity: 0.2;
+    transform: perspective(100rem) rotateX(18deg) scale(0.86);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bandeja-marco {
+      transform-origin: 50% 100%;
+      animation: bandeja-acercar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+
+.bandeja[data-en-escena] .bandeja-tabla tbody .sem {
+  animation: bandeja-resolver 320ms var(--s-curva-salida) backwards;
+  animation-delay: calc(520ms + var(--fila, 0) * 45ms);
+  transform-origin: left center;
+}
+
+.bandeja-tabla tbody tr:nth-child(2) .sem { --fila: 1; }
+.bandeja-tabla tbody tr:nth-child(3) .sem { --fila: 2; }
+.bandeja-tabla tbody tr:nth-child(4) .sem { --fila: 3; }
+.bandeja-tabla tbody tr:nth-child(5) .sem { --fila: 4; }
+.bandeja-tabla tbody tr:nth-child(6) .sem { --fila: 5; }
+.bandeja-tabla tbody tr:nth-child(7) .sem { --fila: 6; }
+.bandeja-tabla tbody tr:nth-child(8) .sem { --fila: 7; }
+.bandeja-tabla tbody tr:nth-child(9) .sem { --fila: 8; }
+
+.bandeja[data-en-escena] .bandeja-vista .sello {
+  animation: bandeja-estampar 280ms var(--s-curva-salida) 960ms backwards;
+  transform-origin: center;
+}
+
+/* Al cambiar de cuenta no se anima nada: es lo que se hace decenas de veces al día en el producto. Y terminada la
+   entrada (data-entrado) no vuelve a correr aunque la tabla se oculte y reaparezca. */
+.bandeja[data-usado] .bandeja-vista .sello,
+.bandeja[data-usado] .bandeja-tabla tbody .sem,
+.bandeja[data-entrado] .bandeja-vista .sello,
+.bandeja[data-entrado] .bandeja-tabla tbody .sem {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bandeja[data-en-escena] .bandeja-tabla tbody .sem,
+  .bandeja[data-en-escena] .bandeja-vista .sello {
+    animation: none;
+  }
+}

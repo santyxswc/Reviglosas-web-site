@@ -1,18 +1,18 @@
 /*
- * @file generar-heroe.cjs
- * @brief Genera _partes/heroe.html: el héroe con la bandeja de pre-auditoría y sus nueve cuentas sintéticas.
+ * @file generar-bandeja.cjs
+ * @brief Genera _partes/bandeja.html: la sección con la bandeja de pre-auditoría y sus nueve cuentas sintéticas.
  * Los plazos de radicación (22 días hábiles) se calculan aquí, una sola vez, con el catálogo de festivos de
  * herramientas/datos (copia del que usa el producto), y quedan escritos como datos: la página solo los dibuja y no
  * lleva lógica de calendario. El guion se detiene si un plazo no suma 22 días hábiles, si «quedan» no coincide con
  * la bandeja o si las observaciones no suman el valor en riesgo.
- * Uso: node herramientas/generar-heroe.cjs && node herramientas/armar.cjs
+ * Uso: node herramientas/generar-bandeja.cjs && node herramientas/armar.cjs
  * @author Santiago Caicedo
  */
 const fs = require('fs');
 const path = require('path');
 
 const CSV = path.join(__dirname, 'datos/festivos-colombia.csv');
-const SALIDA = path.join(__dirname, '../_partes/heroe.html');
+const SALIDA = path.join(__dirname, '../_partes/bandeja.html');
 const HOY = '2026-11-20';
 const PLAZO = 22;
 const AVISOS = [17, 20];
@@ -207,7 +207,7 @@ for (const c of cuentas) {
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\u00a0/g, '&nbsp;');
 
-// Datos que lee js/heroe.js.
+// Datos que lee js/bandeja.js.
 const datos = cuentas.map((c) => ({
   id: c.id,
   erp: c.erp,
@@ -231,12 +231,12 @@ const filas = cuentas
     const riesgo = c.riesgo ? (c.sem === 'rojo' ? `<b>${esc(pesos(c.riesgo))}</b>` : esc(pesos(c.riesgo))) : esc(pesos(0));
     return `                <tr data-cuenta="${c.id}"${i === 0 ? ' class="activa"' : ''}>
                   <td><span class="sem sem-${c.sem}">${PALABRA[c.sem]}</span></td>
-                  <td><button class="heroe-abrir" type="button" aria-pressed="${i === 0}" aria-controls="heroe-vista">${c.id}</button></td>
-                  <td class="heroe-col-erp">${c.erp}</td>
-                  <td class="num heroe-col-valor">${esc(pesos(c.valor))}</td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="${i === 0}" aria-controls="bandeja-vista">${c.id}</button></td>
+                  <td class="bandeja-col-erp">${c.erp}</td>
+                  <td class="num bandeja-col-valor">${esc(pesos(c.valor))}</td>
                   <td class="num${c.riesgo ? '' : ' vacio'}">${riesgo}</td>
-                  <td class="heroe-col-plazo"><span class="plazo-celda${clasePlazo}" style="--consumido: ${p.consumido}%"><span class="barra"><i></i></span>${p.quedanCorto}</span></td>
-                  <td class="heroe-col-vence">${p.venceCorta}</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda${clasePlazo}" style="--consumido: ${p.consumido}%"><span class="barra"><i></i></span>${p.quedanCorto}</span></td>
+                  <td class="bandeja-col-vence">${p.venceCorta}</td>
                 </tr>`;
   })
   .join('\n');
@@ -272,12 +272,6 @@ function regla(p) {
 
 /* El título se escribe palabra por palabra (caja que recorta y palabra que sube) para que su entrada al cargar sea
    solo CSS: sin JavaScript se ve igual y un lector de pantalla lee la misma frase. */
-const porPalabras = (frase) =>
-  frase
-    .split(' ')
-    .map((palabra, i) => `<span class="s-palabra"><span style="--i: ${i}">${esc(palabra)}</span></span>`)
-    .join(' ');
-
 const c0 = cuentas[0];
 const obs0 = c0.obs
   .map(
@@ -291,48 +285,44 @@ const obs0 = c0.obs
   .join('\n');
 
 const html = `<!--
-@file heroe.html
-@brief Héroe del sitio: la primera pantalla es el título, la entrada y las dos acciones, con el campo de partículas
-al lado; debajo sube la bandeja de pre-auditoría del producto con datos sintéticos. La bandeja funciona: al elegir una cuenta, la vista previa muestra su sello, su plazo en días hábiles y
-sus observaciones. Los plazos vienen ya calculados (con el catálogo de festivos del repositorio) en el bloque de datos.
+@file bandeja.html
+@brief Sección «bandeja»: la bandeja de pre-auditoría del producto, con datos sintéticos, dentro de un marco sobre la
+página. Funciona: al elegir una cuenta, la vista previa muestra su sello, su plazo en días hábiles y sus
+observaciones. Los plazos vienen ya calculados (con el catálogo de festivos del repositorio) en el bloque de datos.
+Este archivo lo escribe herramientas/generar-bandeja.cjs: no se edita a mano.
 @author Santiago Caicedo
 -->
-<section id="heroe" class="s-seccion heroe" data-fondo="grafito">
+<section id="bandeja" class="s-seccion bandeja">
   <div class="s-envoltura">
-    <div class="heroe-texto">
-      <h1 class="s-display heroe-titulo">${porPalabras('Pre-auditoría de cuentas médicas y defensa de glosas para IPS')}</h1>
-      <div class="heroe-lado">
-        <p class="s-rotulo">Para clínicas y hospitales de Colombia</p>
-        <p class="s-entrada">
-          ReviGlosas detecta antes de radicar lo que la ERP va a glosar, y lleva cada glosa con su plazo legal: 15 días
-          hábiles para responder, contados con los festivos de Colombia.
-        </p>
-        <p class="heroe-acciones">
-          <a class="s-boton" href="#estudio">Pedir el estudio retrospectivo</a>
-          <a class="s-boton s-boton--secundario" href="#prevenir">Ver cómo revisa una cuenta</a>
+    <div class="s-cabeza" data-entra>
+      <h2 class="s-h2">Así se ve <span class="s-tinta">la bandeja de pre-auditoría</span></h2>
+      <div class="s-cabeza-lado">
+        <p>
+          Elija una cuenta: la vista previa muestra <b>su sello, su plazo en días hábiles y sus observaciones</b>.
+          Todos los datos son sintéticos.
         </p>
       </div>
     </div>
 
-    <div class="heroe-marco rg-ui" role="group" aria-label="Demostración con datos sintéticos: la bandeja de pre-auditoría y la vista previa de una cuenta, con su sello, su plazo y sus observaciones.">
-      <div class="heroe-barra">
-        <p class="heroe-migas"><span>Cuentas</span><span aria-hidden="true">/</span><b>Bandeja de pre-auditoría</b></p>
-        <p class="heroe-estado">Sin radicar, por prioridad · 9 cuentas</p>
-        <p class="heroe-teclas" aria-hidden="true"><kbd>J</kbd> <kbd>K</kbd> moverse</p>
+    <div class="bandeja-marco rg-ui" role="group" aria-label="Demostración con datos sintéticos: la bandeja de pre-auditoría y la vista previa de una cuenta, con su sello, su plazo y sus observaciones.">
+      <div class="bandeja-barra">
+        <p class="bandeja-migas"><span>Cuentas</span><span aria-hidden="true">/</span><b>Bandeja de pre-auditoría</b></p>
+        <p class="bandeja-estado">Sin radicar, por prioridad · 9 cuentas</p>
+        <p class="bandeja-teclas" aria-hidden="true"><kbd>J</kbd> <kbd>K</kbd> moverse</p>
       </div>
 
-      <div class="heroe-trabajo">
-        <div class="tabla-marco heroe-tabla">
+      <div class="bandeja-trabajo">
+        <div class="tabla-marco bandeja-tabla">
           <table class="datos" aria-label="Cuentas sin radicar">
             <thead>
               <tr>
                 <th scope="col">Semáforo</th>
                 <th scope="col">Factura</th>
-                <th scope="col" class="heroe-col-erp">ERP</th>
-                <th scope="col" class="num heroe-col-valor">Valor factura</th>
+                <th scope="col" class="bandeja-col-erp">ERP</th>
+                <th scope="col" class="num bandeja-col-valor">Valor factura</th>
                 <th scope="col" class="num" aria-sort="descending">En riesgo <span class="orden" aria-hidden="true">▼</span></th>
-                <th scope="col" class="heroe-col-plazo">Plazo para radicar</th>
-                <th scope="col" class="heroe-col-vence">Vence</th>
+                <th scope="col" class="bandeja-col-plazo">Plazo para radicar</th>
+                <th scope="col" class="bandeja-col-vence">Vence</th>
               </tr>
             </thead>
             <tbody>
@@ -341,13 +331,13 @@ ${filas}
           </table>
         </div>
 
-        <div class="vista-previa heroe-vista" id="heroe-vista">
+        <div class="vista-previa bandeja-vista" id="bandeja-vista">
           <div class="caratula">
             <div>
-              <p class="tipo" data-heroe="tipo">Cuenta por radicar ante ${c0.erp}</p>
-              <p class="heroe-factura" data-heroe="factura">Factura ${c0.id}</p>
+              <p class="tipo" data-bandeja="tipo">Cuenta por radicar ante ${c0.erp}</p>
+              <p class="bandeja-factura" data-bandeja="factura">Factura ${c0.id}</p>
             </div>
-            <p class="sello ${TINTA[c0.sem]} compacto" data-heroe="sello">
+            <p class="sello ${TINTA[c0.sem]} compacto" data-bandeja="sello">
               <span class="sem sem-${c0.sem}">${PALABRA[c0.sem]}</span>
               <strong>${esc(c0.sello[0])}</strong>
               <span>${esc(c0.sello[1])}</span>
@@ -355,41 +345,41 @@ ${filas}
             <dl class="datos-clave">
               <div>
                 <dt>Valor de la factura</dt>
-                <dd data-heroe="valor">${esc(pesos(c0.valor))}</dd>
+                <dd data-bandeja="valor">${esc(pesos(c0.valor))}</dd>
               </div>
               <div>
                 <dt>Contrato</dt>
-                <dd data-heroe="contrato">${c0.contrato}</dd>
+                <dd data-bandeja="contrato">${c0.contrato}</dd>
               </div>
               <div>
                 <dt>Validación oficial</dt>
-                <dd data-heroe="muv">${c0.muv}</dd>
+                <dd data-bandeja="muv">${c0.muv}</dd>
               </div>
             </dl>
             <div class="plazo-habil regla">
-              <div class="plazo-texto${c0.plazo.urgente ? ' urgente' : ''}" data-heroe="plazo">
+              <div class="plazo-texto${c0.plazo.urgente ? ' urgente' : ''}" data-bandeja="plazo">
                 <strong>${c0.plazo.titulo}</strong>
                 <span>${c0.plazo.detalle}</span>
               </div>
-              <div class="dias" role="img" data-heroe="regla" aria-label="${esc(c0.plazo.etiqueta)}">
+              <div class="dias" role="img" data-bandeja="regla" aria-label="${esc(c0.plazo.etiqueta)}">
 ${regla(c0.plazo)}
               </div>
             </div>
           </div>
 
           <div class="desplazable">
-            <p class="heroe-subtitulo" data-heroe="obs-titulo">${c0.obsTitulo}</p>
-            <ol class="observaciones-breves" data-heroe="obs">
+            <p class="bandeja-subtitulo" data-bandeja="obs-titulo">${c0.obsTitulo}</p>
+            <ol class="observaciones-breves" data-bandeja="obs">
 ${obs0}
             </ol>
-            <p class="ayuda" data-heroe="nota">${esc(c0.nota)}</p>
+            <p class="ayuda" data-bandeja="nota">${esc(c0.nota)}</p>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script type="application/json" id="heroe-datos">
+  <script type="application/json" id="bandeja-datos">
 ${JSON.stringify(datos).replace(/</g, '\\u003c')}
   </script>
 </section>

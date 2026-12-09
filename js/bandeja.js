@@ -1,16 +1,16 @@
 /*
- * @file heroe.js
- * @brief Bandeja interactiva del héroe: al elegir una cuenta (clic, Enter, J/K o flechas), la vista previa muestra
+ * @file bandeja.js
+ * @brief Bandeja interactiva de la sección «bandeja»: al elegir una cuenta (clic, Enter, J/K o flechas), la vista previa muestra
  * su sello, sus datos, su plazo en días hábiles y sus observaciones. Solo dibuja los datos sintéticos del bloque
- * #heroe-datos, que traen los plazos ya calculados; aquí no hay lógica de calendario. El cambio es instantáneo.
+ * #bandeja-datos, que traen los plazos ya calculados; aquí no hay lógica de calendario. El cambio es instantáneo.
  * También da la señal de la entrada de la bandeja cuando llega a la pantalla.
  * @author Santiago Caicedo
  */
 (function () {
   'use strict';
 
-  var seccion = document.getElementById('heroe');
-  var bloque = document.getElementById('heroe-datos');
+  var seccion = document.getElementById('bandeja');
+  var bloque = document.getElementById('bandeja-datos');
   if (!seccion || !bloque) return;
 
   var cuentas;
@@ -25,13 +25,13 @@
     porId[cuenta.id] = cuenta;
   });
 
-  var cuerpo = seccion.querySelector('.heroe-tabla tbody');
-  var vista = seccion.querySelector('.heroe-vista');
+  var cuerpo = seccion.querySelector('.bandeja-tabla tbody');
+  var vista = seccion.querySelector('.bandeja-vista');
   if (!cuerpo || !vista) return;
 
-  /** Devuelve el elemento de la vista previa marcado con data-heroe="nombre". */
+  /** Devuelve el elemento de la vista previa marcado con data-bandeja="nombre". */
   function parte(nombre) {
-    return vista.querySelector('[data-heroe="' + nombre + '"]');
+    return vista.querySelector('[data-bandeja="' + nombre + '"]');
   }
 
   /** Crea un elemento con su clase y, si se da, su texto. */
@@ -104,7 +104,7 @@
     Array.prototype.forEach.call(cuerpo.rows, function (fila) {
       var activa = fila.getAttribute('data-cuenta') === id;
       fila.classList.toggle('activa', activa);
-      var boton = fila.querySelector('.heroe-abrir');
+      var boton = fila.querySelector('.bandeja-abrir');
       if (boton) boton.setAttribute('aria-pressed', String(activa));
     });
 
@@ -143,14 +143,14 @@
     var destino = filas[Math.min(filas.length - 1, Math.max(0, actual + paso))];
     if (!destino) return;
     mostrar(destino.getAttribute('data-cuenta'));
-    var boton = destino.querySelector('.heroe-abrir');
+    var boton = destino.querySelector('.bandeja-abrir');
     if (boton) boton.focus({ preventScroll: true });
   }
 
   // La entrada de la bandeja ocurre una sola vez, cuando llega a la pantalla: se marca la sección (data-en-escena)
   // para que los semáforos se resuelvan y el sello se estampe. Al terminar se cierra (data-entrado) para que no
   // vuelva a correr si la tabla se oculta y reaparece (por ejemplo, al girar el teléfono).
-  var marco = seccion.querySelector('.heroe-marco');
+  var marco = seccion.querySelector('.bandeja-marco');
   function cerrarEntrada() {
     seccion.setAttribute('data-entrado', '');
   }

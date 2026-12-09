@@ -1,0 +1,39 @@
+/*
+ * @file lema.css
+ * @brief Sección «lema»: dos frases enormes que cruzan la pantalla en sentidos opuestos (sitio.js mueve --x con el desplazamiento) y la marca entre las dos.
+ * @author Santiago Caicedo
+ */
+
+.lema {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: clamp(4rem, 10vw, 9rem);
+  overflow: hidden;
+  background: linear-gradient(180deg, transparent, rgb(214 244 238 / 0.035) 50%, transparent);
+}
+
+.lema-frase {
+  margin: 0;
+  color: var(--n-texto);
+  font-size: clamp(1.75rem, 9vw, 9.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  white-space: nowrap;
+  transform: translateX(calc(var(--x, 0) * 1vw));
+  will-change: transform;
+}
+
+.lema-frase[data-cruza='izq'] {
+  justify-self: start;
+  padding-left: 10vw;
+}
+
+.lema-frase[data-cruza='der'] {
+  justify-self: end;
+  padding-right: 10vw;
+}
+
+.lema-marca {
+  justify-self: center;
+}
