@@ -2,8 +2,9 @@
  * @file armar.cjs
  * @brief Arma index.html a partir de las partes de _partes: la cabeza (con las hojas de estilo y los guiones que
  * existan), las secciones en orden y el pie. Cada sección vive en _partes/<id>.html, con sus estilos en
- * estilos/secciones/<id>.css y, si tiene comportamiento, su guion en js/<id>.js. Los guiones comunes son sitio.js
- * (menú, barra y entradas al desplazarse) y campo.js (el campo de partículas). No tiene dependencias.
+ * estilos/secciones/<id>.css y, si tiene comportamiento, su guion en js/<id>.js. El guion común es sitio.js (menú,
+ * barra, entradas al desplazarse, el párrafo que se enciende y las frases que cruzan). La parte «bandeja» la escribe
+ * generar-bandeja.cjs. No tiene dependencias.
  * Uso: node herramientas/armar.cjs
  * @author Santiago Caicedo
  */
@@ -13,7 +14,7 @@ const path = require('path');
 const RAIZ = path.join(__dirname, '..');
 
 /* Orden de las secciones en la página. Para añadir una: su parte, su hoja de estilos y su id aquí. */
-const ORDEN = ['heroe', 'problema', 'prevenir', 'momentos', 'defender', 'respuesta', 'aprender', 'seguridad', 'empezar', 'estudio'];
+const ORDEN = ['heroe', 'quees', 'problema', 'prevenir', 'bandeja', 'lema', 'defender', 'aprender', 'seguridad', 'empezar', 'estudio'];
 
 const leer = (ruta) => fs.readFileSync(path.join(RAIZ, ruta), 'utf8').replace(/\r\n/g, '\n');
 const existe = (ruta) => fs.existsSync(path.join(RAIZ, ruta));
@@ -39,7 +40,7 @@ const hojas = ['estilos/tokens.css', 'estilos/producto.css', 'estilos/base.css']
   .map((ruta) => `    <link rel="stylesheet" href="${ruta}" />`)
   .join('\n');
 
-const guiones = ['sitio', 'campo', ...ORDEN]
+const guiones = ['sitio', ...ORDEN]
   .map((id) => `js/${id}.js`)
   .filter(existe)
   .map((ruta) => `    <script defer src="${ruta}"></script>`)
