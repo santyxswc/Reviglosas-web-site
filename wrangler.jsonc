@@ -1,0 +1,10 @@
+// Despliegue del sitio en Cloudflare (Workers con archivos estáticos). Uso: npx wrangler deploy
+// Sube la carpeta del repositorio menos lo que lista .assetsignore: solo se publican index.html, favicon.svg,
+// estilos/, js/ y fuentes/.
+{
+  "name": "reviglosas",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "."
+  }
+}
