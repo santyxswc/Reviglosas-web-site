@@ -1,143 +1,82 @@
 /*
  * @file prevenir.css
- * @brief Sección «prevenir»: texto a la izquierda (5 columnas) y, a la derecha (7 columnas), la hoja con las
- * observaciones de la cuenta SINT2. Repite del prototipo lo que la viñeta necesita: los títulos que allá eran
- * h2, h3 y h4, y la consulta de contenedor que baja la evidencia debajo del cuerpo cuando la hoja se angosta
- * (en el prototipo el contenedor se llama «detalle»; aquí, «prevenir-hoja»).
+ * @brief Sección «prevenir»: dos columnas. La tarjeta de la izquierda se queda fija mientras las de la derecha pasan.
  * @author Santiago Caicedo
  */
 
-/* ════════════════ Composición ════════════════ */
-
-.prevenir-texto {
-  grid-column: 1 / span 5;
+.prevenir-rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
 }
 
-.prevenir-puntos {
-  margin-top: clamp(1.75rem, 2.5vw, 2.25rem);
+.prevenir-fija {
+  position: sticky;
+  top: calc(var(--n-nav) + 2.25rem);
 }
 
-/* La hoja baja lo justo para que su borde quede a la altura de las mayúsculas del título. */
-.prevenir-hoja {
-  grid-column: 6 / -1;
-  margin-top: calc(var(--s-t-h2) * 0.2);
-  container: prevenir-hoja / inline-size;
+.prevenir-llamada {
+  justify-items: center;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 3.5vw, 3rem) clamp(1.25rem, 3vw, 2.5rem);
+  text-align: center;
 }
 
-/* Entre la tableta y el portátil pequeño, siete columnas no alcanzan para el cuerpo y su margen: el texto pasa
-   arriba, en dos mitades (seis columnas cada una, con el mismo canal de la rejilla), y la hoja toma todo el ancho. */
-@media (min-width: 900px) and (max-width: 1279px) {
-  .prevenir-texto {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: inherit;
-    align-items: start;
-  }
-
-  .prevenir-puntos {
-    margin-top: calc(var(--s-t-h2) * 0.2);
-  }
-
-  .prevenir-hoja {
-    grid-column: 1 / -1;
-    margin-top: 0;
-  }
+.prevenir-marca {
+  width: 6.5rem;
+  filter: drop-shadow(0 0 22px rgb(95 227 161 / 0.45));
 }
 
-@media (max-width: 899px) {
-  .prevenir-hoja {
-    margin-top: 0;
-  }
+.prevenir-llamada .s-h2 {
+  font-size: clamp(1.625rem, 1.1rem + 1.7vw, 2.375rem);
 }
 
-/* ════════════════ La hoja: observaciones de la cuenta ════════════════ */
-
-/* Título del panel y cabecera del servicio van a ras de la hoja: la hoja es el único marco. */
-.prevenir-hoja .prevenir-panel {
-  row-gap: 2px;
-  margin-bottom: 0;
-  padding: var(--e-3) var(--e-4);
-  border-bottom: 1px solid var(--c-divisor);
+.prevenir-llamada .s-boton {
+  min-width: 13rem;
+  margin-top: 0.5rem;
 }
 
-.prevenir-hoja .prevenir-servicio {
-  border-radius: 0;
+.prevenir-lista {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
 
-/* El relleno de la observación lo decide el ancho de la hoja, no el de la ventana. */
-.prevenir-hoja .observacion {
-  padding: var(--e-4);
-}
-
-/* Lo que en el prototipo eran h2, h3 y h4 (aquí no ensucian el esquema de la página). */
-.prevenir-hoja .prevenir-panel-titulo,
-.prevenir-hoja .prevenir-servicio-titulo,
-.prevenir-hoja .prevenir-observacion-titulo,
-.prevenir-hoja .prevenir-margen-titulo {
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  line-height: 1.25;
-}
-
-.prevenir-hoja .prevenir-panel-titulo {
-  font-size: var(--t-seccion);
-}
-
-.prevenir-hoja .prevenir-servicio-titulo {
-  font-size: var(--t-base);
-}
-
-.prevenir-hoja .prevenir-observacion-titulo {
-  font-size: var(--t-lectura);
+.prevenir-entrada {
+  color: var(--n-texto);
+  font-size: var(--n-t-entrada);
+  font-weight: 300;
+  letter-spacing: -0.025em;
   line-height: 1.4;
 }
 
-.prevenir-hoja .prevenir-margen-titulo {
-  font-size: var(--t-micro);
-  color: var(--c-texto-3);
+.prevenir-paso {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-/* La observación 2 solo asoma: se desvanece hacia el borde de la hoja, como la vista previa del héroe. */
-.prevenir-hoja .prevenir-cortada {
-  height: 12.5rem;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+.prevenir-paso .s-h3 {
+  margin-top: 0.75rem;
 }
 
-/* El margen baja debajo del cuerpo cuando la hoja se angosta, como en el prototipo. */
-@container prevenir-hoja (max-width: 659px) {
-  .prevenir-hoja .observacion {
-    grid-template-columns: 28px minmax(0, 1fr);
-  }
-
-  .prevenir-hoja .observacion .al-margen {
-    grid-column: 2;
-  }
-
-  .prevenir-hoja .prevenir-cortada {
-    height: 9.5rem;
-  }
+/* El número de la revisión, grande y apenas visible, en la esquina. */
+.prevenir-numero {
+  position: absolute;
+  top: 0.75rem;
+  right: 1.5rem;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--n-linea-fuerte);
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
-/* En el teléfono el número queda arriba y todo ocupa el ancho de la hoja. */
-@container prevenir-hoja (max-width: 479px) {
-  .prevenir-hoja .observacion {
+@media (max-width: 859px) {
+  .prevenir-rejilla {
     grid-template-columns: minmax(0, 1fr);
-    padding-inline: var(--e-3);
   }
 
-  .prevenir-hoja .observacion .al-margen {
-    grid-column: 1;
-  }
-
-  .prevenir-hoja .prevenir-panel,
-  .prevenir-hoja .prevenir-servicio {
-    padding-inline: var(--e-3);
-  }
-
-  .prevenir-hoja .prevenir-cortada {
-    height: 11.5rem;
+  .prevenir-fija {
+    position: static;
   }
 }

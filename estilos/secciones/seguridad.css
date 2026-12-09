@@ -1,587 +1,156 @@
 /*
  * @file seguridad.css
- * @brief Sección «seguridad» (sobre grafito): la cabeza con el título y la entrada, el diagrama técnico del recorrido
- * de los datos (cajas de borde fino, flechas, contorno punteado y un pulso que recorre las líneas), con su
- * composición horizontal y su composición vertical, y la lista de los seis controles con filetes.
+ * @brief Sección «seguridad»: el recorrido de los datos en dos zonas unidas por el envío cifrado, y el resplandor detrás de las seis garantías.
  * @author Santiago Caicedo
  */
 
-/* ════════════════ Cabeza: el título a la izquierda y la entrada a la derecha ════════════════ */
-
-@media (min-width: 900px) {
-  .seguridad-cabeza {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(1rem, 2.4vw, 2rem);
-    align-items: start;
-  }
-
-  .seguridad-cabeza > .s-h2 {
-    grid-column: 1 / span 6;
-  }
-
-  /* La entrada baja un poco para que su primera línea quede a la altura de las mayúsculas del título. */
-  .seguridad-cabeza > .s-entrada {
-    grid-column: 7 / -1;
-    padding-top: 0.3125rem;
-  }
-}
-
-/* ════════════════ Cuerpo: diagrama y controles ════════════════ */
-
-.seguridad-cuerpo {
+.seguridad-recorrido {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem);
-  margin-top: clamp(2.5rem, 4.2vw, 3.5rem);
+  grid-template-columns: minmax(0, 3fr) auto minmax(0, 2fr);
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* En la tableta el diagrama vertical va a la izquierda y los controles, en una columna, a la derecha. */
-@media (min-width: 720px) and (max-width: 1023px) {
-  .seguridad-cuerpo {
-    grid-template-columns: minmax(17.5rem, 5fr) minmax(0, 7fr);
-    align-items: start;
-  }
-}
-
-/* ════════════════ Diagrama: piezas ════════════════ */
-
-/* Una sola rejilla sostiene las cajas, las flechas y el contorno. Por defecto es la composición vertical: un tronco
-   baja del HIS a la base de datos y el validador cuelga del agente, a la derecha del tronco. */
-.seguridad-diagrama {
-  --seguridad-grosor: 1.5px;
-  --seguridad-aire: 1.25rem; /* entre el contorno y las cajas */
-  --seguridad-tronco: 1.25rem; /* del borde izquierdo de una caja al eje de su flecha vertical */
-  --seguridad-eje: var(--seguridad-tronco);
-  --seguridad-tramo: 1.5rem; /* largo del tramo encendido que recorre cada flecha */
-  --seguridad-pulso-desde: translateY(-100%);
-  --seguridad-pulso-hasta: translateY(var(--seguridad-tramo));
+.seguridad-zona {
   display: grid;
-  grid-template-columns:
-    [servidor-ini] var(--seguridad-aire)
-    [cajas-ini] 2.75rem
-    [rama] minmax(0, 1fr)
-    [cajas-fin] var(--seguridad-aire)
-    [servidor-fin];
-  grid-template-rows:
-    [servidor-ini] 1.75rem
-    [his] auto
-    [lee] 2.75rem
-    [agente] auto
-    [ida-vuelta] 2.25rem
-    [muv] auto
-    [cierre] 1.25rem
-    [servidor-fin] 2.75rem
-    [nucleo] auto
-    [guarda] 2.5rem
-    [base] auto;
-  font-size: 0.875rem;
-  line-height: 1.3;
-  color: var(--s-sobre-grafito);
+  align-content: start;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem 1.25rem;
+  border: 1px dashed var(--n-linea-fuerte);
+  border-radius: var(--n-radio);
 }
 
-/* El contorno punteado: lo que queda dentro del servidor de la IPS. El rótulo interrumpe el trazo. */
-.seguridad-servidor {
-  position: relative;
-  grid-area: servidor-ini / servidor-ini / servidor-fin / servidor-fin;
-  border: var(--seguridad-grosor) dashed var(--s-sobre-grafito-3);
-  border-radius: var(--r-panel);
+.seguridad-zona--nube {
+  border-style: solid;
+  border-color: rgb(95 227 161 / 0.4);
+  background: rgb(95 227 161 / 0.05);
 }
 
-.seguridad-servidor-rotulo {
-  position: absolute;
-  top: -0.5625rem;
-  left: calc(var(--seguridad-aire) - 0.5rem - var(--seguridad-grosor));
-  padding: 0 0.5rem;
-  background: var(--s-vacio);
+.seguridad-zona-nombre {
+  color: var(--n-texto-3);
   font-size: 0.8125rem;
-  line-height: 1rem;
-  color: var(--s-sobre-grafito-2);
-  white-space: nowrap;
 }
 
-.seguridad-caja {
+.seguridad-nodos {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.seguridad-nodo {
+  flex: 1 1 0;
   display: grid;
   align-content: center;
   gap: 0.125rem;
-  min-height: 3rem;
-  padding: 0.625rem 1rem;
-  border: var(--seguridad-grosor) solid var(--s-sobre-grafito-3);
-  border-radius: var(--r-control);
-  background: var(--s-grafito-alto);
-}
-
-.seguridad-caja > b {
-  font-weight: 600;
-  text-wrap: balance;
-}
-
-.seguridad-caja > span {
+  min-height: 4.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--n-linea);
+  border-radius: var(--n-radio-chico);
+  background: rgb(6 19 27 / 0.7);
   font-size: 0.8125rem;
-  color: var(--s-sobre-grafito-2);
+  line-height: 1.3;
+  text-align: center;
 }
 
-/* ReviGlosas es la única caja de trazo blanco. */
-.seguridad-caja--nucleo {
-  border-color: var(--s-sobre-grafito);
+.seguridad-nodo b {
+  color: var(--n-texto);
+  font-size: 0.9375rem;
 }
 
-/* Una base por institución: detrás de la caja asoman las de otras IPS, cada una aparte. Los márgenes guardan el
-   sitio de las que asoman, para que el conjunto termine en el borde de la envoltura. */
-.seguridad-caja--base {
-  margin: 0 0.5rem 0.5rem 0;
-  box-shadow:
-    0.25rem 0.25rem 0 -1px var(--s-grafito-alto),
-    0.25rem 0.25rem 0 0 var(--s-sobre-grafito-3),
-    0.5rem 0.5rem 0 -1px var(--s-grafito-alto),
-    0.5rem 0.5rem 0 0 var(--s-sobre-grafito-3);
+.seguridad-nodo--base {
+  border-color: var(--n-verde);
+  box-shadow: 0 0 30px -8px rgb(95 227 161 / 0.6);
 }
 
-/* ════════════════ Diagrama: flechas ════════════════ */
-
-/* Una flecha es una celda de la rejilla con su trazo (línea y punta) y, a veces, un rótulo. Por defecto es
-   vertical: el trazo baja por el eje y el rótulo va a su derecha. */
+/* La flecha: una raya con punta; la doble lleva punta en los dos extremos. */
 .seguridad-flecha {
+  flex: none;
+  align-self: center;
   position: relative;
-  display: flex;
-  align-items: center;
-  padding-left: calc(var(--seguridad-eje) + 0.875rem);
-  color: var(--s-sobre-grafito-3);
+  width: 1.5rem;
+  height: 1px;
+  background: var(--n-verde);
 }
 
-.seguridad-flecha-rotulo {
-  font-size: 0.8125rem;
-  line-height: 1rem;
-  color: var(--s-sobre-grafito-2);
-  white-space: nowrap;
-}
-
-.seguridad-trazo {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--seguridad-eje) - 4px);
-  width: 9px;
-}
-
-.seguridad-trazo::before {
+.seguridad-flecha::after,
+.seguridad-flecha--doble::before {
   content: '';
   position: absolute;
-  left: 4px;
-  top: 0;
-  bottom: 6px;
-  border-left: var(--seguridad-grosor) solid currentColor;
+  top: -3px;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--n-verde);
+  border-right: 1px solid var(--n-verde);
+  rotate: 45deg;
 }
 
-.seguridad-trazo::after {
-  content: '';
-  position: absolute;
+.seguridad-flecha--doble::before {
+  right: auto;
   left: 0;
-  bottom: 0;
-  width: 9px;
-  height: 8px;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  rotate: -135deg;
 }
 
-/* Ida y vuelta entre el agente y el validador: una punta en cada extremo. */
-.seguridad-flecha--muv::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--seguridad-eje) - 4px);
-  top: 0;
-  width: 9px;
-  height: 8px;
-  background: currentColor;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.seguridad-flecha--muv .seguridad-trazo::before {
-  top: 6px;
-}
-
-/* El pulso: un tramo corto y blanco que recorre la línea. Su carril lo recorta en los extremos y, sin animación,
-   queda escondido antes del arranque. */
-.seguridad-pulso {
-  position: absolute;
-  left: 4px;
-  top: 0;
-  bottom: 8px;
-  width: 2px;
-  overflow: hidden;
-}
-
-.seguridad-flecha--muv .seguridad-pulso {
-  top: 8px;
-}
-
-.seguridad-pulso > i {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform: var(--seguridad-pulso-desde);
-}
-
-.seguridad-pulso > i::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: var(--seguridad-tramo);
-  border-left: var(--seguridad-grosor) solid var(--s-sobre-grafito);
-}
-
-/* ════════════════ Diagrama: composición vertical (teléfono y tableta) ════════════════ */
-
-@media (max-width: 1023px) {
-  .seguridad-caja--his,
-  .seguridad-caja--agente,
-  .seguridad-flecha--lee {
-    grid-column: cajas-ini / cajas-fin;
-  }
-
-  .seguridad-caja--his {
-    grid-row: his;
-  }
-
-  .seguridad-flecha--lee {
-    grid-row: lee;
-  }
-
-  .seguridad-caja--agente {
-    grid-row: agente;
-  }
-
-  /* El validador cuelga del agente, a la derecha del tronco. */
-  .seguridad-flecha--muv,
-  .seguridad-caja--muv {
-    grid-column: rama / cajas-fin;
-  }
-
-  .seguridad-flecha--muv {
-    grid-row: ida-vuelta;
-  }
-
-  .seguridad-caja--muv {
-    grid-row: muv;
-  }
-
-  /* El envío baja por el tronco, pasa junto al validador y cruza el contorno. Su rótulo queda fuera. */
-  .seguridad-flecha--envia {
-    grid-column: cajas-ini / cajas-fin;
-    grid-row: ida-vuelta / nucleo;
-    align-items: flex-end;
-    padding-bottom: 0.875rem;
-  }
-
-  .seguridad-caja--nucleo,
-  .seguridad-caja--base {
-    grid-column: servidor-ini / servidor-fin;
-  }
-
-  .seguridad-caja--nucleo {
-    grid-row: nucleo;
-  }
-
-  .seguridad-flecha--guarda {
-    grid-column: cajas-ini / cajas-fin;
-    grid-row: guarda;
-  }
-
-  .seguridad-caja--base {
-    grid-row: base;
-  }
-}
-
-/* ════════════════ Diagrama: composición horizontal (escritorio) ════════════════ */
-
-@media (min-width: 1024px) {
-  .seguridad-diagrama {
-    --seguridad-aire: 1.5rem;
-    grid-template-columns:
-      [servidor-ini] var(--seguridad-aire)
-      [his] auto
-      [lee] minmax(4.75rem, 1fr)
-      [agente] auto
-      [envia] var(--seguridad-aire)
-      [servidor-fin] minmax(5.5rem, 1.3fr)
-      [nucleo] auto
-      [guarda] minmax(3.5rem, 0.8fr)
-      [base] auto;
-    grid-template-rows:
-      [servidor-ini] 1.75rem
-      [flujo] auto
-      [ida-vuelta] 2.5rem
-      [muv] auto
-      [cierre] 1.5rem
-      [servidor-fin];
-  }
-
-  .seguridad-caja {
-    grid-row: flujo;
-    white-space: nowrap;
-  }
-
-  .seguridad-caja--his {
-    grid-column: his;
-  }
-
-  .seguridad-caja--agente {
-    grid-column: agente;
-  }
-
-  .seguridad-caja--nucleo {
-    grid-column: nucleo;
-    min-width: 8rem;
-  }
-
-  .seguridad-caja--base {
-    grid-column: base;
-    margin-bottom: 0;
-  }
-
-  /* El validador cuelga del agente, debajo, con la flecha en el eje de las dos cajas. */
-  .seguridad-caja--muv {
-    grid-column: agente;
-    grid-row: muv;
-  }
-
-  .seguridad-flecha--muv {
-    --seguridad-eje: 50%;
-    grid-column: agente;
-    grid-row: ida-vuelta;
-  }
-
-  /* Las tres flechas del flujo se acuestan: la línea a media altura de las cajas y el rótulo encima. */
-  .seguridad-flecha:not(.seguridad-flecha--muv) {
-    --seguridad-tramo: 2.5rem;
-    --seguridad-pulso-desde: translateX(-100%);
-    --seguridad-pulso-hasta: translateX(var(--seguridad-tramo));
-    grid-row: flujo;
-    align-self: center;
-    display: block;
-    height: 9px;
-    padding: 0;
-  }
-
-  .seguridad-flecha--lee {
-    grid-column: lee;
-  }
-
-  .seguridad-flecha--envia {
-    grid-column: envia / nucleo;
-  }
-
-  .seguridad-flecha--guarda {
-    grid-column: guarda;
-  }
-
-  .seguridad-flecha:not(.seguridad-flecha--muv) > .seguridad-flecha-rotulo {
-    position: absolute;
-    left: 0;
-    right: 0.5rem;
-    bottom: calc(100% + 0.25rem);
-    text-align: center;
-  }
-
-  /* El envío cruza el contorno: su rótulo se centra en el tramo que queda fuera. */
-  .seguridad-flecha--envia > .seguridad-flecha-rotulo {
-    left: var(--seguridad-aire);
-  }
-
-  .seguridad-flecha:not(.seguridad-flecha--muv) > .seguridad-trazo {
-    left: 0;
-    width: auto;
-    right: 0;
-  }
-
-  .seguridad-flecha:not(.seguridad-flecha--muv) > .seguridad-trazo::before {
-    left: 0;
-    right: 6px;
-    top: 4px;
-    bottom: auto;
-    border-left: 0;
-    border-top: var(--seguridad-grosor) solid currentColor;
-  }
-
-  .seguridad-flecha:not(.seguridad-flecha--muv) > .seguridad-trazo::after {
-    left: auto;
-    right: 0;
-    top: 0;
-    bottom: auto;
-    width: 8px;
-    height: 9px;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
-
-  .seguridad-flecha:not(.seguridad-flecha--muv) .seguridad-pulso {
-    left: 0;
-    right: 8px;
-    top: 4px;
-    bottom: auto;
-    width: auto;
-    height: 2px;
-  }
-
-  .seguridad-flecha:not(.seguridad-flecha--muv) .seguridad-pulso > i::after {
-    left: auto;
-    right: 0;
-    top: 0;
-    bottom: auto;
-    width: var(--seguridad-tramo);
-    height: auto;
-    border-left: 0;
-    border-top: var(--seguridad-grosor) solid var(--s-sobre-grafito);
-  }
-}
-
-/* Entre 1024 y 1199 px las cajas se aprietan y el nombre del validador se parte en dos líneas. */
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .seguridad-diagrama {
-    --seguridad-aire: 1.25rem;
-  }
-
-  .seguridad-caja {
-    padding-inline: 0.875rem;
-  }
-
-  .seguridad-caja--muv {
-    white-space: normal;
-  }
-
-  .seguridad-caja--muv > b {
-    max-width: 10.5rem;
-  }
-}
-
-/* ════════════════ Diagrama: el pulso ════════════════ */
-
-/* Un solo tramo encendido a la vez, en el orden del recorrido: del HIS al agente, ida y vuelta al validador,
-   del agente a ReviGlosas y de ReviGlosas a la base. Un ciclo dura 4 s y el recorrido se hace dos veces, solo con el
-   diagrama a la vista (lo marca js/seguridad.js con data-a-la-vista); fuera de pantalla queda en pausa. Sin
-   JavaScript o con movimiento reducido no hay pulso. */
-@media (prefers-reduced-motion: no-preference) {
-  .seguridad-pulso > i {
-    animation: 4s linear 2 both paused;
-  }
-
-  .seguridad-diagrama[data-a-la-vista] .seguridad-pulso > i {
-    animation-play-state: running;
-  }
-
-  .seguridad-flecha--lee .seguridad-pulso > i {
-    animation-name: seguridad-pulso-lee;
-  }
-
-  .seguridad-flecha--muv .seguridad-pulso > i {
-    animation-name: seguridad-pulso-muv;
-  }
-
-  .seguridad-flecha--envia .seguridad-pulso > i {
-    animation-name: seguridad-pulso-envia;
-  }
-
-  .seguridad-flecha--guarda .seguridad-pulso > i {
-    animation-name: seguridad-pulso-guarda;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .seguridad-pulso {
-    display: none;
-  }
-}
-
-@keyframes seguridad-pulso-lee {
-  0% {
-    transform: var(--seguridad-pulso-desde);
-    animation-timing-function: var(--s-curva-mov);
-  }
-
-  16%,
-  100% {
-    transform: var(--seguridad-pulso-hasta);
-  }
-}
-
-@keyframes seguridad-pulso-muv {
-  0%,
-  17% {
-    transform: var(--seguridad-pulso-desde);
-    animation-timing-function: var(--s-curva-mov);
-  }
-
-  27%,
-  31% {
-    transform: var(--seguridad-pulso-hasta);
-    animation-timing-function: var(--s-curva-mov);
-  }
-
-  41%,
-  100% {
-    transform: var(--seguridad-pulso-desde);
-  }
-}
-
-@keyframes seguridad-pulso-envia {
-  0%,
-  42% {
-    transform: var(--seguridad-pulso-desde);
-    animation-timing-function: var(--s-curva-mov);
-  }
-
-  62%,
-  100% {
-    transform: var(--seguridad-pulso-hasta);
-  }
-}
-
-@keyframes seguridad-pulso-guarda {
-  0%,
-  63% {
-    transform: var(--seguridad-pulso-desde);
-    animation-timing-function: var(--s-curva-mov);
-  }
-
-  77%,
-  100% {
-    transform: var(--seguridad-pulso-hasta);
-  }
-}
-
-/* ════════════════ Los seis controles: una lista de definiciones con filetes ════════════════ */
-
-.seguridad-controles {
+.seguridad-envio {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 2vw, 1.5rem) clamp(1rem, 2.4vw, 2rem);
-  margin: 0;
+  align-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--n-menta);
+  font-size: 0.75rem;
+  text-align: center;
 }
 
-.seguridad-controles > div {
-  display: grid;
-  gap: 0.25rem;
-  align-content: start;
-  padding-top: clamp(0.875rem, 1.4vw, 1rem);
-  border-top: 1px solid var(--s-grafito-divisor);
+.seguridad-envio .seguridad-flecha {
+  width: 3.5rem;
 }
 
-.seguridad-controles dd {
-  max-width: 40ch;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--s-sobre-grafito-2);
-  text-wrap: pretty;
+.seguridad-envio > span:last-child {
+  max-width: 5.5rem;
 }
 
-@media (min-width: 480px) and (max-width: 719px) {
-  .seguridad-controles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.seguridad-luz {
+  top: 8%;
+  left: 50%;
+  width: min(46rem, 90%);
+  height: 80%;
+  translate: -50% 0;
+  opacity: 0.7;
+}
+
+@media (max-width: 1099px) {
+  .seguridad-recorrido {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seguridad-envio {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-block: 0.25rem;
+  }
+
+  .seguridad-envio .seguridad-flecha {
+    width: 1.75rem;
+    rotate: 90deg;
+  }
+
+  .seguridad-envio > span:last-child {
+    max-width: none;
   }
 }
 
-@media (min-width: 1024px) {
-  .seguridad-controles {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 639px) {
+  .seguridad-nodos {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .seguridad-nodos .seguridad-flecha {
+    rotate: 90deg;
+    margin-block: 0.625rem;
   }
 }

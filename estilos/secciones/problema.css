@@ -1,179 +1,56 @@
 /*
  * @file problema.css
- * @brief Sección «problema»: la declaración en la voz de los títulos (10 de 12 columnas), cuyas palabras se
- * encienden de --c-texto-3 a --c-texto mientras el párrafo cruza la pantalla, y los tres hechos como filas con
- * filete arriba y la fuente al margen. Sin guion, sin soporte o con movimiento reducido, todo se lee en --c-texto.
+ * @brief Sección «problema»: tres tarjetas escalonadas con las tres formas de la marca desenfocadas detrás, y la frase de cierre.
  * @author Santiago Caicedo
  */
 
-/* ════════════════ Composición ════════════════ */
-
-/* La rejilla solo presta sus columnas: el ritmo vertical lo pone cada bloque con su margen. */
-.problema-rejilla {
-  --s-fila: 0px;
+.problema-trio {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  padding-top: 2rem;
 }
 
-.problema-titulo,
-.problema-hechos,
+/* Escalón: cada tarjeta baja un poco más que la anterior. */
+.problema-trio > .s-tarjeta:nth-of-type(2) {
+  margin-top: 2rem;
+}
+
+.problema-trio > .s-tarjeta:nth-of-type(3) {
+  margin-top: 4rem;
+}
+
+.problema-trio .s-h3 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+}
+
+.problema-marca {
+  position: absolute;
+  z-index: -1;
+  top: -3.5rem;
+  left: 50%;
+  width: min(30rem, 70%);
+  translate: -50% 0;
+  filter: blur(14px);
+  opacity: 0.85;
+}
+
 .problema-cierre {
-  grid-column: 1 / -1;
-}
-
-/* ════════════════ La declaración ════════════════ */
-
-.problema-declaracion {
-  grid-column: 1 / span 10;
-  margin-top: clamp(1.25rem, 2vw, 1.75rem);
-  font-size: clamp(1.375rem, 0.9rem + 1.6vw, 2.25rem); /* 22 a 36 px: en teléfono no compite con el título */
-  font-stretch: var(--s-ancho-titulo);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.012em;
-  color: var(--c-texto);
-  text-wrap: pretty;
-}
-
-/* El momento: el guion parte el párrafo en palabras (.problema-palabra, con su orden en --i) y le pone la clase
-   --viva. El avance lo da el propio párrafo al cruzar la pantalla: empieza a encenderse cuando asoma por abajo y
-   termina antes de llegar a media pantalla, para que se lea completo donde se lee. Solo cambia el color: las
-   palabras no se mueven ni cambia el corte de las líneas. */
-@keyframes problema-encender {
-  from {
-    color: var(--c-texto-3);
-  }
-
-  to {
-    color: var(--c-texto);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .problema-declaracion--viva {
-      view-timeline: --problema-declaracion block;
-    }
-
-    .problema-declaracion--viva .problema-palabra {
-      animation: problema-encender linear both;
-      animation-timeline: --problema-declaracion;
-      animation-range:
-        cover calc(10% + var(--i) / var(--n) * 26%)
-        cover calc(16% + var(--i) / var(--n) * 26%);
-    }
-  }
-}
-
-/* ════════════════ Los tres hechos ════════════════ */
-
-.problema-hechos {
-  margin-top: clamp(1.75rem, 2.5vw, 2.25rem);
-  border-bottom: 1px solid var(--c-divisor);
-}
-
-.problema-hecho {
-  padding-block: clamp(0.75rem, 1vw, 0.875rem);
-  border-top: 1px solid var(--c-divisor);
-}
-
-/* La cifra va dentro de la frase, a tamaño de lectura; solo la distingue el peso. */
-.problema-afirmacion {
-  max-width: 40rem;
-  font-size: var(--s-t-entrada);
-  line-height: 1.45;
+  max-width: 44rem;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  text-align: center;
   text-wrap: balance;
 }
 
-.problema-afirmacion > b {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* La llamada no se separa de la última palabra de su frase. */
-.problema-final {
-  white-space: nowrap;
-}
-
-/* La llamada se pulsa: responde y su anillo de foco no pisa el punto final de la frase. */
-.problema-hecho .s-llamada {
-  transition: transform var(--s-m-pulso) var(--s-curva-salida);
-}
-
-.problema-hecho .s-llamada:active {
-  transform: scale(0.95);
-}
-
-.problema-hecho .s-llamada:focus-visible {
-  outline-offset: 1px;
-}
-
-/* La fuente baja lo justo para que su rótulo comparta línea de base con la primera línea del hecho. */
-.problema-hecho > .s-fuente {
-  margin-top: calc(var(--s-t-entrada) * 1.1 - 0.9625rem);
-  scroll-margin-top: 45vh;
-  transition: border-color var(--s-m-pulso) ease;
-}
-
-.problema-hecho > .s-fuente > b {
-  transition: color var(--s-m-pulso) ease;
-}
-
-/* La llamada señala su fuente: al llegar a ella con el teclado o por el enlace, el filete y el rótulo toman el
-   azul de la interfaz. */
-.problema-hecho > .s-fuente:target {
-  border-left-color: var(--c-enlace);
-}
-
-.problema-hecho > .s-fuente:target > b {
-  color: var(--c-enlace);
-}
-
-.problema-hecho:has(.s-llamada:focus-visible) > .s-fuente {
-  border-left-color: var(--c-enlace);
-}
-
-.problema-hecho:has(.s-llamada:focus-visible) > .s-fuente > b {
-  color: var(--c-enlace);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .problema-hecho:has(.s-llamada:hover) > .s-fuente {
-    border-left-color: var(--c-enlace);
+@media (max-width: 859px) {
+  .problema-trio {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .problema-hecho:has(.s-llamada:hover) > .s-fuente > b {
-    color: var(--c-enlace);
-  }
-}
-
-/* En una columna la fuente va debajo de su hecho y la frase llena el ancho. */
-@media (max-width: 719px) {
-  .problema-declaracion {
-    line-height: 1.25;
-  }
-
-  .problema-afirmacion {
-    text-wrap: pretty;
-  }
-
-  .problema-hecho > .s-fuente {
+  .problema-trio > .s-tarjeta:nth-of-type(n) {
     margin-top: 0;
   }
-}
-
-/* En el teléfono el párrafo ocupa más alto: el encendido se acorta para que termine a media pantalla. */
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) and (max-width: 719px) {
-    .problema-declaracion--viva .problema-palabra {
-      animation-range:
-        cover calc(8% + var(--i) / var(--n) * 20%)
-        cover calc(14% + var(--i) / var(--n) * 20%);
-    }
-  }
-}
-
-/* ════════════════ Cierre ════════════════ */
-
-.problema-cierre {
-  margin-top: clamp(1.25rem, 1.7vw, 1.5rem);
 }

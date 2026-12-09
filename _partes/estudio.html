@@ -1,18 +1,21 @@
 <!--
   @file estudio.html
-  @brief Sección «estudio» del sitio público: el formulario de solicitud del estudio retrospectivo, que arma un
-  correo con los datos escritos (no hay servidor), y la lista de preguntas plegables.
+  @brief Sección «estudio» del sitio público: un panel de vidrio entre dos resplandores con el formulario de solicitud
+  del estudio retrospectivo, que arma un correo con los datos escritos (no hay servidor), y las preguntas plegables.
   @author Santiago Caicedo
 -->
-<section id="estudio" class="s-seccion" data-fondo="hoja">
+<section id="estudio" class="s-seccion estudio">
+  <span class="s-resplandor estudio-luz estudio-luz--izq" aria-hidden="true"></span>
+  <span class="s-resplandor estudio-luz estudio-luz--der" aria-hidden="true"></span>
   <div class="s-envoltura">
-    <div class="s-rejilla estudio-rejilla">
-      <p class="s-rotulo">El primer paso</p>
-      <h2 class="s-h2 estudio-titulo" id="estudio-titulo">Solicitud del estudio retrospectivo</h2>
-      <p class="s-entrada estudio-entrada">
-        Cuéntenos de su IPS y le escribimos para definir el alcance y firmar el acuerdo de confidencialidad. No envíe datos de
-        pacientes por este formulario.
-      </p>
+    <div class="s-tarjeta s-tarjeta--clara estudio-panel">
+      <div class="s-cabeza s-cabeza--centro">
+        <h2 class="s-h2" id="estudio-titulo">Pida el estudio retrospectivo</h2>
+        <p>
+          Cuéntenos de su IPS y le escribimos para definir el alcance y firmar el acuerdo de confidencialidad.
+          <b>No envíe datos de pacientes por este formulario.</b>
+        </p>
+      </div>
 
       <!-- Sin JavaScript el navegador abre el correo con action="mailto:"; con él, js/estudio.js valida y arma el mensaje. -->
       <form
@@ -197,9 +200,10 @@
         <!-- Los errores que aparecen al salir de un campo se anuncian aquí; al enviar, el foco va al primer error. -->
         <p class="s-oculto" id="estudio-voz" aria-live="polite"></p>
       </form>
+    </div>
 
       <div class="estudio-preguntas">
-        <h3 class="s-h3" id="estudio-preguntas-titulo">Preguntas</h3>
+        <h3 class="s-h2" id="estudio-preguntas-titulo">Preguntas <span class="s-tinta">frecuentes</span></h3>
         <ul class="estudio-lista" role="list" aria-labelledby="estudio-preguntas-titulo">
           <li>
             <details class="estudio-pregunta">
@@ -257,6 +261,5 @@
           </li>
         </ul>
       </div>
-    </div>
   </div>
 </section>

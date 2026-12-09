@@ -1,49 +1,55 @@
 <!--
 @file problema.html
-@brief Sección «problema» del sitio público: la declaración en texto grande (el primer «momento» de la página, sus
-palabras se encienden al cruzar la pantalla), tres hechos del sector con su fuente al margen y el cierre que da paso
-a la pre-auditoría.
+@brief Sección «problema»: por qué el dinero se demora. La cabeza a dos lados y tres datos con su fuente, en tres
+tarjetas escalonadas; detrás de la del medio, las tres formas de la marca, desenfocadas.
 @author Santiago Caicedo
 -->
-<section id="problema" class="s-seccion" data-fondo="papel">
+<section id="problema" class="s-seccion problema">
   <div class="s-envoltura">
-    <div class="s-rejilla problema-rejilla">
-      <p class="s-rotulo">El problema</p>
-      <h2 class="s-h2 problema-titulo">La plata se queda en el camino</h2>
-
-      <p class="problema-declaracion">
-        Entre la atención y el pago, una cuenta pasa por facturación, validación, radicación, auditoría de la entidad
-        responsable de pago (ERP), glosas, respuestas y conciliación. Cada paso puede retener el dinero durante meses.
-      </p>
-
-      <ul class="problema-hechos" role="list">
-        <li class="s-hecho problema-hecho">
-          <p class="problema-afirmacion">
-            Cerca de <b>$&nbsp;25,7&nbsp;billones</b> se les adeudan a 232&nbsp;hospitales y clínicas, y el
-            <b>58&nbsp;%</b> está en <span class="problema-final">mora.<a class="s-llamada" href="#fuente-1" aria-label="Fuente 1">1</a></span>
-          </p>
-          <p class="s-fuente" id="fuente-1"><b>Fuente 1</b> ACHC, estudio 55 de cartera hospitalaria, corte a diciembre de 2025.</p>
-        </li>
-        <li class="s-hecho problema-hecho">
-          <p class="problema-afirmacion">
-            Una factura se radica dentro de los <b>22&nbsp;días hábiles</b> siguientes a su
-            <span class="problema-final">expedición.<a class="s-llamada" href="#fuente-2" aria-label="Fuente 2">2</a></span>
-          </p>
-          <p class="s-fuente" id="fuente-2"><b>Fuente 2</b> Resolución 948 de 2026.</p>
-        </li>
-        <li class="s-hecho problema-hecho">
-          <p class="problema-afirmacion">
-            Una glosa se responde en <b>15&nbsp;días hábiles</b> desde su recepción. Si el plazo se vence, la ERP puede
-            darla por <span class="problema-final">aceptada.<a class="s-llamada" href="#fuente-3" aria-label="Fuente 3">3</a></span>
-          </p>
-          <p class="s-fuente" id="fuente-3"><b>Fuente 3</b> Ley 1438 de 2011, artículo 57.</p>
-        </li>
-      </ul>
-
-      <p class="s-cuerpo problema-cierre">
-        Muchas glosas nacen de errores que se pueden corregir antes: una tarifa que no coincide con el contrato, un
-        soporte incompleto, una autorización sin registrar.
-      </p>
+    <div class="s-cabeza" data-entra>
+      <h2 class="s-h2">La plata se queda <span class="s-tinta">en el camino</span></h2>
+      <div class="s-cabeza-lado">
+        <p>
+          Entre la atención y el pago, una cuenta pasa por facturación, validación, radicación, auditoría de la entidad
+          responsable de pago (ERP), glosas, respuestas y conciliación.
+          <b>Cada paso puede retener el dinero durante meses.</b>
+        </p>
+        <a class="s-boton s-boton--chico" href="#estudio">Pedir el estudio</a>
+      </div>
     </div>
+
+    <div class="problema-trio">
+      <svg class="problema-marca" viewBox="0 0 44 14" aria-hidden="true" focusable="false">
+        <path d="M7 0l7 7-7 7-7-7z" fill="#d6fdb6" />
+        <path d="M22 0.75l7.25 12.75h-14.5z" fill="#7deaa8" />
+        <circle cx="37.25" cy="7" r="6.5" fill="#3bcac2" />
+      </svg>
+
+      <article class="s-tarjeta" data-entra style="--i: 0">
+        <h3 class="s-h3"><span class="s-cifra">$ 25,7 billones</span> <svg class="s-icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moneda" /></svg></h3>
+        <p>Se les adeudan a 232 hospitales y clínicas, y <b>el 58 % está en mora</b>.</p>
+        <p class="s-fuente">ACHC, estudio 55 de cartera hospitalaria, corte a diciembre de 2025.</p>
+      </article>
+
+      <article class="s-tarjeta s-tarjeta--clara" data-entra style="--i: 1">
+        <h3 class="s-h3"><span class="s-cifra">22 días hábiles</span> <svg class="s-icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendario" /></svg></h3>
+        <p>Una factura se radica dentro de los <b>22 días hábiles siguientes a su expedición</b>.</p>
+        <p class="s-fuente">Resolución 948 de 2026.</p>
+      </article>
+
+      <article class="s-tarjeta" data-entra style="--i: 2">
+        <h3 class="s-h3"><span class="s-cifra">15 días hábiles</span> <svg class="s-icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reloj" /></svg></h3>
+        <p>
+          Una glosa se responde en 15 días hábiles desde su recepción. Si el plazo se vence,
+          <b>la ERP puede darla por aceptada</b>.
+        </p>
+        <p class="s-fuente">Ley 1438 de 2011, artículo 57.</p>
+      </article>
+    </div>
+
+    <p class="s-entrada problema-cierre" data-entra>
+      Muchas glosas nacen de errores que se pueden corregir antes: una tarifa que no coincide con el contrato, un
+      soporte incompleto, una autorización sin registrar.
+    </p>
   </div>
 </section>

@@ -1,0 +1,33 @@
+/*
+ * @file quees.css
+ * @brief Sección «qué es»: el rótulo, la marca y el párrafo grande y liviano que se enciende al desplazarse.
+ * @author Santiago Caicedo
+ */
+
+.quees {
+  text-align: center;
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.quees > .s-envoltura {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+}
+
+.quees-rotulo {
+  color: var(--n-verde);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.quees-texto {
+  max-width: 25em;
+  color: var(--n-texto);
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem);
+  font-weight: 250;
+  letter-spacing: -0.045em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
