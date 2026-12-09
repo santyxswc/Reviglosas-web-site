@@ -1,0 +1,195 @@
+<!--
+@file bandeja.html
+@brief Sección «bandeja»: la bandeja de pre-auditoría del producto, con datos sintéticos, dentro de un marco sobre la
+página. Funciona: al elegir una cuenta, la vista previa muestra su sello, su plazo en días hábiles y sus
+observaciones. Los plazos vienen ya calculados (con el catálogo de festivos del repositorio) en el bloque de datos.
+Este archivo lo escribe herramientas/generar-bandeja.cjs: no se edita a mano.
+@author Santiago Caicedo
+-->
+<section id="bandeja" class="s-seccion bandeja">
+  <div class="s-envoltura">
+    <div class="s-cabeza" data-entra>
+      <h2 class="s-h2">Así se ve <span class="s-tinta">la bandeja de pre-auditoría</span></h2>
+      <div class="s-cabeza-lado">
+        <p>
+          Elija una cuenta: la vista previa muestra <b>su sello, su plazo en días hábiles y sus observaciones</b>.
+          Todos los datos son sintéticos.
+        </p>
+      </div>
+    </div>
+
+    <div class="bandeja-marco rg-ui" role="group" aria-label="Demostración con datos sintéticos: la bandeja de pre-auditoría y la vista previa de una cuenta, con su sello, su plazo y sus observaciones.">
+      <div class="bandeja-barra">
+        <p class="bandeja-migas"><span>Cuentas</span><span aria-hidden="true">/</span><b>Bandeja de pre-auditoría</b></p>
+        <p class="bandeja-estado">Sin radicar, por prioridad · 9 cuentas</p>
+        <p class="bandeja-teclas" aria-hidden="true"><kbd>J</kbd> <kbd>K</kbd> moverse</p>
+      </div>
+
+      <div class="bandeja-trabajo">
+        <div class="tabla-marco bandeja-tabla">
+          <table class="datos" aria-label="Cuentas sin radicar">
+            <thead>
+              <tr>
+                <th scope="col">Semáforo</th>
+                <th scope="col">Factura</th>
+                <th scope="col" class="bandeja-col-erp">ERP</th>
+                <th scope="col" class="num bandeja-col-valor">Valor factura</th>
+                <th scope="col" class="num" aria-sort="descending">En riesgo <span class="orden" aria-hidden="true">▼</span></th>
+                <th scope="col" class="bandeja-col-plazo">Plazo para radicar</th>
+                <th scope="col" class="bandeja-col-vence">Vence</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr data-cuenta="SINT2" class="activa">
+                  <td><span class="sem sem-rojo">Rojo</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="true" aria-controls="bandeja-vista">SINT2</button></td>
+                  <td class="bandeja-col-erp">SIN001</td>
+                  <td class="num bandeja-col-valor">$&nbsp;2.950.000</td>
+                  <td class="num"><b>$&nbsp;2.438.000</b></td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda urgente" style="--consumido: 91%"><span class="barra"><i></i></span>Quedan 2</span></td>
+                  <td class="bandeja-col-vence">mar. 24 nov.</td>
+                </tr>
+                <tr data-cuenta="SINT14">
+                  <td><span class="sem sem-rojo">Rojo</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT14</button></td>
+                  <td class="bandeja-col-erp">SIN002</td>
+                  <td class="num bandeja-col-valor">$&nbsp;1.870.400</td>
+                  <td class="num"><b>$&nbsp;1.870.400</b></td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda" style="--consumido: 73%"><span class="barra"><i></i></span>Quedan 6</span></td>
+                  <td class="bandeja-col-vence">lun. 30 nov.</td>
+                </tr>
+                <tr data-cuenta="SINT5">
+                  <td><span class="sem sem-amarillo">Amarillo</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT5</button></td>
+                  <td class="bandeja-col-erp">SIN003</td>
+                  <td class="num bandeja-col-valor">$&nbsp;62.500</td>
+                  <td class="num">$&nbsp;62.500</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda urgente" style="--consumido: 95%"><span class="barra"><i></i></span>Queda 1</span></td>
+                  <td class="bandeja-col-vence">lun. 23 nov.</td>
+                </tr>
+                <tr data-cuenta="SINT21">
+                  <td><span class="sem sem-amarillo">Amarillo</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT21</button></td>
+                  <td class="bandeja-col-erp">SIN001</td>
+                  <td class="num bandeja-col-valor">$&nbsp;412.000</td>
+                  <td class="num">$&nbsp;128.000</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda" style="--consumido: 64%"><span class="barra"><i></i></span>Quedan 8</span></td>
+                  <td class="bandeja-col-vence">mié. 2 dic.</td>
+                </tr>
+                <tr data-cuenta="SINT17">
+                  <td><span class="sem sem-amarillo">Amarillo</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT17</button></td>
+                  <td class="bandeja-col-erp">SIN002</td>
+                  <td class="num bandeja-col-valor">$&nbsp;186.300</td>
+                  <td class="num">$&nbsp;97.500</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda" style="--consumido: 55%"><span class="barra"><i></i></span>Quedan 10</span></td>
+                  <td class="bandeja-col-vence">vie. 4 dic.</td>
+                </tr>
+                <tr data-cuenta="SINT9">
+                  <td><span class="sem sem-verde">Verde</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT9</button></td>
+                  <td class="bandeja-col-erp">SIN003</td>
+                  <td class="num bandeja-col-valor">$&nbsp;2.310.000</td>
+                  <td class="num vacio">$&nbsp;0</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda urgente" style="--consumido: 86%"><span class="barra"><i></i></span>Quedan 3</span></td>
+                  <td class="bandeja-col-vence">mié. 25 nov.</td>
+                </tr>
+                <tr data-cuenta="SINT4">
+                  <td><span class="sem sem-verde">Verde</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT4</button></td>
+                  <td class="bandeja-col-erp">SIN003</td>
+                  <td class="num bandeja-col-valor">$&nbsp;1.106.000</td>
+                  <td class="num vacio">$&nbsp;0</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda" style="--consumido: 27%"><span class="barra"><i></i></span>Quedan 16</span></td>
+                  <td class="bandeja-col-vence">mar. 15 dic.</td>
+                </tr>
+                <tr data-cuenta="SINT3">
+                  <td><span class="sem sem-verde">Verde</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT3</button></td>
+                  <td class="bandeja-col-erp">SIN003</td>
+                  <td class="num bandeja-col-valor">$&nbsp;1.980.000</td>
+                  <td class="num vacio">$&nbsp;0</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda" style="--consumido: 18%"><span class="barra"><i></i></span>Quedan 18</span></td>
+                  <td class="bandeja-col-vence">jue. 17 dic.</td>
+                </tr>
+                <tr data-cuenta="SINT10">
+                  <td><span class="sem sem-verde">Verde</span></td>
+                  <td><button class="bandeja-abrir" type="button" aria-pressed="false" aria-controls="bandeja-vista">SINT10</button></td>
+                  <td class="bandeja-col-erp">SIN003</td>
+                  <td class="num bandeja-col-valor">$&nbsp;1.465.300</td>
+                  <td class="num vacio">$&nbsp;0</td>
+                  <td class="bandeja-col-plazo"><span class="plazo-celda" style="--consumido: 9%"><span class="barra"><i></i></span>Quedan 20</span></td>
+                  <td class="bandeja-col-vence">lun. 21 dic.</td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="vista-previa bandeja-vista" id="bandeja-vista">
+          <div class="caratula">
+            <div>
+              <p class="tipo" data-bandeja="tipo">Cuenta por radicar ante SIN001</p>
+              <p class="bandeja-factura" data-bandeja="factura">Factura SINT2</p>
+            </div>
+            <p class="sello rojo compacto" data-bandeja="sello">
+              <span class="sem sem-rojo">Rojo</span>
+              <strong>Corregir antes de radicar</strong>
+              <span>$&nbsp;2.438.000 en riesgo</span>
+            </p>
+            <dl class="datos-clave">
+              <div>
+                <dt>Valor de la factura</dt>
+                <dd data-bandeja="valor">$&nbsp;2.950.000</dd>
+              </div>
+              <div>
+                <dt>Contrato</dt>
+                <dd data-bandeja="contrato">CT-SIN001-CAP</dd>
+              </div>
+              <div>
+                <dt>Validación oficial</dt>
+                <dd data-bandeja="muv">Sin validar</dd>
+              </div>
+            </dl>
+            <div class="plazo-habil regla">
+              <div class="plazo-texto urgente" data-bandeja="plazo">
+                <strong>Quedan 2 días hábiles para radicar</strong>
+                <span>Vence el mar. 24 nov. · día 20 de 22</span>
+              </div>
+              <div class="dias" role="img" data-bandeja="regla" aria-label="Plazo de 22 días hábiles. El día 1 fue el jueves 22 de octubre. Hoy es el día 20. Vence el martes 24 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan.">
+                    <span class="semana" style="--n: 2"><span class="dia usado"><span class="rotulo izq">22 oct.</span></span><span class="dia usado"></span></span>
+                    <span class="semana"><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span></span>
+                    <span class="semana" style="--n: 4.6"><span class="dia festivo"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span></span>
+                    <span class="semana"><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia usado"></span></span>
+                    <span class="semana" style="--n: 4.6"><span class="dia festivo"></span><span class="dia usado con-aviso"></span><span class="dia usado"></span><span class="dia usado"></span><span class="dia hoy con-aviso"><span class="rotulo">hoy</span></span></span>
+                    <span class="semana" style="--n: 2"><span class="dia queda"></span><span class="dia vence"></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="desplazable">
+            <p class="bandeja-subtitulo" data-bandeja="obs-titulo">2 observaciones en 1 servicio</p>
+            <ol class="observaciones-breves" data-bandeja="obs">
+                    <li>
+                      <span class="numero" aria-hidden="true">1</span>
+                      <span class="texto">Falta el número de autorización del apoyo diagnóstico <code>871121</code></span>
+                      <span class="cifra">$&nbsp;1.250.000</span>
+                      <span class="meta"><code>AUT-001</code> · Autorizaciones (AU) · severidad alta</span>
+                    </li>
+                    <li>
+                      <span class="numero" aria-hidden="true">2</span>
+                      <span class="texto">El valor facturado supera la tarifa pactada</span>
+                      <span class="cifra">$&nbsp;1.188.000</span>
+                      <span class="meta"><code>TAR-001</code> · Tarifas (TA) · severidad alta</span>
+                    </li>
+            </ol>
+            <p class="ayuda" data-bandeja="nota">Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="bandeja-datos">
+[{"id":"SINT2","erp":"SIN001","sem":"rojo","palabra":"Rojo","tinta":"rojo","sello":["Corregir antes de radicar","$ 2.438.000 en riesgo"],"valor":"$ 2.950.000","contrato":"CT-SIN001-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 2 días hábiles para radicar","detalle":"Vence el mar. 24 nov. · día 20 de 22","urgente":true,"inicio":"22 oct.","semanas":[{"n":2,"d":"UU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"n":2,"d":"QV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el jueves 22 de octubre. Hoy es el día 20. Vence el martes 24 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"2 observaciones en 1 servicio","obs":[{"texto":"Falta el número de autorización del apoyo diagnóstico","codigo":"871121","cifra":"$ 1.250.000","regla":"AUT-001","meta":"Autorizaciones (AU) · severidad alta"},{"texto":"El valor facturado supera la tarifa pactada","codigo":"","cifra":"$ 1.188.000","regla":"TAR-001","meta":"Tarifas (TA) · severidad alta"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT14","erp":"SIN002","sem":"rojo","palabra":"Rojo","tinta":"rojo","sello":["Corregir antes de radicar","$ 1.870.400 en riesgo"],"valor":"$ 1.870.400","contrato":"CT-SIN002-CAP","muv":"Rechazada","plazo":{"titulo":"Quedan 6 días hábiles para radicar","detalle":"Vence el lun. 30 nov. · día 16 de 22","urgente":false,"inicio":"28 oct.","semanas":[{"n":3,"d":"UUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"n":1,"d":"V"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el miércoles 28 de octubre. Hoy es el día 16. Vence el lunes 30 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"1 observación bloqueante","obs":[{"texto":"El validador oficial reporta reglas de rechazo","codigo":"","cifra":"$ 1.870.400","regla":"MUV-001","meta":"Validación oficial (MUV) · bloqueante"}],"nota":"Sin el CUV del validador oficial la factura no se puede radicar."},{"id":"SINT5","erp":"SIN003","sem":"amarillo","palabra":"Amarillo","tinta":"ambar","sello":["Revisar antes de radicar","$ 62.500 en riesgo"],"valor":"$ 62.500","contrato":"Sin contrato","muv":"Sin validar","plazo":{"titulo":"Queda 1 día hábil para radicar","detalle":"Vence el lun. 23 nov. · día 21 de 22","urgente":true,"inicio":"21 oct.","semanas":[{"n":3,"d":"UUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"n":1,"d":"V"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el miércoles 21 de octubre. Hoy es el día 21. Vence el lunes 23 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"1 observación en la cuenta","obs":[{"texto":"La FEV no tiene CUCON y no aplica ninguna excepción","codigo":"","cifra":"$ 62.500","regla":"CON-001","meta":"Devoluciones (DE) · severidad alta"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT21","erp":"SIN001","sem":"amarillo","palabra":"Amarillo","tinta":"ambar","sello":["Revisar antes de radicar","$ 128.000 en riesgo"],"valor":"$ 412.000","contrato":"CT-SIN001-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 8 días hábiles para radicar","detalle":"Vence el mié. 2 dic. · día 14 de 22","urgente":false,"inicio":"30 oct.","semanas":[{"n":1,"d":"U"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"n":3,"d":"RRV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el viernes 30 de octubre. Hoy es el día 14. Vence el miércoles 2 de diciembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"2 observaciones en 2 servicios","obs":[{"texto":"Pagos moderadores recaudados y no descontados","codigo":"","cifra":"$ 86.000","regla":"FAC-001","meta":"Facturación (FA) · severidad media"},{"texto":"Servicio excluido de la cobertura del contrato","codigo":"","cifra":"$ 42.000","regla":"COB-001","meta":"Cobertura (CO) · severidad alta"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT17","erp":"SIN002","sem":"amarillo","palabra":"Amarillo","tinta":"ambar","sello":["Revisar antes de radicar","$ 97.500 en riesgo"],"valor":"$ 186.300","contrato":"CT-SIN002-CAP","muv":"Aprobada (CUV)","plazo":{"titulo":"Quedan 10 días hábiles para radicar","detalle":"Vence el vie. 4 dic. · día 12 de 22","urgente":false,"inicio":"4 nov.","semanas":[{"n":3,"d":"UUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"d":"RRRRV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el miércoles 4 de noviembre. Hoy es el día 12. Vence el viernes 4 de diciembre. El festivo del 16 de noviembre no cuenta."},"obsTitulo":"1 observación en 1 servicio","obs":[{"texto":"Cantidad cobrada mayor que la registrada como realizada","codigo":"","cifra":"$ 97.500","regla":"FAC-002","meta":"Facturación (FA) · severidad media"}],"nota":"Evaluada hoy a las 9:35 a. m. con las reglas vigentes en la fecha de cada servicio."},{"id":"SINT9","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para radicar","Sin observaciones"],"valor":"$ 2.310.000","contrato":"CT-SIN003-CAP","muv":"Aprobada (CUV)","plazo":{"titulo":"Quedan 3 días hábiles para radicar","detalle":"Vence el mié. 25 nov. · día 19 de 22","urgente":true,"inicio":"23 oct.","semanas":[{"n":1,"d":"U"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUU"},{"d":"UUUUU"},{"n":4.6,"d":"FUUUH"},{"n":3,"d":"QQV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el viernes 23 de octubre. Hoy es el día 19. Vence el miércoles 25 de noviembre. Los festivos del 2 de noviembre y el 16 de noviembre no cuentan."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio y tiene CUV. Puede radicarse."},{"id":"SINT4","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para enviar al MUV","Sin observaciones"],"valor":"$ 1.106.000","contrato":"CT-SIN003-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 16 días hábiles para radicar","detalle":"Vence el mar. 15 dic. · día 6 de 22","urgente":false,"inicio":"12 nov.","semanas":[{"n":2,"d":"UU"},{"n":4.6,"d":"FUUUH"},{"d":"RRRRR"},{"d":"RRRRR"},{"n":4.6,"d":"RFRRR"},{"n":2,"d":"RV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el jueves 12 de noviembre. Hoy es el día 6. Vence el martes 15 de diciembre. Los festivos del 16 de noviembre y el 8 de diciembre no cuentan."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio. Falta la validación oficial."},{"id":"SINT3","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para enviar al MUV","Sin observaciones"],"valor":"$ 1.980.000","contrato":"CT-SIN003-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 18 días hábiles para radicar","detalle":"Vence el jue. 17 dic. · día 4 de 22","urgente":false,"inicio":"17 nov.","semanas":[{"n":4,"d":"UUUH"},{"d":"RRRRR"},{"d":"RRRRR"},{"n":4.6,"d":"RFRRR"},{"n":4,"d":"RRRV"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el martes 17 de noviembre. Hoy es el día 4. Vence el jueves 17 de diciembre. El festivo del 8 de diciembre no cuenta."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio. Falta la validación oficial."},{"id":"SINT10","erp":"SIN003","sem":"verde","palabra":"Verde","tinta":"verde","sello":["Lista para enviar al MUV","Sin observaciones"],"valor":"$ 1.465.300","contrato":"CT-SIN003-CAP","muv":"Sin validar","plazo":{"titulo":"Quedan 20 días hábiles para radicar","detalle":"Vence el lun. 21 dic. · día 2 de 22","urgente":false,"inicio":"19 nov.","semanas":[{"n":2,"d":"UH"},{"d":"RRRRR"},{"d":"RRRRR"},{"n":4.6,"d":"RFRRR"},{"d":"RRRRR"},{"n":1,"d":"V"}],"avisos":[17,20],"etiqueta":"Plazo de 22 días hábiles. El día 1 fue el jueves 19 de noviembre. Hoy es el día 2. Vence el lunes 21 de diciembre. El festivo del 8 de diciembre no cuenta."},"obsTitulo":"Sin observaciones","obs":[],"nota":"Pasó las reglas vigentes en la fecha de cada servicio. Falta la validación oficial."}]
+  </script>
+</section>
