@@ -1,15 +1,20 @@
 /*
  * @file tokens.css
- * @brief Tokens del sitio público: las fuentes autoalojadas y los tokens del producto (los mismos del prototipo
- * aprobado, que vive en el repositorio del producto: docs/diseno/prototipos/c-mezcla/tokens.css), más los que solo
- * usa el sitio: escala tipográfica de página, ancho y canal de la envoltura, colores sobre grafito y movimiento.
- * La página es un escenario negro: los tokens del producto se declaran dos veces, claros para las viñetas (.rg-ui,
- * que son pantallas reales del producto) y oscuros para todo lo demás (body).
+ * @brief Tokens del sitio público: las fuentes autoalojadas, los tokens del producto (los mismos del prototipo
+ * aprobado, que vive en el repositorio del producto: docs/diseno/prototipos/c-mezcla/tokens.css) y los del sitio
+ * (prefijo --n-): el fondo azul noche, las tintas, el degradado menta-agua de los títulos, el verde de la acción,
+ * los radios, la envoltura y el movimiento. Los tokens del producto solo los usa la bandeja (.rg-ui).
  * @author Santiago Caicedo
  */
 
-/* Una sola familia, IBM Plex (SIL OFL 1.1). La Sans variable trae peso y ancho: los títulos del sitio van en peso
-   400 a gran tamaño; el ancho de 87,5 % es el de las tablas del producto. La Mono solo va en códigos. */
+/* Sora (SIL OFL 1.1) es la letra del sitio: variable de 100 a 800. IBM Plex queda para la pantalla del producto. */
+@font-face {
+  font-family: 'Sora';
+  src: url('../fuentes/sora-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Plex';
   src: url('../fuentes/ibm-plex-sans-latin-wdth-normal.woff2') format('woff2-variations');
@@ -122,103 +127,63 @@
 }
 
 :root {
-  /* ════════ Tokens del sitio (prefijo --s-) ════════ */
+  /* ════════ Tokens del sitio (prefijo --n-) ════════ */
 
-  /* Envoltura: un solo ancho y un solo canal, para que los bordes izquierdo y derecho coincidan en toda la página. */
-  --s-ancho: 76rem; /* 1216 px */
-  --s-canal: clamp(1.25rem, 4vw, 3rem);
-  --s-nav: 3.5rem; /* alto de la barra fija */
-  --s-relleno: clamp(5rem, 10vw, 9rem); /* aire arriba y abajo de cada sección */
+  /* Fondo: un azul noche con algo de verde. Las superficies son vidrio: casi transparentes, con un filo claro. */
+  --n-fondo: #06131b;
+  --n-fondo-alto: #0b1d27;
+  --n-linea: rgb(196 236 228 / 0.13);
+  --n-linea-fuerte: rgb(196 236 228 / 0.24);
+  --n-vidrio: linear-gradient(180deg, rgb(214 244 238 / 0.05), rgb(214 244 238 / 0.012));
+  --n-vidrio-claro: linear-gradient(160deg, rgb(214 240 236 / 0.24), rgb(214 240 236 / 0.1));
 
-  /* Escala de página. La jerarquía la da el tamaño, no el peso: títulos enormes en peso 400 y con el interletraje
-     cerrado; la entrada, en peso 300. */
-  --s-t-display: clamp(2.75rem, 0.9rem + 5.4vw, 6rem); /* 44 a 96 px */
-  --s-t-h2: clamp(2.125rem, 1.1rem + 3.3vw, 4.25rem); /* 34 a 68 px */
-  --s-t-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20 a 24 px */
-  --s-t-entrada: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); /* 18 a 22 px */
-  --s-t-cuerpo: 1.0625rem; /* 17 px */
-  --s-t-nota: 0.875rem; /* 14 px */
-  --s-ancho-titulo: 100%;
-  --s-peso-titulo: 400;
-  --s-peso-entrada: 300;
-  --s-cierre-titulo: -0.04em; /* interletraje de los títulos */
-  --s-medida: 60ch;
+  /* Tintas sobre el fondo. */
+  --n-texto: #f1f8f6; /* 17,6:1 */
+  --n-texto-2: #b4c7ca; /* 10,4:1 */
+  --n-texto-3: #8aa1a7; /* 6,7:1 */
 
-  /* Los tres colores propios del sitio: negro de escenario, un violeta para la acción y un ámbar para el acento. */
-  --s-vacio: #000000;
-  --s-iris: #8052ff; /* texto blanco 4,6:1 */
-  --s-iris-alto: #6f3ff5; /* al pasar el puntero: más oscuro, texto blanco 5,7:1 */
-  --s-iris-tenue: #b9a2ff; /* 9,6:1 sobre negro */
-  --s-azafran: #ffb829; /* 11,9:1 sobre negro */
+  /* El color del sitio: de menta a agua. El verde lleno es solo para la acción y lleva tinta oscura encima. */
+  --n-menta: #d2fcb8;
+  --n-verde: #5fe3a1;
+  --n-agua: #38c6c4;
+  --n-degradado: linear-gradient(96deg, #d6fdb6 0%, #7deaa8 46%, #3bcac2 100%);
+  --n-boton: #2fd08f;
+  --n-boton-alto: #4be0a3;
+  --n-sobre-boton: #03221a; /* 9,4:1 sobre el verde */
+  --n-foco: #d2fcb8;
 
-  /* Sobre el negro. Los tres estados tienen su tinta clara: las del producto no se leen sobre fondo oscuro. */
-  --s-sobre-grafito: #ffffff; /* 21:1 */
-  --s-sobre-grafito-2: #c4c4cc; /* 12,1:1 */
-  --s-sobre-grafito-3: #9a9aa3; /* 7,4:1 */
-  --s-grafito-divisor: #26262d;
-  --s-grafito-alto: #131317; /* superficie un paso por encima del negro */
-  --s-rojo-claro: #ff8a80; /* 9,2:1 sobre negro */
-  --s-ambar-claro: #ffc857; /* 13:1 */
-  --s-verde-claro: #6fe0a5; /* 12,6:1 */
+  /* Estados (el semáforo del producto, en su tinta clara). */
+  --n-rojo: #ff8a80;
+  --n-ambar: #ffc857;
+  --n-ok: #6fe0a5;
 
-  /* Elevación de las hojas del producto sobre la página. */
-  /* Una hoja del producto flota sobre el negro: un filo claro y un resplandor violeta muy abierto. */
-  --s-sombra-hoja: 0 0 0 1px rgb(255 255 255 / 0.1), 0 40px 120px -32px rgb(128 82 255 / 0.42), 0 24px 60px -24px rgb(0 0 0 / 0.9);
-  --s-sombra-hoja-oscura: var(--s-sombra-hoja);
+  /* Letra. */
+  --n-f: 'Sora', system-ui, 'Segoe UI', sans-serif;
+  --n-f-cifra: 'Plex Mono', ui-monospace, monospace;
+  --n-t-display: clamp(2.25rem, 1rem + 4.2vw, 4.25rem); /* 36 a 68 px */
+  --n-t-h2: clamp(1.75rem, 1.1rem + 2.2vw, 2.875rem); /* 28 a 46 px */
+  --n-t-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --n-t-entrada: clamp(1.0625rem, 1rem + 0.45vw, 1.375rem);
+  --n-t-cuerpo: 1rem;
+  --n-t-nota: 0.875rem;
+
+  /* Envoltura: una columna angosta y centrada, como una hoja sobre el fondo. */
+  --n-ancho: 76rem;
+  --n-canal: clamp(1.125rem, 4vw, 2.5rem);
+  --n-relleno: clamp(4.5rem, 9vw, 8.5rem);
+  --n-nav: 4.25rem;
+
+  --n-radio: 22px;
+  --n-radio-chico: 14px;
+  --n-radio-boton: 12px;
+
+  /* Movimiento. */
+  --n-curva: cubic-bezier(0.16, 1, 0.3, 1);
+  --n-m-corta: 200ms;
+  --n-m-entrada: 900ms;
+
+  /* Los que lee la hoja de la bandeja. */
   --s-radio-hoja: 16px;
-  --s-radio-boton: 24px;
-
-  /* Movimiento del sitio: lo que entra al desplazarse lo hace despacio y con una curva que frena largo; lo que
-     responde a la mano (botones, subrayados) sigue siendo corto. */
+  --s-sombra-hoja: 0 0 0 1px rgb(214 244 238 / 0.16), 0 50px 130px -40px rgb(56 198 196 / 0.5), 0 24px 60px -24px rgb(0 0 0 / 0.8);
   --s-curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
-  --s-curva-mov: cubic-bezier(0.77, 0, 0.175, 1);
-  --s-curva-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --s-m-pulso: 160ms; /* presión de un botón */
-  --s-m-corta: 220ms; /* subrayados, pasos al pasar el puntero */
-  --s-m-entrada: 640ms; /* entrada del héroe y los dos momentos */
-  --s-m-revela: 1000ms; /* bloques y títulos que entran al desplazarse */
-}
-
-/* ════════ La página en negro ════════ */
-
-/* Todo lo que no es una viñeta lee estos valores: los mismos nombres del producto, con tinta clara sobre negro.
-   «Grafito», que en el producto es la tinta más fuerte, aquí es blanco. */
-body {
-  --c-superficie: #0b0b0e;
-  --c-fondo: #000000;
-  --c-hundido: #17171c;
-  --c-divisor: #26262d;
-  --c-borde-control: #7a7a86; /* 4,9:1 sobre negro */
-  --c-texto: #ffffff;
-  --c-texto-2: #c4c4cc; /* 12,1:1 */
-  --c-texto-3: #9a9aa3; /* 7,4:1 */
-  --c-grafito: #ffffff;
-  --c-grafito-2: #e2e2ea;
-  --c-lateral-texto: #c4c4cc;
-  --c-lateral-tenue: #9a9aa3;
-
-  --c-enlace: var(--s-iris-tenue);
-  --c-foco: var(--s-iris-tenue);
-  --c-foco-oscuro: var(--s-iris-tenue);
-  --c-seleccion: #1a1433;
-  --c-seleccion-borde: #43327f;
-
-  --c-rojo: #ff8a80;
-  --c-rojo-marca: #ff5a52;
-  --c-rojo-fondo: #2a1110;
-  --c-rojo-borde: #6e2b27;
-  --c-ambar: #ffc857;
-  --c-ambar-marca: #ffb829;
-  --c-ambar-fondo: #2a1f08;
-  --c-ambar-borde: #6b5216;
-  --c-verde: #6fe0a5;
-  --c-verde-marca: #34d399;
-  --c-verde-fondo: #0c2419;
-  --c-verde-borde: #1f5a40;
-  --c-pendiente: #9a9aa3;
-
-  --c-dia-usado: #6a6a76;
-  --c-dia-celda: #1c1c22;
-  --c-dia-hoy: #ffffff;
-  --rayado-festivo: repeating-linear-gradient(135deg, #0b0b0e 0 3px, #2c2c35 3px 5px);
 }

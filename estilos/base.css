@@ -1,13 +1,12 @@
 /*
  * @file base.css
- * @brief Cimientos del sitio público: reinicio, superficies del navegador (selección, barras, foco), tipografía de
- * página, envoltura y secciones, botones y enlaces, la gramática de «hecho con su fuente al margen», la hoja que
- * enmarca las viñetas del producto, la barra de navegación, el lienzo del campo de partículas y las entradas al
- * desplazarse. La página es negra de punta a punta; las secciones solo agregan lo propio.
+ * @brief Base del sitio: reinicio, letra, la envoltura, la barra flotante, los botones y las piezas que comparten las
+ * secciones (la cabeza de sección a dos lados, la píldora, la tarjeta de vidrio y sus variantes, el ícono, la marca,
+ * la fuente de un dato) y las entradas al desplazarse. Cada sección añade lo suyo en estilos/secciones/<id>.css.
  * @author Santiago Caicedo
  */
 
-/* ════════════════ Reinicio y superficies del navegador ════════════════ */
+/* ════════════════ Reinicio ════════════════ */
 
 *,
 *::before,
@@ -16,55 +15,29 @@
 }
 
 html {
-  color-scheme: dark;
-  font-family: var(--f-texto);
-  font-size: 100%;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--s-nav);
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scrollbar-color: #3a3a44 var(--s-vacio);
-  accent-color: var(--s-iris);
-  caret-color: var(--s-iris-tenue);
-  /* El negro lo pinta la raíz: el campo de partículas va entre este fondo y el contenido. */
-  background: var(--s-vacio);
+  scroll-padding-top: calc(var(--n-nav) + 1.5rem);
 }
 
 body {
   margin: 0;
-  font-size: var(--s-t-cuerpo);
-  line-height: 1.55;
-  color: var(--c-texto);
-  background: transparent;
-  text-rendering: optimizeLegibility;
+  background: var(--n-fondo);
+  color: var(--n-texto-2);
+  font-family: var(--n-f);
+  font-size: var(--n-t-cuerpo);
+  font-weight: 350;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-}
-
-::selection {
-  background: var(--s-iris);
-  color: #ffffff;
-}
-
-/* El campo de partículas: un lienzo fijo detrás de todo el contenido. Lo crea js/campo.js. */
-.s-campo {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Las viñetas son interfaz clara del producto: su texto no hereda el blanco de la página. */
-.rg-ui {
-  color: var(--c-texto);
-  color-scheme: light;
 }
 
 h1,
 h2,
 h3,
-h4,
 p,
 ul,
 ol,
@@ -74,8 +47,8 @@ figure {
   margin: 0;
 }
 
-ul,
-ol {
+ul[role='list'],
+ol[role='list'] {
   padding: 0;
   list-style: none;
 }
@@ -86,29 +59,33 @@ svg {
   max-width: 100%;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+a {
   color: inherit;
 }
 
-a {
-  color: var(--c-enlace);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+/* El énfasis del sitio va en menta. La pantalla del producto (.rg-ui) conserva el suyo: por eso van sin peso. */
+:where(b, strong) {
+  font-weight: 600;
+  color: var(--n-menta);
+}
+
+:where(.rg-ui) :where(b, strong) {
+  color: inherit;
+}
+
+::selection {
+  background: rgb(95 227 161 / 0.35);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-foco);
+  outline: 2px solid var(--n-foco);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
-[data-fondo='grafito'] :focus-visible,
-.s-nav :focus-visible {
-  outline-color: var(--c-foco-oscuro);
+main:focus {
+  outline: none;
 }
 
 .s-oculto {
@@ -122,13 +99,13 @@ a {
 
 .s-saltar {
   position: fixed;
-  left: var(--e-3);
-  top: var(--e-3);
-  z-index: 60;
-  padding: var(--e-3) var(--e-4);
-  border-radius: var(--r-control);
-  background: #ffffff;
-  color: #000000;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: var(--n-radio-boton);
+  background: var(--n-boton);
+  color: var(--n-sobre-boton);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
@@ -138,629 +115,541 @@ a {
   transform: none;
 }
 
-/* ════════════════ Envoltura y secciones ════════════════ */
+/* ════════════════ Envoltura y sección ════════════════ */
 
-/* Un solo ancho y un solo canal: todo bloque se alinea con estos dos bordes. */
 .s-envoltura {
-  width: 100%;
-  max-width: calc(var(--s-ancho) + 2 * var(--s-canal));
+  width: min(100% - 2 * var(--n-canal), var(--n-ancho));
   margin-inline: auto;
-  padding-inline: var(--s-canal);
 }
 
-/* Una sección ocupa al menos una pantalla y su contenido va arriba, nunca centrado en vertical.
-   Ninguna pinta fondo: todas flotan sobre el mismo negro, con el campo de partículas detrás. */
 .s-seccion {
   position: relative;
-  padding-block: var(--s-relleno);
+  padding-block: var(--n-relleno);
 }
 
-/* El texto de la página lleva un halo negro: las partículas que pasan por detrás no le quitan lectura. */
-.s-seccion,
-.s-nav {
-  text-shadow: 0 0 0.25em rgb(0 0 0 / 0.85), 0 0 0.9em rgb(0 0 0 / 0.9);
-}
-
-.s-seccion .rg-ui,
-.s-seccion .s-boton,
-.s-nav .s-boton,
-.s-seccion input,
-.s-seccion select,
-.s-seccion textarea {
-  text-shadow: none;
-}
-
-.s-seccion[data-fondo='grafito'] {
-  color: var(--s-sobre-grafito);
-}
-
-/* Rejilla de 12 columnas para las composiciones de sección. */
-.s-rejilla {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  --s-fila: clamp(2rem, 4vw, 3.5rem);
-  column-gap: clamp(1rem, 2.4vw, 2rem);
-  row-gap: var(--s-fila);
-  align-items: start;
-}
-
-/* En un encabezado de dos columnas el rótulo va arriba, a todo lo ancho. */
-.s-encabezado > .s-rotulo {
-  grid-column: 1 / -1;
-}
-
-/* El rótulo de una sección en rejilla ocupa su propia fila, pegado al título aunque la rejilla separe más. */
-.s-rejilla > .s-rotulo {
-  grid-column: 1 / -1;
-  margin-bottom: calc(clamp(1rem, 1.6vw, 1.5rem) - var(--s-fila));
-}
-
-@media (max-width: 899px) {
-  .s-rejilla > * {
-    grid-column: 1 / -1 !important;
-  }
-}
-
-/* ════════════════ Tipografía de página ════════════════ */
+/* ════════════════ Letra ════════════════ */
 
 .s-display,
 .s-h2,
 .s-h3 {
-  font-stretch: var(--s-ancho-titulo);
-  font-weight: var(--s-peso-titulo);
+  color: var(--n-texto);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
 .s-display {
-  font-size: var(--s-t-display);
-  line-height: 1;
-  letter-spacing: var(--s-cierre-titulo);
+  font-size: var(--n-t-display);
 }
 
 .s-h2 {
-  font-size: var(--s-t-h2);
-  line-height: 1.04;
-  letter-spacing: var(--s-cierre-titulo);
-  max-width: 17ch;
+  font-size: var(--n-t-h2);
 }
 
 .s-h3 {
-  font-size: var(--s-t-h3);
-  font-weight: 450;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: var(--n-t-h3);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+/* La segunda mitad de un título va en el degradado del sitio. */
+.s-tinta {
+  background: var(--n-degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* El recorte se come los descendentes de la última línea si no hay algo de aire. */
+  padding-bottom: 0.08em;
+}
+
+.s-h2 > .s-tinta {
+  display: block;
 }
 
 .s-entrada {
-  font-size: var(--s-t-entrada);
-  font-weight: var(--s-peso-entrada);
-  line-height: 1.45;
-  color: var(--c-texto-2);
-  max-width: 46ch;
-  text-wrap: pretty;
-}
-
-/* Rótulo: una línea corta en mayúsculas y ámbar encima de un bloque. Se usa poco. */
-.s-rotulo {
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-  color: var(--s-azafran);
-  text-wrap: balance;
-}
-
-.s-cuerpo {
-  color: var(--c-texto-2);
-  max-width: var(--s-medida);
-  text-wrap: pretty;
+  font-size: var(--n-t-entrada);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: var(--n-texto);
 }
 
 .s-nota {
-  font-size: var(--s-t-nota);
-  line-height: 1.5;
-  color: var(--c-texto-3);
+  font-size: var(--n-t-nota);
+  color: var(--n-texto-3);
 }
 
-[data-fondo='grafito'] .s-entrada,
-[data-fondo='grafito'] .s-cuerpo {
-  color: var(--s-sobre-grafito-2);
+.s-cifra {
+  font-variant-numeric: tabular-nums;
 }
 
-[data-fondo='grafito'] .s-nota {
-  color: var(--s-sobre-grafito-3);
-}
+/* ════════════════ Botón ════════════════ */
 
-/* Encabezado de sección: el título primero y, debajo, una línea de entrada. Más aire arriba que abajo. */
-.s-encabezado {
-  display: grid;
-  gap: clamp(1rem, 1.6vw, 1.5rem);
-}
-
-/* Lista de puntos de una sección: título corto (verbo y objeto) y una frase. Sin tarjetas ni íconos. */
-.s-puntos {
-  display: grid;
-  gap: clamp(1.25rem, 2vw, 1.75rem);
-}
-
-.s-puntos > li {
-  display: grid;
-  gap: 0.25rem;
-  padding-top: clamp(1rem, 1.6vw, 1.25rem);
-  border-top: 1px solid var(--c-divisor);
-}
-
-.s-puntos > li > p {
-  color: var(--c-texto-2);
-  max-width: 44ch;
-}
-
-[data-fondo='grafito'] .s-puntos > li {
-  border-top-color: var(--s-grafito-divisor);
-}
-
-[data-fondo='grafito'] .s-puntos > li > p {
-  color: var(--s-sobre-grafito-2);
-}
-
-/* ════════════════ Botones y enlaces ════════════════ */
-
-/* El botón principal es la única mancha de color de la página: una píldora violeta. Uno por pantalla. */
 .s-boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0 1.5rem;
-  border: 1px solid var(--s-iris);
-  border-radius: var(--s-radio-boton);
-  background: var(--s-iris);
-  color: #ffffff;
-  font-size: 0.875rem;
+  min-height: 2.875rem;
+  padding: 0.625rem 1.5rem;
+  border: 0;
+  border-radius: var(--n-radio-boton);
+  background: var(--n-boton);
+  color: var(--n-sobre-boton);
+  font: inherit;
   font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.2;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
-  transition:
-    transform var(--s-m-pulso) var(--s-curva-salida),
-    background-color var(--s-m-pulso) ease,
-    border-color var(--s-m-pulso) ease,
-    box-shadow var(--s-m-corta) ease;
+  box-shadow: 0 0 0 0 rgb(47 208 143 / 0), 0 10px 28px -8px rgb(47 208 143 / 0.65);
+  transition: background-color var(--n-m-corta), box-shadow var(--n-m-corta), transform 120ms;
+}
+
+.s-boton:hover {
+  background: var(--n-boton-alto);
+  box-shadow: 0 0 0 4px rgb(47 208 143 / 0.18), 0 14px 34px -8px rgb(47 208 143 / 0.8);
 }
 
 .s-boton:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
-/* El secundario no tiene caja: texto en mayúsculas con un subrayado que se dibuja al pasar el puntero. */
-.s-boton--secundario {
-  padding-inline: 0.25rem;
-  border-color: transparent;
-  border-radius: 4px;
-  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 100% 1px no-repeat;
-  color: var(--c-texto-2);
+.s-boton--chico {
+  min-height: 2.5rem;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.9375rem;
 }
 
-.s-boton svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-  transition: transform var(--s-m-corta) var(--s-curva-salida);
+.s-boton--claro {
+  background: #fff;
+  color: #06131b;
+  box-shadow: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .s-boton:hover {
-    background-color: var(--s-iris-alto);
-    border-color: var(--s-iris-alto);
-    box-shadow: 0 0 0 6px rgb(128 82 255 / 0.18), 0 12px 40px -8px rgb(128 82 255 / 0.6);
-  }
-
-  .s-boton--secundario {
-    background-size: 0 1px;
-    transition:
-      background-size var(--s-m-corta) var(--s-curva-salida),
-      color var(--s-m-pulso) ease,
-      transform var(--s-m-pulso) var(--s-curva-salida);
-  }
-
-  .s-boton--secundario:hover {
-    background-color: transparent;
-    background-size: 100% 1px;
-    border-color: transparent;
-    box-shadow: none;
-    color: #ffffff;
-  }
-
-  .s-boton:hover svg {
-    transform: translateX(3px);
-  }
+.s-boton--claro:hover {
+  background: var(--n-menta);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.12);
 }
 
-/* Enlace de texto: el subrayado se dibuja de izquierda a derecha al pasar el puntero. */
 .s-enlace {
-  color: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  padding-bottom: 2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .s-enlace {
-    background-size: 0 1px;
-    transition: background-size var(--s-m-corta) var(--s-curva-salida);
-  }
-
-  .s-enlace:hover,
-  .s-enlace:focus-visible {
-    background-size: 100% 1px;
-  }
-}
-
-/* ════════════════ Hecho con su fuente al margen ════════════════ */
-
-/* La gramática propia del sitio, tomada del producto: cada afirmación va con su fuente al lado,
-   como cada observación de una cuenta va con su evidencia y su fuente. El número es la llamada. */
-.s-hecho {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
-  column-gap: clamp(1.5rem, 3vw, 3rem);
-  row-gap: 0.75rem;
-  align-items: start;
-}
-
-.s-llamada {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.375rem;
-  height: 1.25rem;
-  padding: 0 0.3125rem;
-  margin-left: 0.25rem;
-  border: 1px solid var(--c-seleccion-borde);
-  border-radius: 3px;
-  background: var(--c-seleccion);
-  color: var(--c-enlace);
-  font-family: var(--f-codigo);
-  font-size: 0.75rem;
+  color: var(--n-texto);
   font-weight: 500;
-  line-height: 1;
-  vertical-align: 0.2em;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--n-linea-fuerte);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--n-m-corta), color var(--n-m-corta);
 }
 
-.s-fuente {
-  display: grid;
-  gap: 0.125rem;
-  padding-left: 1rem;
-  border-left: 1px solid var(--c-divisor);
-  font-size: var(--s-t-nota);
-  line-height: 1.45;
-  color: var(--c-texto-2);
+.s-enlace:hover {
+  color: var(--n-menta);
+  text-decoration-color: currentColor;
 }
 
-.s-fuente > b {
-  font-weight: 600;
-  color: var(--c-texto-3);
-}
+/* ════════════════ Marca ════════════════ */
 
-[data-fondo='grafito'] .s-fuente {
-  border-left-color: var(--s-grafito-divisor);
-  color: var(--s-sobre-grafito-2);
-}
-
-[data-fondo='grafito'] .s-fuente > b {
-  color: var(--s-sobre-grafito-3);
-}
-
-[data-fondo='grafito'] .s-llamada {
-  background: var(--s-grafito-alto);
-  border-color: var(--s-grafito-divisor);
-  color: var(--c-foco-oscuro);
-}
-
-@media (max-width: 719px) {
-  .s-hecho {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ════════════════ Hoja: el marco de una viñeta del producto ════════════════ */
-
-/* Toda viñeta es interfaz real del producto (clases de producto.css dentro de .rg-ui) sobre una hoja blanca.
-   Sin pie de foto: el título de la sección dice qué se ve. */
-.s-hoja {
-  background: var(--c-superficie);
-  border: 0;
-  border-radius: var(--s-radio-hoja);
-  box-shadow: var(--s-sombra-hoja);
-  overflow: hidden;
-}
-
-/* ════════════════ Barra de navegación ════════════════ */
-
-.s-nav {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 50;
-  height: var(--s-nav);
-  /* Transparente arriba del todo; al bajar (data-bajo, lo pone sitio.js) toma un negro traslúcido con desenfoque. */
-  background: transparent;
-  color: #ffffff;
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color var(--s-m-corta) ease,
-    border-color var(--s-m-corta) ease;
-}
-
-.s-nav[data-bajo],
-.s-nav[data-abierto='true'] {
-  background: rgb(0 0 0 / 0.72);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  border-bottom-color: rgb(255 255 255 / 0.08);
-}
-
-/* Una línea ámbar bajo la barra dice cuánto de la página se ha recorrido (donde el navegador lo permite). */
-.s-nav::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 2px;
-  background: var(--s-azafran);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
-@keyframes s-avance {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  .s-nav::after {
-    animation: s-avance linear both;
-    animation-timeline: scroll(root);
-  }
-}
-
-.s-nav > .s-envoltura {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2.5rem);
-}
-
-/* La marca: las tres formas del semáforo (rombo, triángulo, círculo) y el nombre. */
 .s-marca {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  color: #ffffff;
-  font-size: 1.0625rem;
+  color: var(--n-texto);
+  font-size: 1.1875rem;
   font-weight: 650;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
 .s-marca svg {
-  width: 2.375rem;
-  height: 0.875rem;
+  width: 2.75rem;
+  height: auto;
   flex: none;
+}
+
+.s-marca--grande {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  gap: 0.875rem;
+}
+
+.s-marca--grande svg {
+  width: clamp(4rem, 3rem + 3vw, 5.5rem);
+}
+
+/* ════════════════ Barra flotante ════════════════ */
+
+.s-nav {
+  position: fixed;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.s-nav > .s-envoltura {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--n-nav);
+  padding: 0.625rem 0.75rem 0.625rem 1.25rem;
+  border: 1px solid var(--n-linea);
+  border-radius: 18px;
+  background: rgb(8 28 36 / 0.42);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  transition: background-color 300ms, border-color 300ms, box-shadow 300ms;
+}
+
+.s-nav[data-bajo] > .s-envoltura {
+  background: rgb(7 22 30 / 0.82);
+  border-color: var(--n-linea-fuerte);
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.8);
 }
 
 .s-nav-enlaces {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2vw, 1.75rem);
+  gap: clamp(0.75rem, 1.6vw, 1.75rem);
   margin-left: auto;
+  font-size: 0.9375rem;
+  font-weight: 450;
 }
 
-.s-nav-enlaces a {
-  color: var(--s-sobre-grafito-3);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
+.s-nav-enlaces > a:not(.s-boton) {
+  padding: 0.5rem 0.125rem;
+  color: var(--n-texto-2);
   text-decoration: none;
-  padding-block: 0.5rem; /* el anillo de foco cabe dentro de la barra */
-  transition: color var(--s-m-pulso) ease;
+  transition: color var(--n-m-corta);
 }
 
-.s-nav-enlaces a[aria-current='true'] {
-  color: #ffffff;
+.s-nav-enlaces > a:not(.s-boton):hover,
+.s-nav-enlaces > a[aria-current='true'] {
+  color: var(--n-menta);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .s-nav-enlaces a:hover {
-    color: #ffffff;
-  }
-}
-
-.s-nav .s-boton {
-  min-height: 2.25rem;
-  padding: 0 1rem;
-  font-size: 0.8125rem;
-  color: #ffffff;
+.s-nav-enlaces > .s-boton {
+  display: none;
 }
 
 .s-nav-menu {
   display: none;
+  margin-left: auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--n-linea);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--n-texto);
+  cursor: pointer;
 }
 
-@media (max-width: 1023px) {
-  .s-nav-menu {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-left: auto;
-    margin-right: -0.5rem;
-    border: 0;
-    border-radius: var(--r-control);
-    background: transparent;
-    color: #ffffff;
-    cursor: pointer;
-  }
+.s-nav-menu svg {
+  width: 1.25rem;
+  margin: auto;
+}
 
-  .s-nav-menu svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
+.s-nav-raya {
+  transform-origin: 10px 10px;
+  transition: transform 220ms var(--n-curva);
+}
 
-  .s-nav-enlaces {
-    position: fixed;
-    inset: var(--s-nav) 0 0;
-    margin: 0;
-    padding: 1.5rem var(--s-canal) 2rem;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    background: var(--s-vacio);
-    overflow-y: auto;
-    visibility: hidden;
-    opacity: 0;
-    /* Sale más rápido de lo que entra. */
-    transition:
-      opacity 140ms var(--s-curva-salida),
-      visibility 0s linear 140ms;
-  }
+.s-nav[data-abierto='true'] .s-nav-raya--1 {
+  transform: translateY(3px) rotate(45deg);
+}
 
-  .s-nav[data-abierto='true'] .s-nav-enlaces {
-    visibility: visible;
-    opacity: 1;
-    transition:
-      opacity var(--s-m-corta) var(--s-curva-salida),
-      visibility 0s;
-  }
+.s-nav[data-abierto='true'] .s-nav-raya--2 {
+  transform: translateY(-3px) rotate(-45deg);
+}
 
-  /* El fondo aparece y los enlaces bajan 8 px: la entrada no es solo un desvanecido. */
-  .s-nav-enlaces > * {
-    transform: translateY(-0.5rem);
-    transition: transform 140ms var(--s-curva-salida);
-  }
-
-  .s-nav[data-abierto='true'] .s-nav-enlaces > * {
-    transform: none;
-    transition: transform var(--s-m-corta) var(--s-curva-salida);
-  }
-
-  .s-nav-enlaces a {
-    min-height: 3.25rem;
-    display: flex;
-    align-items: center;
-    font-size: 1.5rem;
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    text-transform: none;
-    color: #ffffff;
-    border-bottom: 1px solid var(--s-grafito-divisor);
+@media (max-width: 959px) {
+  .s-nav > .s-envoltura {
+    flex-wrap: wrap;
+    padding-left: 1rem;
   }
 
   .s-nav > .s-envoltura > .s-boton {
     display: none;
   }
 
-  .s-nav-enlaces .s-boton {
-    margin-top: 1.5rem;
-    min-height: 3rem;
-    justify-content: center;
-    font-size: 0.875rem;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
-    color: #ffffff;
-    border-bottom: 0;
+  .s-nav-menu {
+    display: grid;
+  }
+
+  .s-nav-enlaces {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0.5rem 0.25rem 0.375rem;
+    font-size: 1.0625rem;
+  }
+
+  .s-nav[data-abierto='true'] .s-nav-enlaces {
+    display: flex;
+  }
+
+  .s-nav[data-abierto='true'] > .s-envoltura {
+    background: rgb(7 22 30 / 0.96);
+  }
+
+  .s-nav-enlaces > a:not(.s-boton) {
+    padding: 0.75rem 0.25rem;
+    border-top: 1px solid var(--n-linea);
+  }
+
+  .s-nav-enlaces > .s-boton {
+    display: inline-flex;
+    margin-top: 0.75rem;
   }
 }
 
-@media (min-width: 1024px) {
-  .s-nav-enlaces .s-boton {
-    display: none;
+/* ════════════════ Cabeza de sección: el título a un lado, el texto y la acción al otro ════════════════ */
+
+.s-cabeza {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+  margin-bottom: clamp(2.25rem, 5vw, 4rem);
+}
+
+.s-cabeza-lado {
+  display: grid;
+  justify-items: end;
+  gap: 1.125rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--n-linea);
+  text-align: right;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.s-cabeza-lado > p {
+  max-width: 28rem;
+}
+
+/* Cabeza centrada, para las secciones que abren con una sola columna. */
+.s-cabeza--centro {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  gap: 1.125rem;
+}
+
+.s-cabeza--centro > p {
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* La parte del título que va dentro de un filo redondeado. */
+.s-ovalo {
+  display: inline-block;
+  padding: 0.02em 0.32em 0.1em;
+  border: 1.5px solid var(--n-verde);
+  border-radius: 0.5em;
+  box-shadow: 0 0 34px -6px rgb(95 227 161 / 0.55), inset 0 0 18px -8px rgb(95 227 161 / 0.5);
+}
+
+@media (max-width: 799px) {
+  .s-cabeza {
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .s-cabeza-lado {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+/* ════════════════ Píldora ════════════════ */
+
+.s-pildora {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4375rem 1.125rem;
+  border: 1px solid var(--n-linea-fuerte);
+  border-radius: 12px;
+  background: rgb(8 28 36 / 0.32);
+  color: var(--n-texto);
+  font-size: 0.875rem;
+  font-weight: 350;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+/* ════════════════ Tarjeta de vidrio ════════════════ */
+
+.s-tarjeta {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid var(--n-linea);
+  border-radius: var(--n-radio);
+  background: var(--n-vidrio);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.s-tarjeta--clara {
+  background: var(--n-vidrio-claro);
+  border-color: var(--n-linea-fuerte);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  color: var(--n-texto);
+}
+
+.s-tarjeta > .s-h3 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Tarjeta con el ícono en un medallón que sobresale por arriba; el texto va centrado. */
+.s-tarjeta--medalla {
+  justify-items: center;
+  padding-top: 3.25rem;
+  text-align: center;
+  background: linear-gradient(180deg, rgb(214 244 238 / 0.1), rgb(214 244 238 / 0.04));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.s-tarjeta--medalla > .s-medalla {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.s-medalla {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: #f1f8f6;
+  color: #0a2a2c;
+  box-shadow: 0 0 0 6px var(--n-fondo), 0 0 0 7px var(--n-linea-fuerte);
+}
+
+.s-medalla .s-icono {
+  width: 1.875rem;
+  height: 1.875rem;
+  color: inherit;
+}
+
+.s-categoria {
+  color: var(--n-texto);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ════════════════ Ícono ════════════════ */
+
+.s-icono {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--n-verde);
+}
+
+.s-icono--grande {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+/* ════════════════ La fuente de un dato ════════════════ */
+
+.s-fuente {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--n-linea);
+  color: var(--n-texto-3);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* ════════════════ Resplandor y líneas de fondo ════════════════ */
+
+.s-resplandor {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(56 198 196 / 0.75), rgb(47 208 143 / 0.42) 45%, transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.s-lineas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% 120%, transparent 59.8%, rgb(214 244 238 / 0.05) 60%, transparent 60.2%),
+    radial-gradient(140% 70% at 20% 130%, transparent 59.8%, rgb(214 244 238 / 0.04) 60%, transparent 60.2%),
+    radial-gradient(150% 80% at 90% 140%, transparent 59.8%, rgb(214 244 238 / 0.04) 60%, transparent 60.2%),
+    radial-gradient(110% 90% at 60% -40%, transparent 59.8%, rgb(214 244 238 / 0.035) 60%, transparent 60.2%);
 }
 
 /* ════════════════ Entradas al desplazarse ════════════════ */
 
-/* sitio.js marca con data-entra los bloques de cada sección y, cuando entran en pantalla, con data-visto. Solo
-   aplica si hay JavaScript (html.js) y sin movimiento reducido; si no, todo está en su sitio desde el principio.
-   La transición va en el estado de llegada: ocultar al marcar es inmediato y solo se anima la entrada. Terminada,
-   el guion retira los dos atributos. */
-html.js [data-entra] {
-  opacity: 0;
-  transform: translate3d(0, 2.75rem, 0);
+/* sitio.js marca data-visto cuando el bloque llega a la pantalla. Sin JavaScript (la raíz no lleva .js) y con
+   movimiento reducido, todo está en su sitio desde el principio. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-entra] {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    filter: blur(6px);
+    transition:
+      opacity var(--n-m-entrada) var(--n-curva),
+      transform var(--n-m-entrada) var(--n-curva),
+      filter var(--n-m-entrada) var(--n-curva);
+    transition-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  .js [data-entra][data-visto] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* El párrafo que se enciende palabra por palabra con el desplazamiento. */
+  .js [data-enciende] .s-pal {
+    opacity: 0.22;
+    transition: opacity 500ms ease-out;
+  }
+
+  .js [data-enciende] .s-pal[data-on] {
+    opacity: 1;
+  }
 }
 
-/* Una hoja del producto sube más y crece un poco, como si se acercara desde el fondo. */
-html.js [data-entra='hoja'] {
-  transform: translate3d(0, 4.5rem, 0) scale(0.955);
-  transform-origin: 50% 100%;
-}
-
-html.js [data-entra][data-visto] {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--s-m-revela) var(--s-curva-expo),
-    transform var(--s-m-revela) var(--s-curva-expo);
-  transition-delay: calc(var(--orden, 0) * 90ms);
-}
-
-html.js [data-entra='hoja'][data-visto] {
-  transition-duration: 1200ms;
-}
-
-/* Los títulos entran palabra por palabra: cada una sube desde detrás de su propia línea. La caja de afuera
-   recorta y la de adentro sube. En el héroe las palabras vienen partidas en el HTML y entran al cargar. */
-.s-palabra {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0.08em 0.07em 0.18em;
-  margin: -0.08em -0.07em -0.18em;
-}
-
-.s-palabra > span {
-  display: inline-block;
-}
-
-/* El título no se desvanece ni sube entero: solo sus palabras. */
-html.js [data-entra='titulo'] {
-  opacity: 1;
-  transform: none;
-}
-
-html.js [data-entra='titulo'] .s-palabra > span {
-  transform: translate3d(0, 112%, 0);
-}
-
-html.js [data-entra='titulo'][data-visto] .s-palabra > span {
-  transform: none;
-  transition: transform 1100ms var(--s-curva-expo);
-  transition-delay: calc(var(--i, 0) * 55ms);
-}
-
-/* Ya en su sitio, la palabra deja de recortar: los acentos y las colas de las letras quedan libres. */
-.s-palabra[data-lista] {
-  overflow: visible;
-}
-
-/* ════════════════ Movimiento reducido ════════════════ */
-
-/* Con movimiento reducido no hay desplazamientos ni escalas: quedan los cambios de color y de opacidad. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 1ms !important;
-    animation-delay: 0ms !important;
-    transition-property: opacity, color, background-color, border-color, visibility !important;
-    transition-duration: 120ms !important;
-    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
   }
 }
